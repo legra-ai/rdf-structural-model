@@ -1,5 +1,6 @@
 ---
 title: Standards coverage
+permalink: /coverage/
 nav_order: 5
 ---
 # Standards coverage

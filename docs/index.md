@@ -1,7 +1,7 @@
 ---
-title: RDF structural model
+title: Overview
 nav_order: 0
-permalink: /
+permalink: /overview/
 ---
 # RDF structural model
 

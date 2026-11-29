@@ -1,5 +1,6 @@
 ---
 title: Build and contribute
+permalink: /contributing/
 nav_order: 6
 ---
 # Build and contribute
@@ -27,7 +28,7 @@ python3 scripts/build-docs.py
 python3 -m http.server 8770 --directory target/documentation/site
 ```
 
-Open `http://localhost:8770/`. The build creates GraphArch guides, retains `target/documentation/documentation.nq`, and places all-feature rustdoc under `site/api/`. It validates generated local links and fragments. Generated files remain ignored; authored Markdown and publication definitions live in `docs/`.
+Open `http://localhost:8770/`. The build creates GraphArch guides, retains `target/documentation/documentation.nq`, and places all-feature rustdoc under `site/api/`. It validates generated local links and fragments. Generated files remain ignored; authored Markdown lives in `docs/`. The repository-aware `grapharch build --offline --strict .` command selects the shared repository layout and its Releases, Packages, Licensing and Contributing navigation.
 
 ## Publication
 

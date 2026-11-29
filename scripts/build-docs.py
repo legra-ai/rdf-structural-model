@@ -81,14 +81,11 @@ def main():
         return
     root = Path(__file__).resolve().parent.parent
     output = root / "target/documentation"
-    guides = output / "grapharch"
+    guides = output / "repository"
     site = output / "site"
     subprocess.run([
-        args.grapharch, "publication", "build-site", "--source", str(root),
-        "--definitions", str(root / "docs/grapharch.ttl"),
-        "--project", "urn:rdf-structural-model:docs",
-        "--target", "urn:rdf-structural-model:docs:website",
-        "--output-root", str(guides),
+        args.grapharch, "build", "--offline", "--strict", str(root),
+        "--output", str(guides),
     ], cwd=root, check=True)
     # Isolate rustdoc output so no stale API pages can enter this publication.
     rustdoc_target = output / "rustdoc"
