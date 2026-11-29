@@ -1,5 +1,6 @@
 ---
 title: Experimental extensions
+permalink: /extensions/
 nav_order: 4
 ---
 # Experimental extensions

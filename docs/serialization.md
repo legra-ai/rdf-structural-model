@@ -1,5 +1,6 @@
 ---
 title: Ownership and serialization
+permalink: /serialization/
 nav_order: 3
 ---
 # Ownership and serialization

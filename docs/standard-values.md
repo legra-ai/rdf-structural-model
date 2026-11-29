@@ -1,5 +1,6 @@
 ---
 title: Standard RDF values
+permalink: /standard-values/
 nav_order: 2
 ---
 # Standard RDF values
