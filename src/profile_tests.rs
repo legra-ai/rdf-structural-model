@@ -1,0 +1,178 @@
+//! Structural cases grouped by RDF profile, without a profile-validator API.
+
+use iri_rfc3987::Iri;
+use serde::Serialize;
+
+use crate::{
+    BaseDirection,
+    BlankNodeId,
+    GraphName,
+    LanguageTag,
+    Literal,
+    LiteralFacets,
+    LiteralMetadata,
+    ModelError,
+    Quad,
+    RDF_DIR_LANG_STRING,
+    Subject,
+    Term,
+    Triple,
+    XSD_STRING,
+};
+
+fn iri(text: &str) -> Iri<String> {
+    Iri::parse(text).unwrap().into()
+}
+
+fn graphs() -> [GraphName; 3] {
+    [
+        GraphName::Default,
+        GraphName::Iri(iri("urn:graph")),
+        GraphName::BlankNode(BlankNodeId::try_new(iri("urn:import"), "graph".to_owned()).unwrap()),
+    ]
+}
+
+fn quad(object: Term, graph: GraphName) -> Quad {
+    Quad::new(
+        Triple::new(
+            Subject::Iri(iri("urn:subject")),
+            iri("urn:predicate"),
+            object,
+        ),
+        graph,
+    )
+}
+
+fn assert_round_trip(value: &Quad) {
+    let json = serde_json::to_string(value).unwrap();
+    assert_eq!(serde_json::from_str::<Quad>(&json).unwrap(), *value);
+    let bytes = postcard::to_allocvec(value).unwrap();
+    assert_eq!(postcard::from_bytes::<Quad>(&bytes).unwrap(), *value);
+    let borrowed: Quad<&str> = postcard::from_bytes(&bytes).unwrap();
+    assert_eq!(serde_json::to_string(&borrowed).unwrap(), json);
+    assert_eq!(serde_json::to_string(&value.as_ref()).unwrap(), json);
+}
+
+/// Spec: RDF 1.1 Concepts §3.3; RDF 1.2 Concepts §3.4.
+#[test]
+fn rdf11_simple_string_and_explicit_xsd_string_are_the_same_term() {
+    let simple = Literal::string("unchanged\ntext");
+    let typed = Literal::typed("unchanged\ntext", iri(XSD_STRING)).unwrap();
+    assert_eq!(simple, typed);
+    assert_eq!(simple.metadata().facets(), &LiteralFacets::None);
+    assert_eq!(
+        postcard::to_allocvec(&simple).unwrap(),
+        postcard::to_allocvec(&typed).unwrap()
+    );
+    for graph in graphs() {
+        assert_round_trip(&quad(Term::Literal(simple.clone()), graph));
+    }
+}
+
+#[derive(Serialize)]
+struct LiteralInput {
+    lexical: String,
+    metadata: LiteralMetadata,
+}
+
+/// Spec: RDF 1.1 Concepts §3.3; RDF 1.2 Concepts §3.4.
+/// The selected RDF 1.2 contract cannot carry this facet-free historical use.
+#[test]
+fn rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets() {
+    let metadata = LiteralMetadata::new(iri(RDF_DIR_LANG_STRING), LiteralFacets::None);
+    assert_eq!(
+        metadata.validate_standard(),
+        Err(ModelError::InconsistentLiteralFacets)
+    );
+    assert_eq!(
+        Literal::typed("legacy value", iri(RDF_DIR_LANG_STRING)),
+        Err(ModelError::InconsistentLiteralFacets)
+    );
+    let input = LiteralInput {
+        lexical: "legacy value".to_owned(),
+        metadata,
+    };
+    let json = serde_json::to_string(&input).unwrap();
+    let bytes = postcard::to_allocvec(&input).unwrap();
+    assert!(serde_json::from_str::<Literal>(&json).is_err());
+    assert!(serde_json::from_str::<Literal<&str>>(&json).is_err());
+    assert!(postcard::from_bytes::<Literal>(&bytes).is_err());
+    assert!(postcard::from_bytes::<Literal<&str>>(&bytes).is_err());
+}
+
+/// Spec: RDF 1.1 Concepts §§3.3, 5; RDF 1.2 Concepts §§3.4, 5, Appendix A.
+#[test]
+fn datatype_payloads_remain_opaque_in_each_standard_graph_position() {
+    // bounded: five fixed datatype fixtures, each in three graph positions.
+    for (datatype, lexical) in [
+        ("http://www.w3.org/2001/XMLSchema#integer", "not-an-integer"),
+        (
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML",
+            "<b>text</b>",
+        ),
+        (
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral",
+            "<x>text</x>",
+        ),
+        (
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "{not: valid}",
+        ),
+        ("urn:application:unknown-datatype", "exact\0bytes"),
+    ] {
+        let literal = Literal::typed(lexical, iri(datatype)).unwrap();
+        assert_eq!(literal.lexical(), lexical);
+        assert_eq!(literal.metadata().datatype().as_str(), datatype);
+        for graph in graphs() {
+            assert_round_trip(&quad(Term::Literal(literal.clone()), graph));
+        }
+    }
+}
+
+/// Spec: RDF 1.2 Concepts §§2, 3.4, 4.3: basic includes directional literals.
+#[test]
+fn rdf12_basic_directional_values_preserve_spelling_and_both_directions() {
+    for direction in [BaseDirection::Ltr, BaseDirection::Rtl] {
+        let literal = Literal::directional(
+            "exact\ntext",
+            LanguageTag::try_new("EN-us".to_owned()).unwrap(),
+            direction,
+        );
+        assert_eq!(literal.metadata().datatype().as_str(), RDF_DIR_LANG_STRING);
+        assert_eq!(literal.metadata().validate_standard(), Ok(()));
+        let LiteralFacets::Directional {
+            language,
+            direction: actual,
+        } = literal.metadata().facets()
+        else {
+            panic!("directional facets required");
+        };
+        assert_eq!(language.as_str(), "EN-us");
+        assert_eq!(*actual, direction);
+        for graph in graphs() {
+            assert_round_trip(&quad(Term::Literal(literal.clone()), graph));
+        }
+    }
+}
+
+/// Spec: RDF 1.2 Concepts §§2, 3.1, 3.6: full adds object-position triples.
+#[test]
+fn rdf12_full_nested_objects_do_not_become_standard_subjects() {
+    let leaf = Triple::new(
+        Subject::Iri(iri("urn:inner-subject")),
+        iri("urn:inner-predicate"),
+        Term::Literal(Literal::string("leaf")),
+    );
+    let nested = Term::triple(Triple::new(
+        Subject::Iri(iri("urn:middle-subject")),
+        iri("urn:middle-predicate"),
+        Term::triple(leaf),
+    ));
+    assert_eq!(
+        Subject::try_from(nested.clone()),
+        Err(ModelError::InvalidSubject)
+    );
+    for graph in graphs() {
+        assert_round_trip(&quad(nested.clone(), graph));
+    }
+}

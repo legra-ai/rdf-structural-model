@@ -46,13 +46,7 @@ Section columns point into the reference revisions above. Test files are executa
 
 Under the RDF 1.1 literal structure, a facet-free literal may use an unrecognized datatype IRI. This model instead reserves `rdf:dirLangString` for its RDF 1.2 directional form. The broad compatibility claim was first tested with an expectation that the following construction succeeded; that test failed. The retained example records the actual boundary:
 
-```rust
-use iri_rfc3987::Iri;
-use rdf_structural_model::{Literal, ModelError, RDF_DIR_LANG_STRING};
-
-let legacy = Literal::typed("legacy value", Iri::parse(RDF_DIR_LANG_STRING).unwrap().into());
-assert_eq!(legacy, Err(ModelError::InconsistentLiteralFacets));
-```
+The Rust unit test `rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets` in [profile_tests.rs](../src/profile_tests.rs) checks `InconsistentLiteralFacets` at construction and rejection through owned/borrowed JSON and Postcard decoding. It runs with `cargo test --locked --lib`, including from the extracted crate package.
 
 This is a concrete representation limitation for an unrestricted RDF 1.1 input, not missing RDF 1.2 directional support. Metadata can carry that pairing separately, but cannot turn it into a standard `Literal`. A caller-selected extension is an explicit extension, not a standard-profile workaround or a complete RDF 1.1 mode.
 
@@ -62,7 +56,7 @@ The crate retains original language-tag spelling while comparing tags without AS
 
 ### Restricting input to an older profile
 
-Selecting the default empty feature set does not prohibit directional literals or triple terms. Likewise, there is no built-in classifier for RDF 1.2-basic. Such a validator is a possible separate capability, not something this audit adds or claims already exists.
+Selecting the default empty feature set does not prohibit directional literals or triple terms. Likewise, there is no built-in classifier for RDF 1.2-basic. This library supplies structural values; application-level profile admission is separate. The crate tests its own boundaries with Rust unit and integration tests rather than exporting a runtime validator.
 
 ## RDF 1.2 admission boundaries
 
@@ -80,23 +74,7 @@ The abstract model has no fixed nesting number. This crate rejects triple terms 
 
 All datatype IRIs can be carried subject to the reserved language-facet combinations. A dedicated constant is not required to represent a datatype. Known and application-defined datatype names remain usable without evaluating their payloads. The first fixture is ill-typed as an integer:
 
-```rust
-use iri_rfc3987::Iri;
-use rdf_structural_model::Literal;
-
-for datatype in [
-    "http://www.w3.org/2001/XMLSchema#integer",
-    "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML",
-    "http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral",
-    "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
-    "urn:application:unknown-datatype",
-] {
-    let literal = Literal::typed("not a datatype value", Iri::parse(datatype).unwrap().into()).unwrap();
-    let bytes = postcard::to_allocvec(&literal).unwrap();
-    let decoded: Literal<&str> = postcard::from_bytes(&bytes).unwrap();
-    assert_eq!(decoded, literal.as_ref());
-}
-```
+The Rust unit test `datatype_payloads_remain_opaque_in_each_standard_graph_position` in [profile_tests.rs](../src/profile_tests.rs) covers integer, HTML, XMLLiteral, JSON and application-defined datatype IRIs. It preserves lexical bytes through owned JSON/Postcard and borrowed Postcard, including invalid integer/JSON payloads and a NUL-bearing unknown datatype, across all three standard graph positions.
 
 This does not implement lexical/value spaces, canonicalization, HTML/XML/JSON interpretation or semantic consistency checking. `String`/`str` exclude surrogate code points, while NUL and noncharacters remain structural payloads. Payload acceptance must not be mistaken for datatype value validity.
 
@@ -123,4 +101,4 @@ Private storage IDs, addresses, placement, encryption and payload resolution are
 
 Run `cargo test --locked`, `cargo test --locked --all-features`, the packaged-crate checks, and the documentation workflow. The workflow compiles all Rust examples in these guides in default and experimental configurations and checks generated pages/links. The crate tests are not an official W3C conformance suite.
 
-The immediate correction is documentation: replace the unrestricted RDF 1.1 claim with the explicit boundaries above. A strict profile validator or support for historical datatype combinations would require a separately scoped design decision. No demonstrated constructor/decoder defect against the crate's existing RDF 1.2 contract was established by this review.
+The unrestricted RDF 1.1 claim is corrected by the explicit boundaries above. The audit cases now live in `#[cfg(test)]` Rust unit tests, alongside the existing integration suites; the RDF 1.1 string baseline, RDF 1.2-basic directional forms and RDF 1.2 full nested objects have direct assertions. They do not implement a profile-scanning algorithm or add a public API. No demonstrated constructor/decoder defect against the crate's existing RDF 1.2 contract was established by this review.
