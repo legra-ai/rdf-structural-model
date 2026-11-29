@@ -18,11 +18,11 @@ The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 
 | Triple terms (§3.6) | Recursive object-position triple terms; decoding depth cap. | No concrete RDF-star syntax parser. |
 | Reification (§1.5) | Structural recognition/reconstruction using `rdf:reifies`. | No assertion of the reified triple. |
 | Graph comparison (§3.7) | Term equality and a documented structural total order. | No graph isomorphism or entailment comparison. |
-| Quads (§4.3) | Triple plus explicit default/IRI/blank-node graph position. | No dataset container or dataset-level algorithms. |
+| Quads (§4.3) | Triple plus explicit default/IRI/blank-node graph position. | No dataset container, empty-named-graph declaration or dataset-level algorithms. |
 | Generalized RDF (§7.2) | Separate generalized values and checked conversion to standard positions. | Explicit nonstandard domain. |
 | Symmetric RDF (§7.1) | Representable in generalized values. | No dedicated symmetric type; invalid standard subjects are rejected. |
 
-RDF 1.1 structural values are representable within the model's RDF 1.2 domain. There is no separate RDF 1.1 mode that prevents newer terms. Applications requiring a restricted profile must validate that profile at their boundary. This crate does not claim all of RDF 1.1 or RDF 1.2 semantics.
+The [representation audit](representation-audit.md) maps RDF 1.1 and RDF 1.2 sections to source and tests. This is an RDF 1.2 model, not an unrestricted RDF 1.1 mode: the reserved `rdf:dirLangString` facet rule and language-tag identity have explicit historical-profile differences. There is no strict RDF 1.1 or RDF 1.2-basic validator. IRI resolution remains an input-adapter obligation; decoding and generalized conversion impose the crate's nesting limit. This crate does not claim complete RDF semantics.
 
 ## Experimental contracts
 

@@ -14,6 +14,7 @@ Use this crate when a parser, evaluator, adapter or application needs to exchang
 - [Ownership and serialization](serialization.md): borrowed values, checked decoding and limits.
 - [Experimental extensions](extensions.md): typed payloads and optional byte literals.
 - [Standards coverage](coverage.md): represented concepts and deliberate boundaries.
+- [Representation audit](representation-audit.md): source/test evidence and explicit RDF 1.1 compatibility limits.
 - [Rust API reference](https://legra-ai.github.io/rdf-structural-model/api/rdf_structural_model/index.html): generated from the same checkout, with all features enabled.
 - [Build and contribute](contributing.md): reproduce and validate this publication.
 
