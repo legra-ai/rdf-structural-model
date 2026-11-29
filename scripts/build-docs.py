@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from urllib.parse import unquote, urljoin, urlsplit
 
 
@@ -81,26 +82,28 @@ def main():
         return
     root = Path(__file__).resolve().parent.parent
     output = root / "target/documentation"
-    guides = output / "repository"
     site = output / "site"
-    subprocess.run([
-        args.grapharch, "build", "--offline", "--strict", str(root),
-        "--output", str(guides),
-    ], cwd=root, check=True)
-    # Isolate rustdoc output so no stale API pages can enter this publication.
-    rustdoc_target = output / "rustdoc"
-    if rustdoc_target.exists():
-        shutil.rmtree(rustdoc_target)
-    subprocess.run([
-        "cargo", "doc", "--locked", "--no-deps", "--all-features",
-        "--target-dir", str(rustdoc_target),
-    ], cwd=root, check=True)
-    # Keep the GraphArch-owned output separate from the assembled Pages tree.
-    if site.exists():
-        shutil.rmtree(site)
-    shutil.copytree(guides / "site", site)
-    shutil.copyfile(guides / "documentation.nq", output / "documentation.nq")
-    shutil.copytree(rustdoc_target / "doc", site / "api")
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="grapharch-", dir=output) as directory:
+        guides = Path(directory)
+        subprocess.run([
+            args.grapharch, "build", "--offline", "--strict", str(root),
+            "--output", str(guides),
+        ], cwd=root, check=True)
+        # Isolate rustdoc output so no stale API pages can enter this publication.
+        rustdoc_target = output / "rustdoc"
+        if rustdoc_target.exists():
+            shutil.rmtree(rustdoc_target)
+        subprocess.run([
+            "cargo", "doc", "--locked", "--no-deps", "--all-features",
+            "--target-dir", str(rustdoc_target),
+        ], cwd=root, check=True)
+        # Keep the GraphArch-owned output separate from the assembled Pages tree.
+        if site.exists():
+            shutil.rmtree(site)
+        shutil.copytree(guides / "site", site)
+        shutil.copyfile(guides / "documentation.nq", output / "documentation.nq")
+        shutil.copytree(rustdoc_target / "doc", site / "api")
     (site / "api/index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         '<title>RDF structural model API</title>'
