@@ -30,6 +30,12 @@ fn triple(subject: Subject, predicate: &str, object: Term) -> Triple {
 }
 
 /// Spec: RDF 1.1 §3.1 / RDF 1.2 §3.1, each component's allowed domain.
+/// Requirement RDF11-SUBJECT: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples> — Subject domain: IRI or blank node.
+/// Requirement RDF12-SUBJECT: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples> — Subject domain: IRI or blank node.
+/// Requirement RDF11-PREDICATE: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples> — Predicate domain: IRI only.
+/// Requirement RDF12-PREDICATE: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples> — Predicate domain: IRI only.
+/// Requirement RDF11-BASIC-OBJECT: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples> — Basic object domain: IRI, blank node or literal.
+/// Requirement RDF12-BASIC-OBJECT: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples> — Basic object domain: IRI, blank node or literal.
 #[test]
 fn triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates() {
     // bounded: two subject kinds by three basic object kinds.
@@ -60,6 +66,9 @@ fn triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates(
 
 /// Spec: RDF 1.2 §3.1, triple equality requires equality of all three
 /// components.
+/// Requirement RDF12-TRIPLE-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples> — Triple equality depends on subject, predicate and object independently.
+/// Requirement RDF12-TERM-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms> — Term equality respects kind and corresponding component equality.
+/// Requirement RDF12-TRIPLE-TERM-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triple-terms> — Triple-term equality is structural triple equality.
 #[test]
 fn triple_equality_changes_with_each_component_independently() {
     let original = triple(Subject::Iri(iri("urn:s")), "urn:p", Term::Iri(iri("urn:o")));
@@ -88,6 +97,11 @@ fn triple_equality_changes_with_each_component_independently() {
 }
 
 /// Spec: RDF 1.1 §3.1 / RDF 1.2 §3.2, term kinds are disjoint.
+/// Requirement RDF11-DISTINCT-KINDS: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples> — IRI, literal and blank-node kinds remain distinguishable.
+/// Requirement RDF12-DISTINCT-KINDS: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms> — IRI, literal and blank-node kinds remain distinguishable.
+/// Requirement RDF11-BLANK-DISJOINT: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-blank-nodes> — Blank-node identity is distinct from IRI/literal identity.
+/// Requirement RDF12-BLANK-DISJOINT: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-blank-nodes> — Blank-node identity is distinct from IRI/literal identity.
+/// Requirement RDF12-TERM-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms> — Term equality respects kind and corresponding component equality.
 #[test]
 fn identical_text_does_not_collapse_distinct_term_kinds() {
     let text = "urn:identical";
@@ -105,6 +119,10 @@ fn identical_text_does_not_collapse_distinct_term_kinds() {
 }
 
 /// Spec: RDF 1.1 §3.2 / RDF 1.2 §3.3, IRI syntax and optional fragment.
+/// Requirement RDF11-IRI-SYNTAX: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs> — IRI syntax excludes relative references.
+/// Requirement RDF12-IRI-SYNTAX: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs> — IRI syntax excludes relative references.
+/// Requirement RDF11-IRI-FRAGMENT: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs> — An IRI can contain a fragment identifier.
+/// Requirement RDF12-IRI-FRAGMENT: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs> — An IRI can contain a fragment identifier.
 #[test]
 fn iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments() {
     for text in [
@@ -133,6 +151,8 @@ fn iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments() {
 
 /// Spec: RDF 1.2 §2.2 and §3.4, scalar strings and exact case-sensitive lexical
 /// identity.
+/// Requirement RDF12-SCALAR-STRINGS: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#rdf-strings> — RDF strings include empty scalar sequences and exclude surrogates.
+/// Requirement RDF12-STRING-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#rdf-strings> — String identity preserves code-point sequence and case.
 #[test]
 fn lexical_identity_preserves_scalar_sequence_without_normalization() {
     for (first, second) in [("é", "e\u{301}"), ("Text", "text"), ("\0", "")] {
@@ -148,6 +168,12 @@ fn lexical_identity_preserves_scalar_sequence_without_normalization() {
 }
 
 /// Spec: RDF 1.1 §3.3 / RDF 1.2 §3.4, lexical, datatype, language components.
+/// Requirement RDF11-LITERAL-LEXICAL-EQ: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Literal identity includes exact lexical form.
+/// Requirement RDF12-LITERAL-LEXICAL-EQ: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Literal identity includes exact lexical form.
+/// Requirement RDF11-LITERAL-DATATYPE-EQ: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Literal identity includes the datatype IRI.
+/// Requirement RDF12-LITERAL-DATATYPE-EQ: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Literal identity includes the datatype IRI.
+/// Requirement RDF11-LITERAL-LANG-EQ: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Literal identity distinguishes different language tags and absent language.
+/// Requirement RDF12-LITERAL-LANG-EQ: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Literal identity distinguishes different language tags and absent language.
 #[test]
 fn each_literal_identity_component_is_observable() {
     let datatype = iri("urn:a");
@@ -162,6 +188,8 @@ fn each_literal_identity_component_is_observable() {
 
 /// Spec: RDF 1.1 §3.4 / RDF 1.2 §3.5, implementation identifiers need no RDF
 /// syntax spelling.
+/// Requirement RDF11-BLANK-IDENTIFIER: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-blank-nodes> — Implementation identifiers need not be concrete-syntax tokens.
+/// Requirement RDF12-BLANK-IDENTIFIER: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-blank-nodes> — Implementation identifiers need not be concrete-syntax tokens.
 #[test]
 fn blank_node_identifiers_do_not_inherit_turtle_token_rules() {
     for identifier in ["not a Turtle label", "\0", "é/名", "urn:iri-looking-label"] {
@@ -173,6 +201,10 @@ fn blank_node_identifiers_do_not_inherit_turtle_token_rules() {
 }
 
 /// Spec: RDF 1.1 §4 / RDF 1.2 §4, graph names and shared blank-node identity.
+/// Requirement RDF11-GRAPH-NAME: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset> — Graph-name domain: IRI or blank node; default graph is unnamed.
+/// Requirement RDF12-GRAPH-NAME: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset> — Graph-name domain: IRI or blank node; default graph is unnamed.
+/// Requirement RDF11-BLANK-SHARING: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset> — Blank-node identity can be shared between graph positions.
+/// Requirement RDF12-BLANK-SHARING: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset> — Blank-node identity can be shared between graph positions.
 #[test]
 fn graph_positions_keep_shared_blank_nodes_and_reject_literal_names() {
     let node = blank("shared");

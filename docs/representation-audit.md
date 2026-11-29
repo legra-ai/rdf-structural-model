@@ -5,7 +5,7 @@ nav_order: 6
 ---
 # Representation audit
 
-Audit date: 29 November 2026. Reviewed package: `rdf-structural-model` 0.7.1; repository base: [59fa6e8](https://github.com/legra-ai/rdf-structural-model/tree/59fa6e8bef0d252269a1998d0dffba7e8c31437b). This audit covers public value types, constructors, identity, standard/generalized conversions and Serde boundaries. It does not certify a parser, store or reasoner.
+Audit date: 29 November 2026. Reviewed package: `rdf-structural-model` 0.7.2; repository base: [c5c9692](https://github.com/legra-ai/rdf-structural-model/tree/c5c96921fb29b5a6fc6687cca6f5caa4edee6625). This audit covers public value types, constructors, identity, standard/generalized conversions and Serde boundaries. It does not certify a parser, store or reasoner.
 
 ## Reference revisions
 
@@ -21,6 +21,8 @@ The crate supplies the standard RDF 1.2 term and statement forms within its docu
 The earlier statement that all RDF 1.1 structural values are representable was too broad. The crate deliberately applies RDF 1.2 facet rules and language identity. It has no strict RDF 1.1 or RDF 1.2-basic profile validator. The concrete differences below must remain visible.
 
 ## Types and test evidence
+
+The [requirement-to-test inventory](requirements.md) gives each model clause a named Rust unit test with the exact dated specification reference. Known differences and requirements outside the value library are separate from implemented coverage.
 
 Section columns point into the reference revisions above. Test files are executable crate-local evidence; source modules identify where the behavior is implemented.
 

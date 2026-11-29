@@ -54,6 +54,8 @@ fn assert_round_trip(value: &Quad) {
 }
 
 /// Spec: RDF 1.1 Concepts §3.3; RDF 1.2 Concepts §3.4.
+/// Requirement RDF11-SIMPLE-STRING: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Simple string representation agrees with explicit xsd:string.
+/// Requirement RDF12-SIMPLE-STRING: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#representation-of-literals> — Simple string representation agrees with explicit xsd:string.
 #[test]
 fn rdf11_simple_string_and_explicit_xsd_string_are_the_same_term() {
     let simple = Literal::string("unchanged\ntext");
@@ -77,6 +79,7 @@ struct LiteralInput {
 
 /// Spec: RDF 1.1 Concepts §3.3; RDF 1.2 Concepts §3.4.
 /// The selected RDF 1.2 contract cannot carry this facet-free historical use.
+/// Requirement RDF11-RESERVED-DATATYPE: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Historical facet-free use of an IRI now reserved by RDF 1.2.
 #[test]
 fn rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets() {
     let metadata = LiteralMetadata::new(iri(RDF_DIR_LANG_STRING), LiteralFacets::None);
@@ -101,6 +104,12 @@ fn rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets() {
 }
 
 /// Spec: RDF 1.1 Concepts §§3.3, 5; RDF 1.2 Concepts §§3.4, 5, Appendix A.
+/// Requirement RDF11-DATATYPE-IRI: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — A literal retains its datatype IRI.
+/// Requirement RDF12-DATATYPE-IRI: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — A literal retains its datatype IRI.
+/// Requirement RDF11-ILL-TYPED-ACCEPT: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Ill-typed lexical forms remain structural literals.
+/// Requirement RDF12-ILL-TYPED-ACCEPT: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#literal-value> — Ill-typed lexical forms remain structural literals.
+/// Requirement RDF11-UNKNOWN-DATATYPE: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#datatype-iris> — Unknown datatype payloads are retained without evaluation.
+/// Requirement RDF12-UNKNOWN-DATATYPE: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#datatype-iris> — Unknown datatype payloads are retained without evaluation.
 #[test]
 fn datatype_payloads_remain_opaque_in_each_standard_graph_position() {
     // bounded: five fixed datatype fixtures, each in three graph positions.
@@ -130,6 +139,7 @@ fn datatype_payloads_remain_opaque_in_each_standard_graph_position() {
 }
 
 /// Spec: RDF 1.2 Concepts §§2, 3.4, 4.3: basic includes directional literals.
+/// Requirement RDF12-DIRECTION-VALUES: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Both ltr and rtl are represented distinctly.
 #[test]
 fn rdf12_basic_directional_values_preserve_spelling_and_both_directions() {
     for direction in [BaseDirection::Ltr, BaseDirection::Rtl] {
@@ -156,6 +166,7 @@ fn rdf12_basic_directional_values_preserve_spelling_and_both_directions() {
 }
 
 /// Spec: RDF 1.2 Concepts §§2, 3.1, 3.6: full adds object-position triples.
+/// Requirement RDF12-TRIPLE-OBJECT: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples> — Full RDF 1.2 admits recursively nested object-position triples.
 #[test]
 fn rdf12_full_nested_objects_do_not_become_standard_subjects() {
     let leaf = Triple::new(

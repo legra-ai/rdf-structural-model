@@ -37,6 +37,8 @@ fn assert_round_trip(literal: &Literal) {
 }
 
 /// Spec: RDF 1.2 Concepts §3.4 Literals.
+/// Requirement RDF11-LEXICAL-STRING: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Lexical forms retain their Unicode string payload.
+/// Requirement RDF12-LEXICAL-STRING: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Lexical forms retain their Unicode string payload.
 #[test]
 fn unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation() {
     // bounded: sixteen scalar-boundary fixtures, each at most four UTF-8 bytes.

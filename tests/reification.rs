@@ -7,7 +7,6 @@ use common::strategy;
 use iri_rfc3987::Iri;
 use proptest::prelude::*;
 use rdf_structural_model::{
-    BaseDirection,
     BlankNodeId,
     Literal,
     ModelError,
@@ -100,20 +99,6 @@ fn rdf_vocabulary_constants_share_the_rdf_namespace() {
         let local = constant.strip_prefix(RDF_NAMESPACE).unwrap();
         assert!(!local.is_empty() && !local.contains(['#', '/']));
     }
-}
-
-/// Spec: RDF 1.2 Concepts §3.4 Literals ("The textual representation of base
-/// direction MUST be lowercase", added after CR 2026-04-07).
-#[test]
-fn base_direction_is_lowercase_only() {
-    assert_eq!(
-        serde_json::to_string(&BaseDirection::Rtl).unwrap(),
-        r#""rtl""#
-    );
-    for upper in [r#""LTR""#, r#""Rtl""#] {
-        assert!(serde_json::from_str::<BaseDirection>(upper).is_err());
-    }
-    assert_eq!(BaseDirection::Ltr.as_str(), "ltr");
 }
 
 proptest! {
