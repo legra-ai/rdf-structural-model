@@ -36,12 +36,13 @@ def main():
 
         # Execute from the extracted archive, with no repository test sources.
         unpacked = target / "unpacked" / stem
-        for selection in ["--all-targets", "--doc"]:
-            subprocess.run(
-                ["cargo", "test", "--locked", selection,
-                 "--target-dir", str(target / "test-build")],
-                cwd=unpacked, check=True,
-            )
+        for features in [[], ["--all-features"]]:
+            for selection in ["--all-targets", "--doc"]:
+                subprocess.run(
+                    ["cargo", "test", "--locked", selection, *features,
+                     "--target-dir", str(target / "test-build")],
+                    cwd=unpacked, check=True,
+                )
 
 
 if __name__ == "__main__":

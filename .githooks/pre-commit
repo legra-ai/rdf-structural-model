@@ -11,7 +11,7 @@ if ! ./scripts/fmt.sh --check; then
 fi
 
 echo "Running clippy with the repository toolchain..."
-if ! cargo clippy --lib --tests -- -D warnings; then
+if ! cargo clippy --lib --tests --all-features -- -D warnings; then
     echo "Clippy check failed."
     exit 1
 fi
