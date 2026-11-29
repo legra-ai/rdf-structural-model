@@ -1,0 +1,42 @@
+---
+title: Standards coverage
+nav_order: 5
+---
+# Standards coverage
+
+The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 November 2026](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/). Representation of a concept does not establish complete syntax, semantics or implementation conformance.
+
+## Standard structural concepts
+
+| Concept | Structural support | Boundary |
+| --- | --- | --- |
+| IRIs (§3.3) | Shared checked IRI type; exact text identity. | No normalization or dereferencing. |
+| Literals (§3.4) | Exact UTF-8 lexical forms, datatype, checked language/direction pairing. | No lexical-to-value mapping, datatype evaluation or ill-typed-value detection. |
+| Blank nodes (§3.5) | Application-scoped local identity. | No global IDs or automatic import scope allocation. |
+| Triples (§3.1) | Position-typed subject, predicate and object. | One statement, not a graph container. |
+| Triple terms (§3.6) | Recursive object-position triple terms; decoding depth cap. | No concrete RDF-star syntax parser. |
+| Reification (§1.5) | Structural recognition/reconstruction using `rdf:reifies`. | No assertion of the reified triple. |
+| Graph comparison (§3.7) | Term equality and a documented structural total order. | No graph isomorphism or entailment comparison. |
+| Quads (§4.3) | Triple plus explicit default/IRI/blank-node graph position. | No dataset container or dataset-level algorithms. |
+| Generalized RDF (§7.2) | Separate generalized values and checked conversion to standard positions. | Explicit nonstandard domain. |
+| Symmetric RDF (§7.1) | Representable in generalized values. | No dedicated symmetric type; invalid standard subjects are rejected. |
+
+RDF 1.1 structural values are representable within the model's RDF 1.2 domain. There is no separate RDF 1.1 mode that prevents newer terms. Applications requiring a restricted profile must validate that profile at their boundary. This crate does not claim all of RDF 1.1 or RDF 1.2 semantics.
+
+## Experimental contracts
+
+| Contract | Availability | Status |
+| --- | --- | --- |
+| Caller-typed term/subject/graph extensions | Explicit extension type parameter. | Application-defined semantics; default `NoExtension` rejects them. |
+| Metadata independent of payload | `LiteralMetadata` and `LiteralFacets`. | Standard or experimental validation is requested explicitly. |
+| Arbitrary-byte literals | Optional `experimental-byte-literals` feature. | Portable experimental contract, not a W3C RDF version. |
+
+There is no published RDF 1.3 claim here. Experimental extensions are named by capability rather than grouped under an invented standard-version feature.
+
+## Outside this crate
+
+Graph/dataset containers, parsers and writers for RDF syntaxes, version announcements, content negotiation, fragment-identifier interpretation, datatype value spaces, inference, SHACL validation, SPARQL evaluation, storage and payload resolution are outside the model.
+
+## Evidence
+
+The [README specification table](https://github.com/legra-ai/rdf-structural-model#specification-coverage) maps dated sections to behavior. [Integration tests](https://github.com/legra-ai/rdf-structural-model/tree/main/tests) cover structural identity, metadata failures, depth limits, generalized conversion, JSON/Postcard roundtrips and optional byte values. CI also tests the extracted crate archive. Documentation examples are compiled in both default and experimental feature configurations by `scripts/test-doc-examples.py`.

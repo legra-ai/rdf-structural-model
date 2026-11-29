@@ -1,0 +1,62 @@
+name: Documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          toolchain: 1.99.1
+          rustflags: -D warnings
+      - uses: EKGF/grapharch@7658a95413d0cda7638ff1880f24624586d5876e # v0.2.41
+        id: grapharch
+        with:
+          mode: install
+      - name: Compile guide examples in both feature modes
+        run: python3 scripts/test-doc-examples.py
+      - name: Test link validation
+        run: python3 scripts/test-doc-links.py
+      - name: Build guides, API reference and check links
+        env:
+          GRAPHARCH: ${{ steps.grapharch.outputs.binary-path }}
+        run: python3 scripts/build-docs.py --grapharch "$GRAPHARCH"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: documentation
+          path: target/documentation/site
+          if-no-files-found: error
+          include-hidden-files: true
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: target/documentation/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
