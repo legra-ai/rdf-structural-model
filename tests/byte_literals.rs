@@ -168,9 +168,29 @@ fn payload_carrier_bookkeeping_does_not_enter_literal_identity() {
     )
     .unwrap();
     assert_eq!(left, right);
+    let json = serde_json::to_string(&left).unwrap();
+    let decoded: ByteLiteral = serde_json::from_str(&json).unwrap();
+    assert_eq!(decoded.payload(), left.payload());
+    assert!(!json.contains("bookkeeping"));
     let mut left_hash = DefaultHasher::new();
     let mut right_hash = DefaultHasher::new();
     left.hash(&mut left_hash);
     right.hash(&mut right_hash);
     assert_eq!(left_hash.finish(), right_hash.finish());
+}
+
+#[test]
+fn streaming_metadata_checks_the_same_profile_without_a_payload() {
+    let extended = metadata("mime:text/plain", language());
+    assert!(extended.validate_standard().is_err());
+    assert!(extended.validate_experimental_byte_literal().is_ok());
+    let invalid = metadata("urn:plain", language());
+    assert_eq!(
+        invalid.validate_experimental_byte_literal(),
+        Err(ModelError::InconsistentLiteralFacets)
+    );
+    assert_eq!(
+        ByteLiteral::try_new(Vec::<u8>::new(), invalid).unwrap_err(),
+        ModelError::InconsistentLiteralFacets
+    );
 }

@@ -7,6 +7,7 @@ use std::hash::{
 
 use borrow_or_share::Bos;
 use iri_rfc3987::Iri;
+use serde::ser::SerializeStruct;
 
 use crate::{
     LiteralMetadata,
@@ -22,16 +23,14 @@ use crate::{
 /// facets. Language datatypes require their standard facets; `mime:` datatype
 /// IRIs additionally permit optional language and direction. Direction always
 /// requires language.
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Deserialize)]
 #[serde(
     try_from = "ByteLiteralInput<Bytes, Text>",
     bound(
-        serialize = "Bytes: serde_bytes::Serialize, Text: serde::Serialize",
         deserialize = "Bytes: serde_bytes::Deserialize<'de>, Text: serde::Deserialize<'de>, Iri<Text>: serde::Deserialize<'de>"
     )
 )]
 pub struct ByteLiteral<Bytes: AsRef<[u8]> = Vec<u8>, Text: Bos<str> + AsRef<str> = String> {
-    #[serde(with = "serde_bytes")]
     payload: Bytes,
     metadata: LiteralMetadata<Text>,
 }
@@ -46,9 +45,7 @@ impl<Bytes: AsRef<[u8]>, Text: Bos<str> + AsRef<str>> ByteLiteral<Bytes, Text> {
     /// # Errors
     /// Returns [`ModelError::InconsistentLiteralFacets`] for disallowed facets.
     pub fn try_new(payload: Bytes, metadata: LiteralMetadata<Text>) -> Result<Self, ModelError> {
-        if !metadata.datatype().as_str().starts_with("mime:") {
-            metadata.validate_standard()?;
-        }
+        metadata.validate_experimental_byte_literal()?;
         Ok(Self { payload, metadata })
     }
 
@@ -113,5 +110,36 @@ impl<Bytes: AsRef<[u8]>, Text: Bos<str> + AsRef<str> + Hash> Hash for ByteLitera
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.payload().hash(state);
         self.metadata.hash(state);
+    }
+}
+
+impl<Text: Bos<str> + AsRef<str>> LiteralMetadata<Text> {
+    /// Check the explicit experimental byte-literal datatype/facet profile.
+    ///
+    /// This metadata-only check performs no payload access or value evaluation.
+    /// It permits optional language/direction for exact `mime:` datatype IRIs;
+    /// every other datatype uses the standard structural facet pairing. It
+    /// does not validate a MIME media type or change
+    /// [`Self::validate_standard`].
+    ///
+    /// # Errors
+    /// Returns [`ModelError::InconsistentLiteralFacets`] for disallowed facets.
+    pub fn validate_experimental_byte_literal(&self) -> Result<(), ModelError> {
+        if self.datatype().as_str().starts_with("mime:") {
+            Ok(())
+        } else {
+            self.validate_standard()
+        }
+    }
+}
+
+impl<Bytes: AsRef<[u8]>, Text: Bos<str> + AsRef<str> + serde::Serialize> serde::Serialize
+    for ByteLiteral<Bytes, Text>
+{
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut output = serializer.serialize_struct("ByteLiteral", 2)?;
+        output.serialize_field("payload", serde_bytes::Bytes::new(self.payload()))?;
+        output.serialize_field("metadata", &self.metadata)?;
+        output.end()
     }
 }

@@ -227,6 +227,9 @@ language without direction, `rdf:dirLangString` requires language and direction,
 `mime:` datatype IRIs allow optional language/direction, and every other datatype
 forbids those facets. The facet type makes direction without language impossible.
 Construction does not decode payload bytes or establish datatype value validity.
+Streaming adapters can call `LiteralMetadata::validate_experimental_byte_literal()`
+before receiving payload bytes; construction uses the same check. Payload carrier
+bookkeeping is excluded from equality, hashing and serialization.
 
 Use `Term::Extension` with an explicitly selected payload type to embed byte
 literals. Enabling the feature does not change standard `Literal` validation or
