@@ -1,5 +1,10 @@
 //! Experimental exact byte payloads, independent of storage and value
 //! evaluation.
+use std::hash::{
+    Hash,
+    Hasher,
+};
+
 use borrow_or_share::Bos;
 use iri_rfc3987::Iri;
 
@@ -17,7 +22,7 @@ use crate::{
 /// facets. Language datatypes require their standard facets; `mime:` datatype
 /// IRIs additionally permit optional language and direction. Direction always
 /// requires language.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[serde(
     try_from = "ByteLiteralInput<Bytes, Text>",
     bound(
@@ -90,5 +95,23 @@ impl<Bytes: AsRef<[u8]>, Text: Bos<str> + AsRef<str>> TryFrom<ByteLiteralInput<B
     type Error = ModelError;
     fn try_from(input: ByteLiteralInput<Bytes, Text>) -> Result<Self, Self::Error> {
         Self::try_new(input.payload, input.metadata)
+    }
+}
+
+impl<Bytes, OtherBytes, Text> PartialEq<ByteLiteral<OtherBytes, Text>> for ByteLiteral<Bytes, Text>
+where
+    Bytes: AsRef<[u8]>,
+    OtherBytes: AsRef<[u8]>,
+    Text: Bos<str> + AsRef<str> + PartialEq,
+{
+    fn eq(&self, other: &ByteLiteral<OtherBytes, Text>) -> bool {
+        self.payload() == other.payload() && self.metadata == other.metadata
+    }
+}
+impl<Bytes: AsRef<[u8]>, Text: Bos<str> + AsRef<str> + Eq> Eq for ByteLiteral<Bytes, Text> {}
+impl<Bytes: AsRef<[u8]>, Text: Bos<str> + AsRef<str> + Hash> Hash for ByteLiteral<Bytes, Text> {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.payload().hash(state);
+        self.metadata.hash(state);
     }
 }

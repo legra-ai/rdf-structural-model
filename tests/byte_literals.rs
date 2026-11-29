@@ -138,3 +138,39 @@ fn nested_json_and_postcard_preserve_extended_values_and_checked_decode() {
     .unwrap();
     assert!(postcard::from_bytes::<ByteLiteral>(&bad).is_err());
 }
+
+#[derive(Debug, PartialEq, Eq, Hash)]
+struct PayloadCarrier {
+    bytes: [u8; 3],
+    bookkeeping: u8,
+}
+impl AsRef<[u8]> for PayloadCarrier {
+    fn as_ref(&self) -> &[u8] {
+        &self.bytes
+    }
+}
+#[test]
+fn payload_carrier_bookkeeping_does_not_enter_literal_identity() {
+    let left = ByteLiteral::try_new(
+        PayloadCarrier {
+            bytes: [0, 255, 128],
+            bookkeeping: 1,
+        },
+        metadata("mime:text/plain", language()),
+    )
+    .unwrap();
+    let right = ByteLiteral::try_new(
+        PayloadCarrier {
+            bytes: [0, 255, 128],
+            bookkeeping: 2,
+        },
+        metadata("mime:text/plain", language()),
+    )
+    .unwrap();
+    assert_eq!(left, right);
+    let mut left_hash = DefaultHasher::new();
+    let mut right_hash = DefaultHasher::new();
+    left.hash(&mut left_hash);
+    right.hash(&mut right_hash);
+    assert_eq!(left_hash.finish(), right_hash.finish());
+}
