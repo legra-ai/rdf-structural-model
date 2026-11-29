@@ -1,0 +1,22 @@
+---
+title: RDF structural model
+nav_order: 0
+permalink: /
+---
+# RDF structural model
+
+Owned and borrowed RDF values for Rust, with explicit extension types and checked Serde decoding.
+
+Use this crate when a parser, evaluator, adapter or application needs to exchange individual RDF terms and statements. It preserves lexical identity and blank-node scope; it does not parse RDF syntax, store a graph or execute reasoning.
+
+- [Get started](getting-started.md): construct terms, triples and quads.
+- [Standard RDF values](standard-values.md): positions, identity, language and reification.
+- [Ownership and serialization](serialization.md): borrowed values, checked decoding and limits.
+- [Experimental extensions](extensions.md): typed payloads and optional byte literals.
+- [Standards coverage](coverage.md): represented concepts and deliberate boundaries.
+- [Rust API reference](https://legra-ai.github.io/rdf-structural-model/api/rdf_structural_model/index.html): generated from the same checkout, with all features enabled.
+- [Build and contribute](contributing.md): reproduce and validate this publication.
+
+The current baseline is the dated RDF 1.2 Concepts draft of 16 November 2026. This is a structural representation contract, not a claim of complete RDF conformance. Experimental capabilities do not define an RDF 1.3 standard.
+
+Source and issue tracking: [GitHub](https://github.com/legra-ai/rdf-structural-model). Package: [crates.io](https://crates.io/crates/rdf-structural-model). License: MIT OR Apache-2.0.

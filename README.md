@@ -2,6 +2,9 @@
 
 Owned and borrowed RDF 1.2 semantic values with typed extension payloads.
 
+[Guides and standards coverage](https://legra-ai.github.io/rdf-structural-model/)
+· [Rust API reference](https://legra-ai.github.io/rdf-structural-model/api/rdf_structural_model/index.html)
+
 This crate separates term identity from datatype value evaluation and storage.
 It preserves exact literal lexical forms and scoped blank-node identity.
 Semantic values use Serde directly, including non-self-describing binary formats.
