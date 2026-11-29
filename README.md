@@ -72,6 +72,10 @@ The order is structural, for sorting and deduplication. It is not SPARQL
 
 ## Specification coverage
 
+The [representation audit](https://legra-ai.github.io/rdf-structural-model/representation-audit/)
+maps RDF 1.1 and RDF 1.2 sections to source/tests and records profile differences,
+IRI-resolution obligations, nesting limits and excluded graph-level behavior.
+
 Every test carries a `/// Spec: RDF 1.2 Concepts §…` doc line naming the
 sections it covers. Against the 16 November 2026 draft:
 
