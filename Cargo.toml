@@ -13,6 +13,10 @@ keywords = ["rdf", "rdf12", "serde", "semantic-web"]
 categories = ["data-structures", "encoding"]
 include = ["Cargo.toml", "README.md", "LICENSE-APACHE", "LICENSE-MIT", "build.rs", "src/**/*.rs", "tests/**/*.rs", "tests/fixtures/**"]
 
+[[test]]
+name = "byte_literals"
+required-features = ["experimental-byte-literals"]
+
 [features]
 default = []
 experimental-byte-literals = ["dep:serde_bytes"]

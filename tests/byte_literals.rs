@@ -1,4 +1,3 @@
-#![cfg(feature = "experimental-byte-literals")]
 //! Experimental byte-literal identity, profile checks and nested serialization.
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{
