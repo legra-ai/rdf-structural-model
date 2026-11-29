@@ -213,3 +213,28 @@ hooks run pinned formatting and Clippy. Main CI is the sole release publisher
 and uses the shared `legra-ai/github-actions` tested-revision pipeline.
 
 Licensed under MIT OR Apache-2.0.
+
+## Experimental byte literals
+
+The opt-in `experimental-byte-literals` feature exposes `ByteLiteral<Bytes, Text>`
+(default `Vec<u8>, String`). Its payload is exact arbitrary bytes; datatype and
+facets reuse `LiteralMetadata`. Equality and hashing do not perform datatype
+value comparison. This is an experimental extension contract, not a W3C RDF
+version or standard literal form.
+
+`ByteLiteral::try_new` checks this explicit profile: `rdf:langString` requires
+language without direction, `rdf:dirLangString` requires language and direction,
+`mime:` datatype IRIs allow optional language/direction, and every other datatype
+forbids those facets. The facet type makes direction without language impossible.
+Construction does not decode payload bytes or establish datatype value validity.
+
+Use `Term::Extension` with an explicitly selected payload type to embed byte
+literals. Enabling the feature does not change standard `Literal` validation or
+standard-only decoders. `as_ref()` borrows payload and metadata without copying
+payload bytes. Serde checks construction invariants, including when nested;
+Postcard can lend byte slices and metadata strings from its input. JSON byte
+arrays decode into owned payloads; borrowed decoding requires a lending format.
+
+No storage identity, address, codec, placement, encryption or payload resolver is
+part of the value. Owned payloads are caller-bounded; streams and graph-sized
+relations are not collected by this model.

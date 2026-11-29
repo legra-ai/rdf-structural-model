@@ -3,6 +3,8 @@
 
 mod blank_node;
 mod borrowed;
+#[cfg(feature = "experimental-byte-literals")]
+mod byte_literal;
 mod decode;
 mod direction;
 mod error;
@@ -17,6 +19,8 @@ mod term;
 mod vocabulary;
 
 pub use blank_node::BlankNodeId;
+#[cfg(feature = "experimental-byte-literals")]
+pub use byte_literal::ByteLiteral;
 pub use direction::BaseDirection;
 pub use error::ModelError;
 pub use generalized::{
