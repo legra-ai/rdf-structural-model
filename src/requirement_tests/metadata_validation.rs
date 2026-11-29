@@ -1,7 +1,12 @@
 //! Metadata-only readers share standard literal invariants with constructors.
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+use serde::{
+    Serialize,
+    Serializer,
+};
+
+use crate::{
     BaseDirection,
     LanguageTag,
     Literal,
@@ -13,10 +18,6 @@ use rdf_structural_model::{
     Subject,
     Term,
     XSD_STRING,
-};
-use serde::{
-    Serialize,
-    Serializer,
 };
 
 fn iri(text: &str) -> Iri<String> {

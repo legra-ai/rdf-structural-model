@@ -1,6 +1,6 @@
 //! Language-tag errors name the failing part; accessors expose the parts.
 
-use rdf_structural_model::{
+use crate::{
     LanguageTag,
     LanguageTagErrorReason as Reason,
     ModelError,

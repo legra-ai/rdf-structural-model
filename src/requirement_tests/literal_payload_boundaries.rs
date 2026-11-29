@@ -7,7 +7,8 @@
 //! independently of the xsd:string lexical space.
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+
+use crate::{
     BaseDirection,
     BlankNodeId,
     GraphName,

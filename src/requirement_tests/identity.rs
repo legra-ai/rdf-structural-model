@@ -1,7 +1,8 @@
 //! Identity invariants are shared independently of a backend.
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+
+use crate::{
     BaseDirection,
     BlankNodeId,
     LanguageTag,

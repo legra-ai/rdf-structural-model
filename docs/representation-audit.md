@@ -27,16 +27,16 @@ Section columns point into the reference revisions above. Test files are executa
 | Subject | RDF 1.1 | RDF 1.2 | Implementation and evidence |
 | --- | --- | --- | --- |
 | Statement positions and distinct term kinds | §3.1 | §§3.1–3.2 | [`term.rs`](../src/term.rs), [`statement.rs`](../src/statement.rs); `standard_subjects_reject_literal_and_triple_term_positions` in [serde_contract.rs](../tests/serde_contract.rs). Predicates are typed IRIs. |
-| IRI identity | §3.2 | §3.3 | Shared `Iri`; `rdf_iri_identity_does_not_apply_uri_normalization` in [contract_audit.rs](../tests/contract_audit.rs). Resolution is a separate input requirement, discussed below. |
-| Exact lexical forms and datatype IRIs | §3.3 | §3.4 | [`literal.rs`](../src/literal.rs); `literal_identity_preserves_lexical_form` in [identity.rs](../tests/identity.rs). |
-| Language structure and facets | §3.3 | §3.4 | [`language/parse.rs`](../src/language/parse.rs), `LiteralMetadata::validate_standard`; [language_tag_errors.rs](../tests/language_tag_errors.rs), [metadata_validation.rs](../tests/metadata_validation.rs) and [serde_rejection.rs](../tests/serde_rejection.rs). |
-| Language identity and direction | See differences below | §3.4 | `language_identity_is_case_insensitive_and_direction_sensitive` in [identity.rs](../tests/identity.rs); `base_direction_is_lowercase_only` in [reification.rs](../tests/reification.rs). |
-| Unicode payloads | §3.3 | §§2.2, 3.4 | Rust UTF-8 text plus `unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation` in [literal_payload_boundaries.rs](../tests/literal_payload_boundaries.rs). |
-| Blank-node identity | §3.4 | §3.5 | [`blank_node.rs`](../src/blank_node.rs); `blank_node_labels_are_scoped` in [identity.rs](../tests/identity.rs), nested scope preservation in [contract_audit.rs](../tests/contract_audit.rs). |
-| Recursive triple terms | Not a standard term kind | §§3.1–3.2, 3.6 | Owned boxes and recursive checked decoding; [nesting_depth.rs](../tests/nesting_depth.rs) checks the limit, one level over it, and hostile inputs in JSON/Postcard. |
+| IRI identity | §3.2 | §3.3 | Shared `Iri`; `rdf_iri_identity_does_not_apply_uri_normalization` in [contract_audit.rs](../src/requirement_tests/contract_audit.rs). Resolution is a separate input requirement, discussed below. |
+| Exact lexical forms and datatype IRIs | §3.3 | §3.4 | [`literal.rs`](../src/literal.rs); `literal_identity_preserves_lexical_form` in [identity.rs](../src/requirement_tests/identity.rs). |
+| Language structure and facets | §3.3 | §3.4 | [`language/parse.rs`](../src/language/parse.rs), `LiteralMetadata::validate_standard`; [language_tag_errors.rs](../src/requirement_tests/language_tag_errors.rs), [metadata_validation.rs](../src/requirement_tests/metadata_validation.rs) and [serde_rejection.rs](../src/requirement_tests/serde_rejection.rs). |
+| Language identity and direction | See differences below | §3.4 | `language_identity_is_case_insensitive_and_direction_sensitive` in [identity.rs](../src/requirement_tests/identity.rs); `base_direction_is_lowercase_only` in [reification.rs](../tests/reification.rs). |
+| Unicode payloads | §3.3 | §§2.2, 3.4 | Rust UTF-8 text plus `unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation` in [literal_payload_boundaries.rs](../src/requirement_tests/literal_payload_boundaries.rs). |
+| Blank-node identity | §3.4 | §3.5 | [`blank_node.rs`](../src/blank_node.rs); `blank_node_labels_are_scoped` in [identity.rs](../src/requirement_tests/identity.rs), nested scope preservation in [contract_audit.rs](../src/requirement_tests/contract_audit.rs). |
+| Recursive triple terms | Not a standard term kind | §§3.1–3.2, 3.6 | Owned boxes and recursive checked decoding; [nesting_depth.rs](../src/requirement_tests/nesting_depth.rs) checks the limit, one level over it, and hostile inputs in JSON/Postcard. |
 | Reifying statements | Ordinary vocabulary triples; no RDF 1.2 helper semantics | §1.5 | [`reification.rs`](../src/reification.rs); [reification.rs tests](../tests/reification.rs) check reconstruction and both rejection cases. Neither construction nor recognition asserts another statement. |
 | Graph positions and shared blank-node scope | §4 | §§4, 4.3 | `GraphName` and `Quad`; `nested_triples_and_every_standard_graph_position_round_trip` in [serde_contract.rs](../tests/serde_contract.rs). Scope can be reused across graph positions. |
-| Symmetric/generalized statements | §7 | §§7.1–7.2 | [`generalized/conversion.rs`](../src/generalized/conversion.rs); [generalized.rs](../tests/generalized.rs) checks nonstandard positions, recursive projection failures and borrowed roundtrips. |
+| Symmetric/generalized statements | §7 | §§7.1–7.2 | [`generalized/conversion.rs`](../src/generalized/conversion.rs); [generalized.rs](../src/requirement_tests/generalized.rs) checks nonstandard positions, recursive projection failures and borrowed roundtrips. |
 | Owned/borrowed representation | Crate contract | Crate contract | [borrowed.rs](../src/borrowed.rs), [serde_contract.rs](../tests/serde_contract.rs), [property_round_trip.rs](../tests/property_round_trip.rs), [golden.rs](../tests/golden.rs). Serde is not an RDF concrete syntax. |
 | Total order | Crate contract | Crate contract | [term_order.rs](../tests/term_order.rs); structural order agrees with equality/hashing and does not implement graph isomorphism or SPARQL ordering. |
 
@@ -64,7 +64,7 @@ Selecting the default empty feature set does not prohibit directional literals o
 
 `Iri::parse` checks IRI syntax; it does not resolve a reference against a base or establish scheme-specific suitability as a global reference. The parser/adapter must supply already resolved IRIs. The model never rewrites text during comparison.
 
-The raw `a/../b` fixtures in `contract_audit.rs` demonstrate the exact comparison contract; they are not proof that unresolved input meets RDF 1.2 admission requirements. The §3.3.1 reference-IRI guidance also does not become an HTTP/DID scheme validator merely because an `Iri` can be constructed.
+The raw `a/../b` fixtures in `requirement_tests/contract_audit.rs` demonstrate the exact comparison contract; they are not proof that unresolved input meets RDF 1.2 admission requirements. The §3.3.1 reference-IRI guidance also does not become an HTTP/DID scheme validator merely because an `Iri` can be constructed.
 
 ### Depth and construction
 

@@ -7,7 +7,9 @@ use std::hash::{
 };
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+use serde::Serialize;
+
+use crate::{
     BaseDirection,
     BlankNodeId,
     LanguageTag,
@@ -20,7 +22,6 @@ use rdf_structural_model::{
     Term,
     Triple,
 };
-use serde::Serialize;
 
 fn iri(text: &str) -> Iri<String> {
     Iri::parse(text).unwrap().into()

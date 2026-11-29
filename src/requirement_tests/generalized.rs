@@ -1,6 +1,7 @@
 //! Generalized statements retain exact terms without weakening standard RDF.
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+
+use crate::{
     BlankNodeId,
     GeneralizedGraphName,
     GeneralizedQuad,

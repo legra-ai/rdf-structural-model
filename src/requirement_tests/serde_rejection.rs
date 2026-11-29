@@ -1,7 +1,10 @@
 //! Malformed input cannot bypass model invariants, including in nested values.
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+
+use crate::{
     BlankNodeId,
     LanguageTag,
     Literal,
@@ -10,8 +13,6 @@ use rdf_structural_model::{
     RDF_DIR_LANG_STRING,
     RDF_LANG_STRING,
 };
-use serde::Serialize;
-use serde::de::DeserializeOwned;
 
 fn iri(value: &str) -> Iri<String> {
     Iri::parse(value).unwrap().into()
