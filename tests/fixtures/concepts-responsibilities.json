@@ -64,8 +64,8 @@
       ],
       "owner": "Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native.",
       "availability": "partial",
-      "why": "Set membership, graph registries and collection-level uniqueness need a collection or backend contract. One Quad cannot declare that an empty named graph exists.",
-      "limits": "The reviewed runtime has graph/dataset APIs and an empty-graph registration regression. It is Python-facing; its native component is not a separately published general-purpose Rust crate. Runtime identity choices and full RDF 1.2 admission still need their own checks. A portable empty-graph declaration could be a future representation design; it is not implemented here.",
+      "why": "Set membership, graph registries and collection-level uniqueness require a collection or backend contract. DatasetItem now represents empty graph existence independently of quads.",
+      "limits": "DatasetItem declarations preserve empty graphs but do not enforce collection-level uniqueness or allocate a dataset. The reviewed runtime is Python-facing; its native component is not a separately published general-purpose Rust crate. Full RDF 1.2 runtime admission still needs independent checks.",
       "evidence": [
         {
           "label": "Graph/dataset API and limits",
@@ -285,15 +285,15 @@
     },
     {
       "id": "term-helpers",
-      "title": "Term occurrence and groundness",
+      "title": "Graph-wide occurrence and groundness",
       "requirements": [
-        "RDF12-TERM-OCCURRENCE",
-        "RDF12-GROUNDNESS"
+        "RDF12-GRAPH-TERM-OCCURRENCE",
+        "RDF12-GRAPH-GROUNDNESS"
       ],
-      "owner": "A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists.",
-      "availability": "candidate",
-      "why": "Unlike storage or HTTP, walking an owned term tree is not inherently outside a structural model. The current label records an absent helper, not a technical reason to forbid it here.",
-      "limits": "inference-engine has bounded nested-term traversal for its specific reasoning workflow, not a general public Term::is_ground/occurrence API. These remain uncovered helpers/design candidates; a shared API and resource/identity contract would need a separate design.",
+      "owner": "Graph/analysis layer over caller-owned triples.",
+      "availability": "consumer",
+      "why": "Term and Triple provide walk, contains and is_ground. Graph-wide answers additionally require the consumer-owned assertion relation.",
+      "limits": "The model does not store a graph or scan a backend. Opaque extension groundness fails explicitly rather than assuming application semantics.",
       "evidence": [
         {
           "label": "Workflow-specific nested-term traversal",

@@ -11,8 +11,8 @@ This counts implemented entries against **all entries in our RDF Concepts invent
 
 | Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 22 | 2 | 20 | 44 | 50.0% |
-| RDF 1.2 | 34 | 0 | 28 | 62 | 54.8% |
+| RDF 1.1 | 23 | 2 | 20 | 45 | 51.1% |
+| RDF 1.2 | 37 | 0 | 28 | 65 | 56.9% |
 
 The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size: several graph-isomorphism clauses count separately, while datatype families are grouped. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.
 
@@ -41,7 +41,7 @@ Review date: 2026-11-30. Pinned public source, documentation and test inspection
 | [Version labels and announcement order](#version-labels-and-announcement-order) | 1 | Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling. | gap |
 | [IRI reference resolution](#iri-reference-resolution) | 1 | iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values. | available |
 | [Scheme-specific IRI rules](#scheme-specific-iri-rules) | 1 | Scheme-aware input adapters; no single all-scheme validator was verified. | consumer |
-| [Term occurrence and groundness](#term-occurrence-and-groundness) | 2 | A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists. | candidate |
+| [Graph-wide occurrence and groundness](#graph-wide-occurrence-and-groundness) | 2 | Graph/analysis layer over caller-owned triples. | consumer |
 
 ## Overall conformance claims
 
@@ -63,9 +63,9 @@ Status: **partial**.
 
 Owner/component: Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native.
 
-Why separate today: Set membership, graph registries and collection-level uniqueness need a collection or backend contract. One Quad cannot declare that an empty named graph exists.
+Why separate today: Set membership, graph registries and collection-level uniqueness require a collection or backend contract. DatasetItem now represents empty graph existence independently of quads.
 
-Current support and gaps: The reviewed runtime has graph/dataset APIs and an empty-graph registration regression. It is Python-facing; its native component is not a separately published general-purpose Rust crate. Runtime identity choices and full RDF 1.2 admission still need their own checks. A portable empty-graph declaration could be a future representation design; it is not implemented here.
+Current support and gaps: DatasetItem declarations preserve empty graphs but do not enforce collection-level uniqueness or allocate a dataset. The reviewed runtime is Python-facing; its native component is not a separately published general-purpose Rust crate. Full RDF 1.2 runtime admission still needs independent checks.
 
 Inventory entries: [RDF11-GRAPH-SET](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-rdf-graph), [RDF11-DATASET-DEFAULT](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset), [RDF11-DATASET-UNIQUE-NAMES](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset), [RDF12-GRAPH-SET](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-rdf-graph), [RDF12-DATASET-DEFAULT](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset), [RDF12-DATASET-UNIQUE-NAMES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset).
 
@@ -197,17 +197,17 @@ Inventory entries: [RDF12-IRI-SCHEMES](https://www.w3.org/TR/2026/CRD-rdf12-conc
 
 Evidence: [Generic parsing and resolution scope](https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md).
 
-## Term occurrence and groundness
+## Graph-wide occurrence and groundness
 
-Status: **candidate**.
+Status: **consumer**.
 
-Owner/component: A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists.
+Owner/component: Graph/analysis layer over caller-owned triples.
 
-Why separate today: Unlike storage or HTTP, walking an owned term tree is not inherently outside a structural model. The current label records an absent helper, not a technical reason to forbid it here.
+Why separate today: Term and Triple provide walk, contains and is_ground. Graph-wide answers additionally require the consumer-owned assertion relation.
 
-Current support and gaps: inference-engine has bounded nested-term traversal for its specific reasoning workflow, not a general public Term::is_ground/occurrence API. These remain uncovered helpers/design candidates; a shared API and resource/identity contract would need a separate design.
+Current support and gaps: The model does not store a graph or scan a backend. Opaque extension groundness fails explicitly rather than assuming application semantics.
 
-Inventory entries: [RDF12-TERM-OCCURRENCE](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms), [RDF12-GROUNDNESS](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms).
+Inventory entries: [RDF12-GRAPH-TERM-OCCURRENCE](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms), [RDF12-GRAPH-GROUNDNESS](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms).
 
 Evidence: [Workflow-specific nested-term traversal](https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/src/reasoning/target/grounding.rs).
 
