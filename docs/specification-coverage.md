@@ -30,22 +30,22 @@ Review date: 2026-11-30. Pinned public source, documentation and test inspection
 
 | Responsibility | Entries | Logical owner / existing component | Evidence status |
 | --- | ---: | --- | --- |
-| [Overall conformance claims](#conformance) | 2 | An implementation plus its selected syntax/semantics test harness. No single Concepts-conformance crate. | composition |
-| [Graphs, datasets and empty graphs](#graph-data) | 6 | Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native. | partial |
-| [Graph and dataset isomorphism](#isomorphism) | 11 | An algorithm over a graph/dataset interface; existing example: rdflib-turbo canonicalization/compare, backed by its vendored oxrdf RDFC-1.0 component. | partial |
-| [Datatype recognition, values and numeric rounding](#datatype-core) | 9 | Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer. | partial |
-| [Optional datatype warnings](#diagnostics) | 2 | The consuming application or executor; rdf-reasoning can supply typed semantic diagnostics. | consumer |
-| [HTML, XMLLiteral and JSON value semantics](#compound-datatypes) | 6 | A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review. | gap |
-| [Skolem identifiers and graph rewriting](#skolemization) | 6 | Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified. | gap |
-| [Unicode NFC producer guidance](#nfc) | 1 | Input/output producer policy; unicode-normalization supplies an existing NFC utility. | utility |
-| [Version labels and announcement order](#versions) | 1 | Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling. | gap |
-| [IRI reference resolution](#resolution) | 1 | iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values. | available |
-| [Scheme-specific IRI rules](#schemes) | 1 | Scheme-aware input adapters; no single all-scheme validator was verified. | consumer |
-| [Term occurrence and groundness](#term-helpers) | 2 | A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists. | candidate |
+| [Overall conformance claims](#overall-conformance-claims) | 2 | An implementation plus its selected syntax/semantics test harness. No single Concepts-conformance crate. | composition |
+| [Graphs, datasets and empty graphs](#graphs-datasets-and-empty-graphs) | 6 | Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native. | partial |
+| [Graph and dataset isomorphism](#graph-and-dataset-isomorphism) | 11 | An algorithm over a graph/dataset interface; existing example: rdflib-turbo canonicalization/compare, backed by its vendored oxrdf RDFC-1.0 component. | partial |
+| [Datatype recognition, values and numeric rounding](#datatype-recognition-values-and-numeric-rounding) | 9 | Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer. | partial |
+| [Optional datatype warnings](#optional-datatype-warnings) | 2 | The consuming application or executor; rdf-reasoning can supply typed semantic diagnostics. | consumer |
+| [HTML, XMLLiteral and JSON value semantics](#html-xmlliteral-and-json-value-semantics) | 6 | A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review. | gap |
+| [Skolem identifiers and graph rewriting](#skolem-identifiers-and-graph-rewriting) | 6 | Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified. | gap |
+| [Unicode NFC producer guidance](#unicode-nfc-producer-guidance) | 1 | Input/output producer policy; unicode-normalization supplies an existing NFC utility. | utility |
+| [Version labels and announcement order](#version-labels-and-announcement-order) | 1 | Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling. | gap |
+| [IRI reference resolution](#iri-reference-resolution) | 1 | iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values. | available |
+| [Scheme-specific IRI rules](#scheme-specific-iri-rules) | 1 | Scheme-aware input adapters; no single all-scheme validator was verified. | consumer |
+| [Term occurrence and groundness](#term-occurrence-and-groundness) | 2 | A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists. | candidate |
 
-## conformance
+## Overall conformance claims
 
-**Overall conformance claims** — status: **composition**.
+Status: **composition**.
 
 Owner/component: An implementation plus its selected syntax/semantics test harness. No single Concepts-conformance crate.
 
@@ -57,9 +57,9 @@ Inventory entries: [RDF11-CONFORMANCE](https://www.w3.org/TR/2014/REC-rdf11-conc
 
 Evidence: [RDF 1.1 conformance scope](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#conformance); [RDF 1.2 conformance scope](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance).
 
-## graph-data
+## Graphs, datasets and empty graphs
 
-**Graphs, datasets and empty graphs** — status: **partial**.
+Status: **partial**.
 
 Owner/component: Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native.
 
@@ -71,9 +71,9 @@ Inventory entries: [RDF11-GRAPH-SET](https://www.w3.org/TR/2014/REC-rdf11-concep
 
 Evidence: [Graph/dataset API and limits](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/README.md); [Graph creation and empty registration cases](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py); [Native Rust component and publish=false](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/Cargo.toml).
 
-## isomorphism
+## Graph and dataset isomorphism
 
-**Graph and dataset isomorphism** — status: **partial**.
+Status: **partial**.
 
 Owner/component: An algorithm over a graph/dataset interface; existing example: rdflib-turbo canonicalization/compare, backed by its vendored oxrdf RDFC-1.0 component.
 
@@ -85,9 +85,9 @@ Inventory entries: [RDF11-ISOMORPHISM-BIJECTIVE](https://www.w3.org/TR/2014/REC-
 
 Evidence: [Canonicalization algorithm, identity modes and limits](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/docs/adr/0080-native-rdfc-canonicalization.md); [Graph/dataset comparison cases](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_compare.py).
 
-## datatype-core
+## Datatype recognition, values and numeric rounding
 
-**Datatype recognition, values and numeric rounding** — status: **partial**.
+Status: **partial**.
 
 Owner/component: Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer.
 
@@ -99,9 +99,9 @@ Inventory entries: [RDF11-DATATYPE-DEFINITION](https://www.w3.org/TR/2014/REC-rd
 
 Evidence: [Default datatype boundary](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/docs/decisions/0016-rdf12-default-datatypes.md); [Integer/decimal and floating lexical support](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation); [Executor scope](https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/alpha-scope.md).
 
-## diagnostics
+## Optional datatype warnings
 
-**Optional datatype warnings** — status: **consumer**.
+Status: **consumer**.
 
 Owner/component: The consuming application or executor; rdf-reasoning can supply typed semantic diagnostics.
 
@@ -113,9 +113,9 @@ Inventory entries: [RDF11-DATATYPE-WARNINGS](https://www.w3.org/TR/2014/REC-rdf1
 
 Evidence: [Typed lexical errors and adapter responsibilities](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation); [Execution and conformance limits](https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/conformance.md).
 
-## compound-datatypes
+## HTML, XMLLiteral and JSON value semantics
 
-**HTML, XMLLiteral and JSON value semantics** — status: **gap**.
+Status: **gap**.
 
 Owner/component: A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review.
 
@@ -127,9 +127,9 @@ Inventory entries: [RDF11-HTML-VALUES](https://www.w3.org/TR/2014/REC-rdf11-conc
 
 Evidence: [Numeric primitive scope](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#float-and-double-literal-interpretation); [RDF 1.2 additional datatype definitions](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes).
 
-## skolemization
+## Skolem identifiers and graph rewriting
 
-**Skolem identifiers and graph rewriting** — status: **gap**.
+Status: **gap**.
 
 Owner/component: Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified.
 
@@ -141,9 +141,9 @@ Inventory entries: [RDF11-SKOLEM-OPTION](https://www.w3.org/TR/2014/REC-rdf11-co
 
 Evidence: [Limited graph-ID policy evidence](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py).
 
-## nfc
+## Unicode NFC producer guidance
 
-**Unicode NFC producer guidance** — status: **utility**.
+Status: **utility**.
 
 Owner/component: Input/output producer policy; unicode-normalization supplies an existing NFC utility.
 
@@ -155,9 +155,9 @@ Inventory entries: [RDF11-NFC-GUIDANCE](https://www.w3.org/TR/2014/REC-rdf11-con
 
 Evidence: [Unicode normalization utility and nfc example](https://github.com/unicode-rs/unicode-normalization#readme).
 
-## versions
+## Version labels and announcement order
 
-**Version labels and announcement order** — status: **gap**.
+Status: **gap**.
 
 Owner/component: Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling.
 
@@ -169,9 +169,9 @@ Inventory entries: [RDF12-VERSION-LABELS](https://www.w3.org/TR/2026/CRD-rdf12-c
 
 Evidence: [Lexical-only parser scope](https://github.com/legra-ai/rdf-winnow/blob/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49/README.md).
 
-## resolution
+## IRI reference resolution
 
-**IRI reference resolution** — status: **available**.
+Status: **available**.
 
 Owner/component: iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values.
 
@@ -183,9 +183,9 @@ Inventory entries: [RDF12-IRI-RESOLUTION](https://www.w3.org/TR/2026/CRD-rdf12-c
 
 Evidence: [Reference resolution API](https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md#resolving-references).
 
-## schemes
+## Scheme-specific IRI rules
 
-**Scheme-specific IRI rules** — status: **consumer**.
+Status: **consumer**.
 
 Owner/component: Scheme-aware input adapters; no single all-scheme validator was verified.
 
@@ -197,9 +197,9 @@ Inventory entries: [RDF12-IRI-SCHEMES](https://www.w3.org/TR/2026/CRD-rdf12-conc
 
 Evidence: [Generic parsing and resolution scope](https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md).
 
-## term-helpers
+## Term occurrence and groundness
 
-**Term occurrence and groundness** — status: **candidate**.
+Status: **candidate**.
 
 Owner/component: A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists.
 

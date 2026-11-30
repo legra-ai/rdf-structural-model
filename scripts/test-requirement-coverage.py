@@ -122,6 +122,10 @@ def breadth_summary(rows):
     return "\n".join(lines)
 
 
+def group_anchor(group):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9 -]", "", group["title"].lower()).replace(" ", "-"))
+
+
 def breadth_document(rows, responsibilities):
     lines = [
         "---", "title: Specification breadth and responsibility", "permalink: /specification-coverage/", "nav_order: 8", "---",
@@ -137,10 +141,10 @@ def breadth_document(rows, responsibilities):
         "| --- | ---: | --- | --- |",
     ]
     for group in responsibilities["groups"]:
-        lines.append(f"| [{group['title']}](#{group['id']}) | {len(group['requirements'])} | {group['owner']} | {group['availability']} |")
+        lines.append(f"| [{group['title']}](#{group_anchor(group)}) | {len(group['requirements'])} | {group['owner']} | {group['availability']} |")
     by_id = {row["id"]: row for row in rows}
     for group in responsibilities["groups"]:
-        lines += ["", f"## {group['id']}", "", f"**{group['title']}** — status: **{group['availability']}**.", "", f"Owner/component: {group['owner']}", "", f"Why separate today: {group['why']}", "", f"Current support and gaps: {group['limits']}", "", "Inventory entries: " + ", ".join(f"[{identifier}]({by_id[identifier]['source']})" for identifier in group["requirements"]) + ".", "", "Evidence: " + "; ".join(f"[{entry['label']}]({entry['url']})" for entry in group["evidence"]) + "."]
+        lines += ["", f"## {group['title']}", "", f"Status: **{group['availability']}**.", "", f"Owner/component: {group['owner']}", "", f"Why separate today: {group['why']}", "", f"Current support and gaps: {group['limits']}", "", "Inventory entries: " + ", ".join(f"[{identifier}]({by_id[identifier]['source']})" for identifier in group["requirements"]) + ".", "", "Evidence: " + "; ".join(f"[{entry['label']}]({entry['url']})" for entry in group["evidence"]) + "."]
     lines += ["", "## Reviewed source revisions", ""]
     for source in responsibilities["reviewed_sources"]:
         lines.append(f"- [{source['repository']} at `{source['revision'][:12]}`]({source['url']})")
