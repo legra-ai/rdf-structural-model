@@ -8,6 +8,11 @@ use crate::{
 /// A rejected RDF structural value.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ModelError {
+    /// The standard RDF groundness definition cannot interpret an opaque
+    /// application extension. Callers may classify such payloads themselves
+    /// while walking the value.
+    #[error("groundness is undefined for an opaque application extension")]
+    OpaqueExtensionGroundness,
     /// A language tag is not well-formed BCP 47.
     #[error(transparent)]
     InvalidLanguageTag(LanguageTagError),

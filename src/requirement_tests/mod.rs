@@ -10,3 +10,4 @@ mod metadata_validation;
 mod nesting_depth;
 mod serde_rejection;
 mod shapes;
+mod traversal;

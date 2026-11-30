@@ -20,6 +20,7 @@ mod reification;
 mod requirement_tests;
 mod statement;
 mod term;
+mod traversal;
 mod vocabulary;
 
 pub use blank_node::BlankNodeId;
@@ -58,6 +59,10 @@ pub use term::{
     NoExtension,
     Subject,
     Term,
+};
+pub use traversal::{
+    TermRef,
+    TermWalk,
 };
 pub use vocabulary::{
     RDF_DIR_LANG_STRING,
