@@ -185,3 +185,42 @@ fn traversal_is_fused_after_depth_error_and_queries_do_not_hide_bad_tails() {
     let statement = Triple::new(Subject::BlankNode(blank("early")), iri("urn:p"), too_deep);
     assert_eq!(statement.is_ground(), Err(expected));
 }
+
+/// Spec: RDF 1.2 §3.2; occurrence uses term identity, not datatype value
+/// equality.
+#[test]
+fn literal_and_extension_occurrences_preserve_explicit_identity() {
+    let statement = triple(Term::Literal(
+        Literal::typed("005", iri("http://www.w3.org/2001/XMLSchema#integer")).unwrap(),
+    ));
+    assert!(
+        statement
+            .contains(&Term::Literal(
+                Literal::typed("005", iri("http://www.w3.org/2001/XMLSchema#integer")).unwrap()
+            ))
+            .unwrap()
+    );
+    assert!(
+        !statement
+            .contains(&Term::Literal(
+                Literal::typed("5", iri("http://www.w3.org/2001/XMLSchema#integer")).unwrap()
+            ))
+            .unwrap()
+    );
+    let extension: Term<String, u8> = Term::Extension(7);
+    assert!(extension.contains(&Term::Extension(7)).unwrap());
+    assert!(!extension.contains(&Term::Extension(8)).unwrap());
+    let statement = Triple::new(
+        Subject::Extension(7_u8),
+        iri("urn:p"),
+        Term::Literal(Literal::string("leaf")),
+    );
+    assert!(matches!(
+        statement.walk().next().unwrap().unwrap(),
+        TermRef::Extension(&7)
+    ));
+    assert_eq!(
+        statement.is_ground(),
+        Err(ModelError::OpaqueExtensionGroundness)
+    );
+}
