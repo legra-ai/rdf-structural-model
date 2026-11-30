@@ -13,6 +13,8 @@ A passing test is evidence for the stated assertion, not an exhaustive proof or 
 
 Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. No runtime profile validator is introduced. Tests also run from the extracted published crate. See the [representation audit](representation-audit.md) for scope and the [coverage overview](coverage.md).
 
+For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.
+
 ## Model requirements with Rust unit tests (56)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
