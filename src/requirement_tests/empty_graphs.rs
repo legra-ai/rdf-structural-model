@@ -98,3 +98,31 @@ fn declarations_keep_checked_graph_name_and_explicit_extension_boundaries() {
         assert!(serde_json::from_str::<DatasetItem>(invalid).is_err());
     }
 }
+
+/// Spec: RDF 1.2 §3.6; wrapping a quad does not reset checked decoding depth.
+#[test]
+fn statement_items_keep_the_existing_triple_term_depth_boundary() {
+    for depth in [
+        crate::MAX_TRIPLE_TERM_DEPTH.get(),
+        crate::MAX_TRIPLE_TERM_DEPTH.get() + 1,
+    ] {
+        let mut term = Term::Literal(Literal::string("leaf"));
+        for _ in 0..depth {
+            term = Term::triple(Triple::new(Subject::Iri(iri("urn:s")), iri("urn:p"), term));
+        }
+        let item: DatasetItem = Quad::new(
+            Triple::new(Subject::Iri(iri("urn:s")), iri("urn:p"), term),
+            GraphName::Default,
+        )
+        .into();
+        let json = serde_json::to_string(&item).unwrap();
+        let bytes = postcard::to_allocvec(&item).unwrap();
+        let valid = depth == crate::MAX_TRIPLE_TERM_DEPTH.get();
+        assert_eq!(serde_json::from_str::<DatasetItem>(&json).is_ok(), valid);
+        assert_eq!(postcard::from_bytes::<DatasetItem>(&bytes).is_ok(), valid);
+        assert_eq!(
+            postcard::from_bytes::<DatasetItem<&str>>(&bytes).is_ok(),
+            valid
+        );
+    }
+}
