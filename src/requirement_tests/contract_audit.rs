@@ -7,7 +7,9 @@ use std::hash::{
 };
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+use serde::Serialize;
+
+use crate::{
     BaseDirection,
     BlankNodeId,
     LanguageTag,
@@ -20,7 +22,6 @@ use rdf_structural_model::{
     Term,
     Triple,
 };
-use serde::Serialize;
 
 fn iri(text: &str) -> Iri<String> {
     Iri::parse(text).unwrap().into()
@@ -33,6 +34,8 @@ fn hash(value: &impl Hash) -> u64 {
 }
 
 /// Spec: RDF 1.2 Concepts §3.3 IRIs.
+/// Requirement RDF11-IRI-EQUALITY: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs> — IRI equality is exact string comparison without further normalization.
+/// Requirement RDF12-IRI-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs> — IRI equality is exact string comparison without further normalization.
 #[test]
 fn rdf_iri_identity_does_not_apply_uri_normalization() {
     for (first, second) in [
@@ -53,6 +56,8 @@ fn rdf_iri_identity_does_not_apply_uri_normalization() {
 }
 
 /// Spec: RDF 1.2 Concepts §3.4 Literals.
+/// Requirement RDF11-LANG-WELLFORMED: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Language tags are nonempty and BCP47 well-formed.
+/// Requirement RDF12-LANG-WELLFORMED: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Language tags are nonempty and BCP47 well-formed.
 #[test]
 fn extension_payloads_and_private_use_subtags_are_not_duplicate_variants() {
     for text in [
@@ -116,6 +121,7 @@ fn every_standard_datatype_facet_combination_is_checked_in_both_formats() {
 }
 
 /// Spec: RDF 1.2 Concepts §3.4 Literals, §3.5 Blank Nodes, §3.6 Triple Terms.
+/// Requirement RDF12-LANG-SPELLING: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#representation-of-literals> — Preserved tag spelling coexists with case-insensitive identity.
 #[test]
 fn nested_round_trips_preserve_scope_lexical_form_and_language_spelling() {
     let literal = Literal::directional(

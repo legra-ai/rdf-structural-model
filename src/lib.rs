@@ -13,7 +13,11 @@ mod language;
 mod literal;
 mod nesting;
 mod order;
+#[cfg(test)]
+mod profile_tests;
 mod reification;
+#[cfg(test)]
+mod requirement_tests;
 mod statement;
 mod term;
 mod vocabulary;

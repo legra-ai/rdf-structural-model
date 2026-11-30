@@ -10,6 +10,8 @@ The model requires Rust 1.99.1. The repository separately pins its nightly forma
 ## Model validation
 
 ```sh
+cargo test --locked --lib
+python3 scripts/test-requirement-coverage.py
 cargo test --locked
 cargo test --locked --all-features
 cargo test --locked --doc --all-features

@@ -2,7 +2,8 @@
 //! of exhausting the decoder's stack.
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+
+use crate::{
     GeneralizedTerm,
     GeneralizedTriple,
     MAX_TRIPLE_TERM_DEPTH,

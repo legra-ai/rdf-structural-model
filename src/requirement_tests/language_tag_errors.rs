@@ -1,6 +1,6 @@
 //! Language-tag errors name the failing part; accessors expose the parts.
 
-use rdf_structural_model::{
+use crate::{
     LanguageTag,
     LanguageTagErrorReason as Reason,
     ModelError,
@@ -41,6 +41,8 @@ fn rejections_name_the_reason_and_subtag() {
 }
 
 /// Spec: RDF 1.2 Concepts §3.4 Literals.
+/// Requirement RDF11-LANG-WELLFORMED: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Language tags are nonempty and BCP47 well-formed.
+/// Requirement RDF12-LANG-WELLFORMED: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Language tags are nonempty and BCP47 well-formed.
 #[test]
 fn private_use_subtags_are_one_to_eight_alphanumerics() {
     // RFC 5646 §2.1: privateuse = "x" 1*("-" (1*8alphanum)).
@@ -52,6 +54,8 @@ fn private_use_subtags_are_one_to_eight_alphanumerics() {
 }
 
 /// Spec: RDF 1.2 Concepts §3.4 Literals.
+/// Requirement RDF11-LANG-WELLFORMED: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Language tags are nonempty and BCP47 well-formed.
+/// Requirement RDF12-LANG-WELLFORMED: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Language tags are nonempty and BCP47 well-formed.
 #[test]
 fn extension_subtags_are_two_to_eight_alphanumerics() {
     assert!(LanguageTag::try_new("en-a-bb-12345678").is_ok());

@@ -1,7 +1,12 @@
 //! Metadata-only readers share standard literal invariants with constructors.
 
 use iri_rfc3987::Iri;
-use rdf_structural_model::{
+use serde::{
+    Serialize,
+    Serializer,
+};
+
+use crate::{
     BaseDirection,
     LanguageTag,
     Literal,
@@ -13,10 +18,6 @@ use rdf_structural_model::{
     Subject,
     Term,
     XSD_STRING,
-};
-use serde::{
-    Serialize,
-    Serializer,
 };
 
 fn iri(text: &str) -> Iri<String> {
@@ -56,6 +57,9 @@ impl Serialize for TripleTermInput {
 }
 
 /// Spec: RDF 1.2 Concepts §3.4 Literals.
+/// Requirement RDF11-LANG-PAIRING: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Language datatype and facet presence agree.
+/// Requirement RDF12-LANG-PAIRING: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Language datatype and facet presence agree.
+/// Requirement RDF12-DIRECTION-PAIRING: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Direction is present exactly for the directional language datatype.
 #[test]
 fn metadata_validation_matches_construction_and_nested_decoding_without_reading_payload() {
     // bounded: four datatype forms by four language/direction facet forms.

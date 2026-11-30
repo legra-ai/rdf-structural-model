@@ -1,0 +1,12 @@
+//! Requirement-specific RDF Concepts unit tests.
+
+mod contract_audit;
+mod directions;
+mod generalized;
+mod identity;
+mod language_tag_errors;
+mod literal_payload_boundaries;
+mod metadata_validation;
+mod nesting_depth;
+mod serde_rejection;
+mod shapes;

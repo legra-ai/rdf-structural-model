@@ -126,6 +126,7 @@ jobs:
       - run: ./scripts/fmt.sh --check
       - run: cargo test --locked --all-targets
       - run: cargo test --locked --all-targets --all-features
+      - run: python3 scripts/test-requirement-coverage.py
       - run: cargo test --locked --doc
       - run: cargo test --locked --doc --all-features
       - run: python3 scripts/test-package.py

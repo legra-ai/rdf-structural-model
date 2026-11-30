@@ -40,4 +40,8 @@ Graph/dataset containers, parsers and writers for RDF syntaxes, version announce
 
 ## Evidence
 
+The [requirement-to-test inventory](requirements.md) separates implemented model clauses, known boundaries and outside-model obligations. Every implemented row names a Rust unit test and links its exact specification clause; CI checks those links against executable test names.
+
+Rust unit tests in [profile_tests.rs](../src/profile_tests.rs) cover the audit boundaries and RDF 1.1/basic/full examples. They use constructors, conversions and checked Serde directly; there is no runtime profile validator in the library. Run them with `cargo test --locked --lib` (also `--all-features`).
+
 The [README specification table](https://github.com/legra-ai/rdf-structural-model#specification-coverage) maps dated sections to behavior. [Integration tests](https://github.com/legra-ai/rdf-structural-model/tree/main/tests) cover structural identity, metadata failures, depth limits, generalized conversion, JSON/Postcard roundtrips and optional byte values. CI also tests the extracted crate archive. Documentation examples are compiled in both default and experimental feature configurations by `scripts/test-doc-examples.py`.
