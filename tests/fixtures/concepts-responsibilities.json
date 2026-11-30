@@ -1,0 +1,305 @@
+{
+  "reviewed_on": "2026-11-30",
+  "evidence_level": "Pinned public source, documentation and test inspection; no downstream conformance suites rerun. This is not a joint ecosystem coverage score.",
+  "reviewed_sources": [
+    {
+      "repository": "rdflib-turbo",
+      "revision": "c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f",
+      "url": "https://github.com/legra-ai/rdflib-turbo/tree/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f"
+    },
+    {
+      "repository": "rdf-reasoning",
+      "revision": "fffe711d070e25bcafa8146c5887ea5e0046ca98",
+      "url": "https://github.com/legra-ai/rdf-reasoning/tree/fffe711d070e25bcafa8146c5887ea5e0046ca98"
+    },
+    {
+      "repository": "inference-engine",
+      "revision": "20d91522a20657acba8113af2caa953ecf232c28",
+      "url": "https://github.com/legra-ai/inference-engine/tree/20d91522a20657acba8113af2caa953ecf232c28"
+    },
+    {
+      "repository": "iri-rfc3987",
+      "revision": "f912a102e5658f5ed8d2ea59dcf650fd08885e18",
+      "url": "https://github.com/legra-ai/iri-rfc3987/tree/f912a102e5658f5ed8d2ea59dcf650fd08885e18"
+    },
+    {
+      "repository": "rdf-winnow",
+      "revision": "7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49",
+      "url": "https://github.com/legra-ai/rdf-winnow/tree/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49"
+    }
+  ],
+  "groups": [
+    {
+      "id": "conformance",
+      "title": "Overall conformance claims",
+      "requirements": [
+        "RDF11-CONFORMANCE",
+        "RDF12-CONFORMANCE"
+      ],
+      "owner": "An implementation plus its selected syntax/semantics test harness. No single Concepts-conformance crate.",
+      "availability": "composition",
+      "why": "Concepts defines the vocabulary for other specifications; a value library cannot certify a complete parser, store or evaluator.",
+      "limits": "The percentages describe this curated Concepts inventory only. They are not scores for the whole RDF document family, and composition is not automatically conformant.",
+      "evidence": [
+        {
+          "label": "RDF 1.1 conformance scope",
+          "url": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#conformance"
+        },
+        {
+          "label": "RDF 1.2 conformance scope",
+          "url": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance"
+        }
+      ]
+    },
+    {
+      "id": "graph-data",
+      "title": "Graphs, datasets and empty graphs",
+      "requirements": [
+        "RDF11-GRAPH-SET",
+        "RDF11-DATASET-DEFAULT",
+        "RDF11-DATASET-UNIQUE-NAMES",
+        "RDF12-GRAPH-SET",
+        "RDF12-DATASET-DEFAULT",
+        "RDF12-DATASET-UNIQUE-NAMES"
+      ],
+      "owner": "Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native.",
+      "availability": "partial",
+      "why": "Set membership, graph registries and collection-level uniqueness need a collection or backend contract. One Quad cannot declare that an empty named graph exists.",
+      "limits": "The reviewed runtime has graph/dataset APIs and an empty-graph registration regression. It is Python-facing; its native component is not a separately published general-purpose Rust crate. Runtime identity choices and full RDF 1.2 admission still need their own checks. A portable empty-graph declaration could be a future representation design; it is not implemented here.",
+      "evidence": [
+        {
+          "label": "Graph/dataset API and limits",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/README.md"
+        },
+        {
+          "label": "Graph creation and empty registration cases",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py"
+        },
+        {
+          "label": "Native Rust component and publish=false",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "isomorphism",
+      "title": "Graph and dataset isomorphism",
+      "requirements": [
+        "RDF11-ISOMORPHISM-BIJECTIVE",
+        "RDF11-ISOMORPHISM-BLANKS",
+        "RDF11-ISOMORPHISM-FIXED-TERMS",
+        "RDF11-ISOMORPHISM-GRAPH-EQUIVALENCE",
+        "RDF11-DATASET-ISOMORPHISM",
+        "RDF12-ISOMORPHISM-BIJECTIVE",
+        "RDF12-ISOMORPHISM-BLANKS",
+        "RDF12-ISOMORPHISM-FIXED-TERMS",
+        "RDF12-ISOMORPHISM-GRAPH-EQUIVALENCE",
+        "RDF12-DATASET-ISOMORPHISM",
+        "RDF12-ISOMORPHISM-TRIPLE-TERMS"
+      ],
+      "owner": "An algorithm over a graph/dataset interface; existing example: rdflib-turbo canonicalization/compare, backed by its vendored oxrdf RDFC-1.0 component.",
+      "availability": "partial",
+      "why": "Finding a consistent blank-node mapping needs the graph relation, not just equality of one value. The model must not replace term identity with graph equivalence.",
+      "limits": "Native canonicalization and compare APIs exist with work budgets. The facade isomorphism mode deliberately uses RDFLib term identity, including simple-string versus explicit xsd:string distinctions; it is not a blanket implementation of this model's standard identity. Full RDF 1.2 recursive triple-term and empty-named-graph comparison is not established by the reviewed evidence. The vendored implementation is not a new standalone dependency being proposed here.",
+      "evidence": [
+        {
+          "label": "Canonicalization algorithm, identity modes and limits",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/docs/adr/0080-native-rdfc-canonicalization.md"
+        },
+        {
+          "label": "Graph/dataset comparison cases",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_compare.py"
+        }
+      ]
+    },
+    {
+      "id": "datatype-core",
+      "title": "Datatype recognition, values and numeric rounding",
+      "requirements": [
+        "RDF11-DATATYPE-DEFINITION",
+        "RDF11-XSD-TYPES",
+        "RDF11-XSD-IRI-MEANING",
+        "RDF11-LITERAL-VALUE",
+        "RDF12-DATATYPE-DEFINITION",
+        "RDF12-XSD-TYPES",
+        "RDF12-XSD-IRI-MEANING",
+        "RDF12-LITERAL-VALUE",
+        "RDF12-DOUBLE-ROUNDING"
+      ],
+      "owner": "Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer.",
+      "availability": "partial",
+      "why": "Datatype value equality and lexical-to-value conversion are different from exact RDF term identity. Rejecting ill-typed lexical payloads in Literal would discard structurally valid terms. Shared semantic primitives already have a separate home.",
+      "limits": "rdf-reasoning provides default RDF 1.2 datatype recognition/lexical validity and selected numeric interpretation, membership and float/double rounding. This is not every XSD datatype, every facet or complete datatype entailment. inference-engine executes selected contracts and explicitly limits its alpha admission; linking the two does not prove full RDF conformance.",
+      "evidence": [
+        {
+          "label": "Default datatype boundary",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/docs/decisions/0016-rdf12-default-datatypes.md"
+        },
+        {
+          "label": "Integer/decimal and floating lexical support",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation"
+        },
+        {
+          "label": "Executor scope",
+          "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/alpha-scope.md"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "title": "Optional datatype warnings",
+      "requirements": [
+        "RDF11-DATATYPE-WARNINGS",
+        "RDF12-DATATYPE-WARNINGS"
+      ],
+      "owner": "The consuming application or executor; rdf-reasoning can supply typed semantic diagnostics.",
+      "availability": "consumer",
+      "why": "Whether to warn, where to attach a source location and how to report it depend on the consumer. A shared value constructor has no input document or reporting sink.",
+      "limits": "Typed primitives/diagnostics are available, but optional application warnings are not a capability that this crate can certify for every consumer.",
+      "evidence": [
+        {
+          "label": "Typed lexical errors and adapter responsibilities",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation"
+        },
+        {
+          "label": "Execution and conformance limits",
+          "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/conformance.md"
+        }
+      ]
+    },
+    {
+      "id": "compound-datatypes",
+      "title": "HTML, XMLLiteral and JSON value semantics",
+      "requirements": [
+        "RDF11-HTML-VALUES",
+        "RDF11-XML-VALUES",
+        "RDF12-HTML-VALUES",
+        "RDF12-XML-VALUES",
+        "RDF12-JSON-VALUES",
+        "RDF12-JSON-NUMBER-ROUNDING"
+      ],
+      "owner": "A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review.",
+      "availability": "gap",
+      "why": "DOM fragment interpretation, I-JSON validation and compound value equality require semantic processing and dependencies beyond retaining lexical bytes. These must not silently change term identity.",
+      "limits": "rdf-reasoning numeric primitives may be useful for JSON number mapping, but that does not implement JSON parsing/I-JSON/object equality. No complete HTML/XMLLiteral/JSON semantic implementation is claimed here; consumer-specific parsing is not evidence of full compliance.",
+      "evidence": [
+        {
+          "label": "Numeric primitive scope",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#float-and-double-literal-interpretation"
+        },
+        {
+          "label": "RDF 1.2 additional datatype definitions",
+          "url": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes"
+        }
+      ]
+    },
+    {
+      "id": "skolemization",
+      "title": "Skolem identifiers and graph rewriting",
+      "requirements": [
+        "RDF11-SKOLEM-OPTION",
+        "RDF11-SKOLEM-FRESH",
+        "RDF11-SKOLEM-RECOGNITION",
+        "RDF12-SKOLEM-OPTION",
+        "RDF12-SKOLEM-FRESH",
+        "RDF12-SKOLEM-RECOGNITION"
+      ],
+      "owner": "Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified.",
+      "availability": "gap",
+      "why": "Freshness authority, identifier retention and rewriting an entire blank-node domain require application and graph context. BlankNodeId deliberately does not allocate global identifiers.",
+      "limits": "rdflib-turbo follows RDFLib graph-ID policy in graph creation, but that is not proof of a complete, portable Skolem rewrite. No crate-wide global allocator or hidden rewrite is introduced to manufacture coverage.",
+      "evidence": [
+        {
+          "label": "Limited graph-ID policy evidence",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py"
+        }
+      ]
+    },
+    {
+      "id": "nfc",
+      "title": "Unicode NFC producer guidance",
+      "requirements": [
+        "RDF11-NFC-GUIDANCE"
+      ],
+      "owner": "Input/output producer policy; unicode-normalization supplies an existing NFC utility.",
+      "availability": "utility",
+      "why": "Choosing normalized output is a producer decision. Normalizing an existing Literal during comparison or storage would change its exact lexical identity.",
+      "limits": "The NFC utility exists; it is not an RDF implementation and does not mean callers apply the recommendation. No dependency is added to this model.",
+      "evidence": [
+        {
+          "label": "Unicode normalization utility and nfc example",
+          "url": "https://github.com/unicode-rs/unicode-normalization#readme"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "title": "Version labels and announcement order",
+      "requirements": [
+        "RDF12-VERSION-LABELS"
+      ],
+      "owner": "Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling.",
+      "availability": "gap",
+      "why": "A term does not know whether it arrived in Turtle, N-Triples or an HTTP response. Version directives and headers must be interpreted at the document/transport boundary.",
+      "limits": "No complete standalone public RDF version-negotiation implementation was verified. Do not confuse JSON-LD parser version options with RDF 1.1/1.2 version labels.",
+      "evidence": [
+        {
+          "label": "Lexical-only parser scope",
+          "url": "https://github.com/legra-ai/rdf-winnow/blob/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49/README.md"
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "title": "IRI reference resolution",
+      "requirements": [
+        "RDF12-IRI-RESOLUTION"
+      ],
+      "owner": "iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values.",
+      "availability": "available",
+      "why": "The model preserves supplied IRI text and has no base IRI context. Resolution must precede identity comparison, not occur as a hidden normalization in Eq/Hash.",
+      "limits": "The generic resolution primitive is available. Correct adapter use and scheme-specific validity remain separate requirements.",
+      "evidence": [
+        {
+          "label": "Reference resolution API",
+          "url": "https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md#resolving-references"
+        }
+      ]
+    },
+    {
+      "id": "schemes",
+      "title": "Scheme-specific IRI rules",
+      "requirements": [
+        "RDF12-IRI-SCHEMES"
+      ],
+      "owner": "Scheme-aware input adapters; no single all-scheme validator was verified.",
+      "availability": "consumer",
+      "why": "Generic RFC syntax and resolution are reusable. Rules for HTTP, DID and arbitrary other schemes have different authorities and policies.",
+      "limits": "iri-rfc3987 does not claim to enforce every scheme specification. A parsed Iri alone is not proof of those additional requirements.",
+      "evidence": [
+        {
+          "label": "Generic parsing and resolution scope",
+          "url": "https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md"
+        }
+      ]
+    },
+    {
+      "id": "term-helpers",
+      "title": "Term occurrence and groundness",
+      "requirements": [
+        "RDF12-TERM-OCCURRENCE",
+        "RDF12-GROUNDNESS"
+      ],
+      "owner": "A reusable value-level traversal could fit rdf-structural-model; graph-wide queries belong to a graph/analysis layer. No general model helper currently exists.",
+      "availability": "candidate",
+      "why": "Unlike storage or HTTP, walking an owned term tree is not inherently outside a structural model. The current label records an absent helper, not a technical reason to forbid it here.",
+      "limits": "inference-engine has bounded nested-term traversal for its specific reasoning workflow, not a general public Term::is_ground/occurrence API. These remain uncovered helpers/design candidates; a shared API and resource/identity contract would need a separate design.",
+      "evidence": [
+        {
+          "label": "Workflow-specific nested-term traversal",
+          "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/src/reasoning/target/grounding.rs"
+        }
+      ]
+    }
+  ]
+}

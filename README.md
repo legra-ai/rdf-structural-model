@@ -2,7 +2,8 @@
 
 Owned and borrowed RDF 1.2 semantic values with typed extension payloads.
 
-[Guides and standards coverage](https://legra-ai.github.io/rdf-structural-model/)
+[Guides](https://legra-ai.github.io/rdf-structural-model/)
+· [Specification coverage](https://legra-ai.github.io/rdf-structural-model/coverage/)
 · [Rust API reference](https://legra-ai.github.io/rdf-structural-model/api/rdf_structural_model/index.html)
 
 This crate separates term identity from datatype value evaluation and storage.

@@ -7,6 +7,21 @@ nav_order: 5
 
 The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 November 2026](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/). Representation of a concept does not establish complete syntax, semantics or implementation conformance.
 
+<!-- specification-breadth:start -->
+## Specification breadth
+
+This counts implemented entries against **all entries in our RDF Concepts inventory**, including intentional omissions. It does not measure Rust test coverage or the whole RDF specification family.
+
+| Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RDF 1.1 | 22 | 2 | 20 | 44 | 50.0% |
+| RDF 1.2 | 34 | 0 | 28 | 62 | 54.8% |
+
+The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size: several graph-isomorphism clauses count separately, while datatype families are grouped. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.
+
+[Why the remaining entries are not implemented here, existing crates, and gaps](specification-coverage.md).
+<!-- specification-breadth:end -->
+
 ## Standard structural concepts
 
 | Concept | Structural support | Boundary |

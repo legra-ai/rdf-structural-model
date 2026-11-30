@@ -10,6 +10,9 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "tests/fixtures/concepts-requirements.json"
 DOCUMENT = ROOT / "docs/requirements.md"
+RESPONSIBILITIES = ROOT / "tests/fixtures/concepts-responsibilities.json"
+BREADTH_DOCUMENT = ROOT / "docs/specification-coverage.md"
+COVERAGE_DOCUMENT = ROOT / "docs/coverage.md"
 REVISIONS = {
     "RDF 1.1": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/",
     "RDF 1.2": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/",
@@ -66,6 +69,7 @@ def document(rows):
         "Every model requirement has at least one executable Rust `#[test]` with the same ID and exact specification URL in its doc comment. `scripts/test-requirement-coverage.py` checks the references against `cargo test --locked --lib -- --list`. It also keeps this page synchronized with the [machine-readable inventory](../tests/fixtures/concepts-requirements.json).", "",
         "A passing test is evidence for the stated assertion, not an exhaustive proof or W3C conformance claim. Known historical-profile differences are labelled **boundary**, not counted as implemented requirements. Graph relations, datatype evaluators and document/HTTP behavior are explicitly **outside** this individual-value library; their rows deliberately have no pretend passing tests. Non-normative sections are guidance, not normative requirements. Requirements inherited from RFC/Unicode/XSD are referenced through the Concepts clauses; this is not a separate exhaustive audit of those specifications.", "",
         "Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. No runtime profile validator is introduced. Tests also run from the extracted published crate. See the [representation audit](representation-audit.md) for scope and the [coverage overview](coverage.md).", "",
+        "For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.", "",
     ]
     groups = [("unit", "Model requirements with Rust unit tests"), ("boundary", "Known representation boundaries"), ("outside", "Requirements outside this value library")]
     for status, title in groups:
@@ -85,6 +89,79 @@ def document(rows):
     return "\n".join(lines)
 
 
+def validate_responsibilities(rows, responsibilities):
+    outside = {row["id"] for row in rows if row["status"] == "outside"}
+    assigned = []
+    groups = set()
+    for group in responsibilities["groups"]:
+        if group["id"] in groups:
+            raise ValueError("Duplicate responsibility group: " + group["id"])
+        groups.add(group["id"])
+        for field in ("title", "owner", "why", "limits", "requirements", "evidence"):
+            if not group[field]:
+                raise ValueError(f"Responsibility group lacks {field}: {group['id']}")
+        if group["availability"] not in {"available", "partial", "consumer", "gap", "candidate", "utility", "composition"}:
+            raise ValueError("Responsibility group needs an explicit implementation status")
+        assigned.extend(group["requirements"])
+    if len(assigned) != len(set(assigned)) or set(assigned) != outside:
+        raise ValueError("Every outside-model requirement needs exactly one responsibility assignment")
+
+
+def breadth_summary(rows):
+    lines = [
+        "## Specification breadth", "",
+        "This counts implemented entries against **all entries in our RDF Concepts inventory**, including intentional omissions. It does not measure Rust test coverage or the whole RDF specification family.", "",
+        "| Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for revision in REVISIONS:
+        counts = collections.Counter(row["status"] for row in rows if row["revision"] == revision)
+        total = sum(counts.values())
+        lines.append(f"| {revision} | {counts['unit']} | {counts['boundary']} | {counts['outside']} | {total} | {100 * counts['unit'] / total:.1f}% |")
+    lines += ["", "The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size: several graph-isomorphism clauses count separately, while datatype families are grouped. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.", ""]
+    return "\n".join(lines)
+
+
+def breadth_document(rows, responsibilities):
+    lines = [
+        "---", "title: Specification breadth and responsibility", "permalink: /specification-coverage/", "nav_order: 8", "---",
+        "# Specification breadth and responsibility", "",
+        breadth_summary(rows),
+        "## What outside this crate means", "",
+        "It means **not implemented by rdf-structural-model**, not unimportant, impossible to share, or automatically implemented elsewhere. The current crate represents individual values. Graph membership needs a collection/backend; datatype interpretation has value semantics distinct from term identity; document and HTTP behavior need input/output context. Combining crates still requires adapters, matching identity contracts and end-to-end tests.", "",
+        "Some boundaries are design choices rather than technical necessities. Pure term occurrence/groundness helpers could fit this crate, and portable empty-graph declarations deserve a representation design decision. They are currently gaps/candidates, not capabilities that this page authorizes or claims to add.", "",
+        "## Existing crates, partial support and gaps", "",
+        f"Review date: {responsibilities['reviewed_on']}. {responsibilities['evidence_level']}", "",
+        "`rdflib-turbo` is a Python distribution with native Rust components; its `rdflib-turbo-native` component is marked `publish = false`. Naming that repository is not claiming there is a standalone published Rust dependency for this model to adopt. The vendored RDFC implementation and its documented identity choices must be reviewed separately from upstream crates with similar names.", "",
+        "| Responsibility | Entries | Logical owner / existing component | Evidence status |",
+        "| --- | ---: | --- | --- |",
+    ]
+    for group in responsibilities["groups"]:
+        lines.append(f"| [{group['title']}](#{group['id']}) | {len(group['requirements'])} | {group['owner']} | {group['availability']} |")
+    by_id = {row["id"]: row for row in rows}
+    for group in responsibilities["groups"]:
+        lines += ["", f"## {group['id']}", "", f"**{group['title']}** — status: **{group['availability']}**.", "", f"Owner/component: {group['owner']}", "", f"Why separate today: {group['why']}", "", f"Current support and gaps: {group['limits']}", "", "Inventory entries: " + ", ".join(f"[{identifier}]({by_id[identifier]['source']})" for identifier in group["requirements"]) + ".", "", "Evidence: " + "; ".join(f"[{entry['label']}]({entry['url']})" for entry in group["evidence"]) + "."]
+    lines += ["", "## Reviewed source revisions", ""]
+    for source in responsibilities["reviewed_sources"]:
+        lines.append(f"- [{source['repository']} at `{source['revision'][:12]}`]({source['url']})")
+    outside_counts = collections.Counter(row["revision"] for row in rows if row["status"] == "outside")
+    outside_summary = " and ".join(f"{outside_counts[revision]} {revision}" for revision in REVISIONS)
+    lines += ["", f"No joint ecosystem percentage is inferred from these references. The source/test inspection identifies components and gaps; it does not rerun their complete conformance suites or verify every release artifact. Every one of the {outside_summary} outside entries is assigned exactly once in the [responsibility data](../tests/fixtures/concepts-responsibilities.json); CI checks that assignment against the [requirement inventory](requirements.md).", ""]
+    return "\n".join(lines)
+
+
+def coverage_with_summary(rows):
+    text = COVERAGE_DOCUMENT.read_text()
+    start = "<!-- specification-breadth:start -->"
+    end = "<!-- specification-breadth:end -->"
+    replacement = start + "\n" + breadth_summary(rows) + "\n[Why the remaining entries are not implemented here, existing crates, and gaps](specification-coverage.md).\n" + end
+    if start not in text or end not in text:
+        raise ValueError("Coverage overview needs its specification-breadth markers")
+    before, remainder = text.split(start, 1)
+    _, after = remainder.split(end, 1)
+    return before + replacement + after
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Regenerate the inventory page")
@@ -94,11 +171,14 @@ def main():
     executable = {line.removesuffix(": test") for line in listing.splitlines() if line.endswith(": test")}
     rows = json.loads(args.catalog.read_text())
     validate(rows, executable)
-    expected = document(rows)
-    if args.write:
-        DOCUMENT.write_text(expected)
-    elif DOCUMENT.read_text() != expected:
-        raise ValueError("Requirement page differs from the catalog; run with --write")
+    responsibilities = json.loads(RESPONSIBILITIES.read_text())
+    validate_responsibilities(rows, responsibilities)
+    expected = {DOCUMENT: document(rows), BREADTH_DOCUMENT: breadth_document(rows, responsibilities), COVERAGE_DOCUMENT: coverage_with_summary(rows)}
+    for path, content in expected.items():
+        if args.write:
+            path.write_text(content)
+        elif path.read_text() != content:
+            raise ValueError(f"{path.name} differs from the inventory; run with --write")
     print(f"Requirement inventory verified: {dict(collections.Counter(row['status'] for row in rows))}; {len(executable)} executable Rust unit tests")
 
 
