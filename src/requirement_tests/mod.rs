@@ -2,6 +2,7 @@
 
 mod contract_audit;
 mod directions;
+mod empty_graphs;
 mod generalized;
 mod identity;
 mod language_tag_errors;
