@@ -58,6 +58,7 @@ impl Skolemizer {
             .and_then(|value| value.strip_suffix('/'))
             .ok_or(ModelError::InvalidSkolemNamespace)?;
         if !(scheme.eq_ignore_ascii_case("http") || scheme.eq_ignore_ascii_case("https"))
+            || namespace.as_str().contains(['?', '#'])
             || authority.is_empty()
             || authority.starts_with(':')
             || authority.contains('@')

@@ -45,6 +45,8 @@ fn checked_namespace_and_serialization_retain_recognizable_genid_iris() {
         skolem
     );
     for invalid in [
+        "https://example.org?/.well-known/genid/run/",
+        "https://example.org#/.well-known/genid/run/",
         "urn:scope",
         "https://example.org/.well-known/genid/",
         "https://example.org/.well-known/genid/../",
