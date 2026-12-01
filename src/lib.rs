@@ -19,6 +19,7 @@ mod profile_tests;
 mod reification;
 #[cfg(test)]
 mod requirement_tests;
+mod skolemization;
 mod statement;
 mod term;
 mod traversal;
@@ -52,6 +53,7 @@ pub use nesting::{
     NestingDepth,
 };
 pub use reification::Reification;
+pub use skolemization::Skolemizer;
 pub use statement::{
     GraphName,
     Quad,

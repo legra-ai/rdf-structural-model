@@ -8,6 +8,9 @@ use crate::{
 /// A rejected RDF structural value.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ModelError {
+    /// A Skolem namespace is outside the documented recognizable HTTP(S) shape.
+    #[error("invalid HTTP(S) well-known genid namespace")]
+    InvalidSkolemNamespace,
     /// The standard RDF groundness definition cannot interpret an opaque
     /// application extension. Callers may classify such payloads themselves
     /// while walking the value.
