@@ -145,9 +145,10 @@ differs from `TermRef`/`TermWalk`, which traverse already-owned model values.
 Adapters retain responsibility for scope, position validity, nesting budgets,
 handle lifetime and extension semantics.
 
-A view can serialize when its handle and extension types support Serde. Views
-over model values use the ordinary model encoding and round-trip into checked
-`Term`/`GeneralizedTerm` values through JSON and Postcard. Backend resource
+A view can serialize when its handle and extension types support Serde. JSON
+and Postcard preserve the ordinary model representation and round-trip views
+over model values into checked `Term`/`GeneralizedTerm` values. Other formats
+may distinguish enum names. Backend resource
 handles need not implement Serde and are not reconstructed by the model decoder.
 Allocation-counter regressions instrument tests only; the library installs no
 allocator and gains no production dependency for measurement.

@@ -28,8 +28,9 @@ use crate::{
 /// backend. A generalized handle must not masquerade as a standard triple.
 ///
 /// Serialization is available when both caller-owned payloads implement it.
-/// A view over model values has the model's ordinary semantic encoding; decode
-/// it into [`Term`] or [`GeneralizedTerm`], not into a backend resource handle.
+/// JSON and Postcard preserve the ordinary model representation when
+/// projecting model values. Decode into [`Term`] or [`GeneralizedTerm`], not
+/// into a backend resource handle. Other formats may distinguish enum names.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize)]
 pub enum TermView<'a, Nested, Extension = NoExtension> {
     /// A checked absolute IRI borrowing its original text.
