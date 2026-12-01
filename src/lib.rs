@@ -22,6 +22,7 @@ mod requirement_tests;
 mod statement;
 mod term;
 mod traversal;
+mod view;
 mod vocabulary;
 
 pub use blank_node::BlankNodeId;
@@ -66,6 +67,7 @@ pub use traversal::{
     TermRef,
     TermWalk,
 };
+pub use view::TermView;
 pub use vocabulary::{
     RDF_DIR_LANG_STRING,
     RDF_LANG_STRING,
