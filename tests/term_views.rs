@@ -152,3 +152,78 @@ proptest! {
         prop_assert_eq!(view.lexical().as_ptr(), original.lexical().as_ptr());
     }
 }
+
+/// Spec: RDF 1.2 Concepts §3.4–§3.6; a read projection retains ordinary model
+/// identity.
+#[test]
+fn projected_model_values_round_trip_through_json_and_postcard() {
+    let term = nested();
+    let json = serde_json::to_string(&term.view()).unwrap();
+    assert_eq!(json, serde_json::to_string(&term).unwrap());
+    let decoded: Term = serde_json::from_str(&json).unwrap();
+    assert_eq!(decoded, term);
+    let bytes = postcard::to_allocvec(&term.view()).unwrap();
+    assert_eq!(bytes, postcard::to_allocvec(&term).unwrap());
+    let decoded: Term = postcard::from_bytes(&bytes).unwrap();
+    assert_eq!(decoded, term);
+}
+
+/// Spec: RDF 1.2 Concepts §7.2; generalized values retain their explicit domain
+/// on decoding.
+#[test]
+fn generalized_view_serialization_keeps_nonstandard_positions_explicit() {
+    let term: GeneralizedTerm = GeneralizedTerm::Triple(Box::new(GeneralizedTriple::new(
+        GeneralizedTerm::Literal(Literal::string("literal subject")),
+        GeneralizedTerm::Literal(Literal::string("literal predicate")),
+        GeneralizedTerm::Literal(Literal::string("literal object")),
+    )));
+    let json = serde_json::to_string(&term.view()).unwrap();
+    let decoded: GeneralizedTerm = serde_json::from_str(&json).unwrap();
+    assert_eq!(decoded, term);
+    assert!(serde_json::from_str::<Term>(&json).is_err());
+    let bytes = postcard::to_allocvec(&term.view()).unwrap();
+    let decoded: GeneralizedTerm = postcard::from_bytes(&bytes).unwrap();
+    assert_eq!(decoded, term);
+}
+
+/// Spec: RDF 1.2 Concepts §3.5; equal local labels in independent scopes remain
+/// distinct.
+#[test]
+fn views_do_not_merge_independent_blank_node_domains() {
+    let a: Term = Term::BlankNode(BlankNodeId::try_new(iri("urn:a"), "same".into()).unwrap());
+    let b: Term = Term::BlankNode(BlankNodeId::try_new(iri("urn:b"), "same".into()).unwrap());
+    assert_ne!(a.view(), b.view());
+}
+
+/// Spec: RDF 1.2 Concepts §3.4 and §3.6; backend reads borrow checked fields
+/// without owning a model tree.
+#[test]
+fn a_backend_can_project_a_nonserializable_triple_handle_without_model_allocation() {
+    struct StorageTriple<'a> {
+        object: &'a str,
+    }
+    let storage = StorageTriple {
+        object: "native lexical bytes",
+    };
+    let measured = allocation_counter::measure(|| {
+        let view: TermView<'_, &StorageTriple<'_>> = TermView::Triple(&storage);
+        let TermView::Triple(triple) = view else {
+            panic!("backend handle")
+        };
+        assert!(std::ptr::eq(triple, &raw const storage));
+        let literal = Literal::try_new(
+            triple.object,
+            rdf_structural_model::LiteralMetadata::new(
+                Iri::parse(rdf_structural_model::XSD_STRING).unwrap(),
+                rdf_structural_model::LiteralFacets::None,
+            ),
+        )
+        .unwrap();
+        let object: TermView<'_, &StorageTriple<'_>> = TermView::Literal(literal);
+        let TermView::Literal(value) = object else {
+            panic!("literal projection")
+        };
+        assert_eq!(value.lexical().as_ptr(), storage.object.as_ptr());
+    });
+    assert_eq!(measured.count_total, 0);
+}
