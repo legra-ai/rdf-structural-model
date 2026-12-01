@@ -22,6 +22,8 @@ It is a structural model, not a parser, graph store, reasoner or conformance cla
   `contains` uses term identity; `is_ground` rejects opaque extension semantics.
 - `DatasetItem` declares graph existence independently of quads, preserving empty
   graphs without introducing a dataset container.
+- `Skolemizer` explicitly replaces standard blank nodes under a caller-owned,
+  fresh HTTP(S) genid namespace without a graph-sized identity map.
 - `BlankNodeId` combines an application-assigned scope IRI with an abstract local
   identifier. Independent imports need distinct scopes. The caller decides when
   sources intentionally share a blank-node domain; this crate has no global IDs.
