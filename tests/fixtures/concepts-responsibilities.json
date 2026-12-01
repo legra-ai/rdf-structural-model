@@ -195,19 +195,15 @@
     },
     {
       "id": "skolemization",
-      "title": "Skolem identifiers and graph rewriting",
+      "title": "Skolem namespace ownership and global freshness",
       "requirements": [
-        "RDF11-SKOLEM-OPTION",
         "RDF11-SKOLEM-FRESH",
-        "RDF11-SKOLEM-RECOGNITION",
-        "RDF12-SKOLEM-OPTION",
-        "RDF12-SKOLEM-FRESH",
-        "RDF12-SKOLEM-RECOGNITION"
+        "RDF12-SKOLEM-FRESH"
       ],
-      "owner": "Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified.",
-      "availability": "gap",
-      "why": "Freshness authority, identifier retention and rewriting an entire blank-node domain require application and graph context. BlankNodeId deliberately does not allocate global identifiers.",
-      "limits": "rdflib-turbo follows RDFLib graph-ID policy in graph creation, but that is not proof of a complete, portable Skolem rewrite. No crate-wide global allocator or hidden rewrite is introduced to manufacture coverage.",
+      "owner": "Caller controlling a reserved namespace; rdf-structural-model supplies checked stateless Skolemizer replacement.",
+      "availability": "consumer",
+      "why": "The model implements recognizable IRI construction and consistent recursive replacement. Authority control and freshness against other producers and existing IRIs are external facts.",
+      "limits": "A namespace constructor validates syntax, not ownership or global uniqueness. Hex(scope)/hex(label) is injective within that namespace and deliberately exposes reversible identity bytes. Consumers reserve the namespace, preserve intended scope sharing and decide when to apply this optional transformation.",
       "evidence": [
         {
           "label": "Limited graph-ID policy evidence",

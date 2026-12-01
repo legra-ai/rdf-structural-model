@@ -12,6 +12,7 @@ Use this crate when a parser, evaluator, adapter or application needs to exchang
 - [Get started](getting-started.md): construct terms, triples and quads.
 - [Standard RDF values](standard-values.md): positions, identity, language and reification.
 - [Term queries and empty graphs](term-queries.md): recursive borrowed traversal and graph declarations.
+- [Skolemization](skolemization.md): explicit blank-node replacement under a caller-reserved namespace.
 - [Ownership and serialization](serialization.md): borrowed values, checked decoding and limits.
 - [Experimental extensions](extensions.md): typed payloads and optional byte literals.
 - [Standards coverage](coverage.md): represented concepts and deliberate boundaries.

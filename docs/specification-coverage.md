@@ -11,8 +11,8 @@ This counts implemented entries against **all entries in our RDF Concepts invent
 
 | Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 23 | 2 | 20 | 45 | 51.1% |
-| RDF 1.2 | 37 | 0 | 28 | 65 | 56.9% |
+| RDF 1.1 | 25 | 2 | 18 | 45 | 55.6% |
+| RDF 1.2 | 39 | 0 | 26 | 65 | 60.0% |
 
 The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size: several graph-isomorphism clauses count separately, while datatype families are grouped. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.
 
@@ -20,7 +20,7 @@ The denominator is a curated, unweighted clause inventory, not an exhaustive mea
 
 It means **not implemented by rdf-structural-model**, not unimportant, impossible to share, or automatically implemented elsewhere. The current crate represents individual values. Graph membership needs a collection/backend; datatype interpretation has value semantics distinct from term identity; document and HTTP behavior need input/output context. Combining crates still requires adapters, matching identity contracts and end-to-end tests.
 
-Some boundaries are design choices rather than technical necessities. Pure term occurrence/groundness helpers could fit this crate, and portable empty-graph declarations deserve a representation design decision. They are currently gaps/candidates, not capabilities that this page authorizes or claims to add.
+Value-level traversal, groundness, empty-graph declarations and explicit Skolem replacement are implemented here. Graph-wide queries and collection invariants still require the caller-owned relation. Skolem namespace ownership and global freshness remain external preconditions, distinct from the checked mapping.
 
 ## Existing crates, partial support and gaps
 
@@ -36,7 +36,7 @@ Review date: 2026-11-30. Pinned public source, documentation and test inspection
 | [Datatype recognition, values and numeric rounding](#datatype-recognition-values-and-numeric-rounding) | 9 | Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer. | partial |
 | [Optional datatype warnings](#optional-datatype-warnings) | 2 | The consuming application or executor; rdf-reasoning can supply typed semantic diagnostics. | consumer |
 | [HTML, XMLLiteral and JSON value semantics](#html-xmlliteral-and-json-value-semantics) | 6 | A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review. | gap |
-| [Skolem identifiers and graph rewriting](#skolem-identifiers-and-graph-rewriting) | 6 | Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified. | gap |
+| [Skolem namespace ownership and global freshness](#skolem-namespace-ownership-and-global-freshness) | 2 | Caller controlling a reserved namespace; rdf-structural-model supplies checked stateless Skolemizer replacement. | consumer |
 | [Unicode NFC producer guidance](#unicode-nfc-producer-guidance) | 1 | Input/output producer policy; unicode-normalization supplies an existing NFC utility. | utility |
 | [Version labels and announcement order](#version-labels-and-announcement-order) | 1 | Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling. | gap |
 | [IRI reference resolution](#iri-reference-resolution) | 1 | iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values. | available |
@@ -127,17 +127,17 @@ Inventory entries: [RDF11-HTML-VALUES](https://www.w3.org/TR/2014/REC-rdf11-conc
 
 Evidence: [Numeric primitive scope](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#float-and-double-literal-interpretation); [RDF 1.2 additional datatype definitions](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes).
 
-## Skolem identifiers and graph rewriting
+## Skolem namespace ownership and global freshness
 
-Status: **gap**.
+Status: **consumer**.
 
-Owner/component: Application-owned identifier allocation plus graph transformation. No standalone public Rust implementation was verified.
+Owner/component: Caller controlling a reserved namespace; rdf-structural-model supplies checked stateless Skolemizer replacement.
 
-Why separate today: Freshness authority, identifier retention and rewriting an entire blank-node domain require application and graph context. BlankNodeId deliberately does not allocate global identifiers.
+Why separate today: The model implements recognizable IRI construction and consistent recursive replacement. Authority control and freshness against other producers and existing IRIs are external facts.
 
-Current support and gaps: rdflib-turbo follows RDFLib graph-ID policy in graph creation, but that is not proof of a complete, portable Skolem rewrite. No crate-wide global allocator or hidden rewrite is introduced to manufacture coverage.
+Current support and gaps: A namespace constructor validates syntax, not ownership or global uniqueness. Hex(scope)/hex(label) is injective within that namespace and deliberately exposes reversible identity bytes. Consumers reserve the namespace, preserve intended scope sharing and decide when to apply this optional transformation.
 
-Inventory entries: [RDF11-SKOLEM-OPTION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization), [RDF11-SKOLEM-FRESH](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization), [RDF11-SKOLEM-RECOGNITION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization), [RDF12-SKOLEM-OPTION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization), [RDF12-SKOLEM-FRESH](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization), [RDF12-SKOLEM-RECOGNITION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization).
+Inventory entries: [RDF11-SKOLEM-FRESH](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization), [RDF12-SKOLEM-FRESH](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization).
 
 Evidence: [Limited graph-ID policy evidence](https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py).
 
@@ -219,4 +219,4 @@ Evidence: [Workflow-specific nested-term traversal](https://github.com/legra-ai/
 - [iri-rfc3987 at `f912a102e565`](https://github.com/legra-ai/iri-rfc3987/tree/f912a102e5658f5ed8d2ea59dcf650fd08885e18)
 - [rdf-winnow at `7388f1ac7fdc`](https://github.com/legra-ai/rdf-winnow/tree/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49)
 
-No joint ecosystem percentage is inferred from these references. The source/test inspection identifies components and gaps; it does not rerun their complete conformance suites or verify every release artifact. Every one of the 20 RDF 1.1 and 28 RDF 1.2 outside entries is assigned exactly once in the [responsibility data](../tests/fixtures/concepts-responsibilities.json); CI checks that assignment against the [requirement inventory](requirements.md).
+No joint ecosystem percentage is inferred from these references. The source/test inspection identifies components and gaps; it does not rerun their complete conformance suites or verify every release artifact. Every one of the 18 RDF 1.1 and 26 RDF 1.2 outside entries is assigned exactly once in the [responsibility data](../tests/fixtures/concepts-responsibilities.json); CI checks that assignment against the [requirement inventory](requirements.md).
