@@ -90,7 +90,7 @@ This does not implement lexical/value spaces, canonicalization, HTML/XML/JSON in
 | Datatype semantics | RDF 1.1 §5; RDF 1.2 §5, Appendix A | Recognition sets, lexical-to-value mappings, datatype evaluation and entailment. |
 | Skolemization | RDF 1.1 §3.5; RDF 1.2 Appendix B | Minting/replacing identifiers and maintaining mappings. |
 | Fragment interpretation | §6 in both revisions | Dereferencing and media-type-specific fragment meaning. |
-| Groundness and graph properties | RDF 1.2 §3.2 | No occurrence/groundness helper is implemented. Pure value-level traversal could fit this crate; graph-wide queries need a graph layer. See the [responsibility map](specification-coverage.md). |
+| Groundness and graph properties | RDF 1.2 §3.2 | Term and Triple implement borrowed walk, contains and is_ground. Graph-wide queries still need the caller-owned graph relation. See the [responsibility map](specification-coverage.md). |
 | Privacy/security/internationalization guidance | RDF 1.2 Appendices D–F | Operational policy and application behavior. The model supplies structural identity, bounded decoding and Unicode text rather than a security or display policy. |
 
 ## Experimental extensions

@@ -2,6 +2,7 @@
 
 mod contract_audit;
 mod directions;
+mod empty_graphs;
 mod generalized;
 mod identity;
 mod language_tag_errors;
@@ -10,3 +11,4 @@ mod metadata_validation;
 mod nesting_depth;
 mod serde_rejection;
 mod shapes;
+mod traversal;

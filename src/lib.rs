@@ -5,6 +5,7 @@ mod blank_node;
 mod borrowed;
 #[cfg(feature = "experimental-byte-literals")]
 mod byte_literal;
+mod dataset_item;
 mod decode;
 mod direction;
 mod error;
@@ -20,11 +21,13 @@ mod reification;
 mod requirement_tests;
 mod statement;
 mod term;
+mod traversal;
 mod vocabulary;
 
 pub use blank_node::BlankNodeId;
 #[cfg(feature = "experimental-byte-literals")]
 pub use byte_literal::ByteLiteral;
+pub use dataset_item::DatasetItem;
 pub use direction::BaseDirection;
 pub use error::ModelError;
 pub use generalized::{
@@ -58,6 +61,10 @@ pub use term::{
     NoExtension,
     Subject,
     Term,
+};
+pub use traversal::{
+    TermRef,
+    TermWalk,
 };
 pub use vocabulary::{
     RDF_DIR_LANG_STRING,
