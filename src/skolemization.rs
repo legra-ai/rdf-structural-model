@@ -19,7 +19,9 @@ use crate::{
 /// The caller MUST control the authority and reserve this namespace exclusively
 /// for this mapping, fresh against existing IRIs and other producers. This type
 /// validates syntax and guarantees injectivity within the namespace; it cannot
-/// verify ownership or global freshness. Reuse the same namespace for the same
+/// verify ownership or global freshness against any pre-existing IRI, including
+/// predicates, graph names and nested terms. Scope identifies the input blank
+/// domain, not an individual graph. Reuse the same namespace for the same
 /// intended blank-node domain across streamed statements.
 ///
 /// The namespace is HTTP(S), with path `/.well-known/genid/<token>/`, where
