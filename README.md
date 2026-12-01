@@ -138,6 +138,23 @@ payloads. Borrowing nested triple terms allocates structural boxes, never copies
 lexical payloads. Borrowed deserialization requires a serializer that lends
 strings from its input; escaped JSON strings may require an owned value instead.
 
+`Term::view()` and `GeneralizedTerm::view()` provide a separate, allocation-free
+read projection. Their `TermView` borrows checked atomic values and the original
+nested triple, rather than building a boxed borrowed copy of its descendants.
+Storage adapters can use the same `TermView` with their own borrowed or
+snapshot-bound nested handle, without first constructing a model tree. This
+differs from `TermRef`/`TermWalk`, which traverse already-owned model values.
+Adapters retain responsibility for scope, position validity, nesting budgets,
+handle lifetime and extension semantics.
+
+A view can serialize when its handle and extension types support Serde. JSON
+and Postcard preserve the ordinary model representation and round-trip views
+over model values into checked `Term`/`GeneralizedTerm` values. Other formats
+may distinguish enum names. Backend resource
+handles need not implement Serde and are not reconstructed by the model decoder.
+Allocation-counter regressions instrument tests only; the library installs no
+allocator and gains no production dependency for measurement.
+
 All semantic types implement Serde directly. Checked deserialization rejects
 invalid tags, empty blank-node identities, inconsistent standard literal facets,
 unknown fields and unsupported extension payloads. Decoding `Term`, `Triple`,
