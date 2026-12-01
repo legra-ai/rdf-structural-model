@@ -84,11 +84,11 @@ This does not implement lexical/value spaces, canonicalization, HTML/XML/JSON in
 
 | Area | Referenced sections | What remains outside this crate |
 | --- | --- | --- |
-| Graphs and datasets | RDF 1.1 §§3–4; RDF 1.2 §§3–4 | Containers, set membership, duplicate elimination and dataset graph-name uniqueness. A stream of quads alone cannot record the existence of an empty named graph. |
+| Graphs and datasets | RDF 1.1 §§3–4; RDF 1.2 §§3–4 | Containers, set membership, duplicate elimination and dataset graph-name uniqueness. DatasetItem declarations represent empty graph existence independently of quads. |
 | Graph/dataset comparison | RDF 1.1 §§3.6, 4.1; RDF 1.2 §§3.7, 4.1 | Blank-node isomorphism mappings, canonicalization and semantic equivalence. Structural `Eq` is not one of those algorithms. |
 | Parsing and publication | RDF 1.1 §1.8; RDF 1.2 §§1.9–1.10, 2.1, Appendix C | Concrete syntaxes, prefix expansion, base resolution, version directives and HTTP negotiation. |
 | Datatype semantics | RDF 1.1 §5; RDF 1.2 §5, Appendix A | Recognition sets, lexical-to-value mappings, datatype evaluation and entailment. |
-| Skolemization | RDF 1.1 §3.5; RDF 1.2 Appendix B | Minting/replacing identifiers and maintaining mappings. |
+| Skolemization | RDF 1.1 §3.5; RDF 1.2 Appendix B | Skolemizer implements explicit stateless replacement under a checked recognizable namespace. Authority ownership and global freshness remain caller preconditions; see the [guide](skolemization.md). |
 | Fragment interpretation | §6 in both revisions | Dereferencing and media-type-specific fragment meaning. |
 | Groundness and graph properties | RDF 1.2 §3.2 | Term and Triple implement borrowed walk, contains and is_ground. Graph-wide queries still need the caller-owned graph relation. See the [responsibility map](specification-coverage.md). |
 | Privacy/security/internationalization guidance | RDF 1.2 Appendices D–F | Operational policy and application behavior. The model supplies structural identity, bounded decoding and Unicode text rather than a security or display policy. |

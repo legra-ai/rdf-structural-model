@@ -20,7 +20,7 @@ The denominator is a curated, unweighted clause inventory, not an exhaustive mea
 
 It means **not implemented by rdf-structural-model**, not unimportant, impossible to share, or automatically implemented elsewhere. The current crate represents individual values. Graph membership needs a collection/backend; datatype interpretation has value semantics distinct from term identity; document and HTTP behavior need input/output context. Combining crates still requires adapters, matching identity contracts and end-to-end tests.
 
-Some boundaries are design choices rather than technical necessities. Pure term occurrence/groundness helpers could fit this crate, and portable empty-graph declarations deserve a representation design decision. They are currently gaps/candidates, not capabilities that this page authorizes or claims to add.
+Value-level traversal, groundness, empty-graph declarations and explicit Skolem replacement are implemented here. Graph-wide queries and collection invariants still require the caller-owned relation. Skolem namespace ownership and global freshness remain external preconditions, distinct from the checked mapping.
 
 ## Existing crates, partial support and gaps
 
