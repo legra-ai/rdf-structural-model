@@ -35,7 +35,8 @@ Review date: 2026-11-30. Pinned public source, documentation and test inspection
 | [Graph and dataset isomorphism](#graph-and-dataset-isomorphism) | 11 | An algorithm over a graph/dataset interface; existing example: rdflib-turbo canonicalization/compare, backed by its vendored oxrdf RDFC-1.0 component. | partial |
 | [Datatype recognition, values and numeric rounding](#datatype-recognition-values-and-numeric-rounding) | 9 | Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer. | partial |
 | [Optional datatype warnings](#optional-datatype-warnings) | 2 | The consuming application or executor; rdf-reasoning can supply typed semantic diagnostics. | consumer |
-| [HTML, XMLLiteral and JSON value semantics](#html-xmlliteral-and-json-value-semantics) | 6 | A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review. | gap |
+| [HTML and XMLLiteral value semantics](#html-and-xmlliteral-value-semantics) | 4 | Shared datatype-semantics layer; no released HTML/XMLLiteral mapping was verified in this review. | gap |
+| [JSON datatype values and numeric rounding](#json-datatype-values-and-numeric-rounding) | 2 | rdf-reasoning 2.17.11, RdfJsonValue. | available |
 | [Skolem namespace ownership and global freshness](#skolem-namespace-ownership-and-global-freshness) | 2 | Caller controlling a reserved namespace; rdf-structural-model supplies checked stateless Skolemizer replacement. | consumer |
 | [Unicode NFC producer guidance](#unicode-nfc-producer-guidance) | 1 | Input/output producer policy; unicode-normalization supplies an existing NFC utility. | utility |
 | [Version labels and announcement order](#version-labels-and-announcement-order) | 1 | Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling. | gap |
@@ -113,19 +114,33 @@ Inventory entries: [RDF11-DATATYPE-WARNINGS](https://www.w3.org/TR/2014/REC-rdf1
 
 Evidence: [Typed lexical errors and adapter responsibilities](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation); [Execution and conformance limits](https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/conformance.md).
 
-## HTML, XMLLiteral and JSON value semantics
+## HTML and XMLLiteral value semantics
 
 Status: **gap**.
 
-Owner/component: A datatype-semantics implementation, composed by a consumer. No complete public Rust owner was verified in this review.
+Owner/component: Shared datatype-semantics layer; no released HTML/XMLLiteral mapping was verified in this review.
 
-Why separate today: DOM fragment interpretation, I-JSON validation and compound value equality require semantic processing and dependencies beyond retaining lexical bytes. These must not silently change term identity.
+Why separate today: DOM fragment interpretation, normalization and node equality are semantic operations beyond retaining literal lexical bytes. They must remain distinct from term identity.
 
-Current support and gaps: rdf-reasoning numeric primitives may be useful for JSON number mapping, but that does not implement JSON parsing/I-JSON/object equality. No complete HTML/XMLLiteral/JSON semantic implementation is claimed here; consumer-specific parsing is not evidence of full compliance.
+Current support and gaps: The reviewed rdf-reasoning 2.17.11 release supplies JSON values but does not implement HTML or XMLLiteral mapping. A concrete HTML/XML parser alone does not establish the required DOM equality, normalization and XML version/namespace contract.
 
-Inventory entries: [RDF11-HTML-VALUES](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-html), [RDF11-XML-VALUES](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-XMLLiteral), [RDF12-HTML-VALUES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-html), [RDF12-XML-VALUES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-XMLLiteral), [RDF12-JSON-VALUES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-json), [RDF12-JSON-NUMBER-ROUNDING](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-json).
+Inventory entries: [RDF11-HTML-VALUES](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-html), [RDF11-XML-VALUES](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-XMLLiteral), [RDF12-HTML-VALUES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-html), [RDF12-XML-VALUES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-XMLLiteral).
 
-Evidence: [Numeric primitive scope](https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#float-and-double-literal-interpretation); [RDF 1.2 additional datatype definitions](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes).
+Evidence: [Reviewed shared semantic release](https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/README.md); [RDF 1.2 additional datatype definitions](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes).
+
+## JSON datatype values and numeric rounding
+
+Status: **available**.
+
+Owner/component: rdf-reasoning 2.17.11, RdfJsonValue.
+
+Why separate today: JSON lexical-to-value interpretation has semantic equality distinct from exact RDF literal term identity. This structural crate retains lexical bytes; the semantic crate interprets them explicitly.
+
+Current support and gaps: The released mapping checks RFC8259/I-JSON, rejects decoded duplicate names and forbidden characters, compares unordered object maps and ordered lists, and converts numbers directly to binary64 with signed zero, rounding and overflow to infinity. Checked JSON/Postcard transport retains original lexical spelling. Explicit per-literal limits are 1 MiB, 32 child edges and 65,536 values; resource refusal is not ill-typedness. This does not expand a default datatype map, preset or engine capability, and no combined RDF conformance score is claimed.
+
+Inventory entries: [RDF12-JSON-VALUES](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-json), [RDF12-JSON-NUMBER-ROUNDING](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-json).
+
+Evidence: [Published semantic implementation](https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/src/rdf_json.rs); [Requirement-linked Rust unit tests](https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/src/rdf_json_tests.rs); [Exact interpretation contract](https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/docs/decisions/0025-rdf-json-values.md); [Published registry release](https://crates.io/crates/rdf-reasoning/2.17.11).
 
 ## Skolem namespace ownership and global freshness
 
