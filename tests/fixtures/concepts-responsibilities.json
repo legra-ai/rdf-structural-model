@@ -169,17 +169,16 @@
     },
     {
       "id": "compound-datatypes",
-      "title": "HTML and XMLLiteral value semantics",
+      "title": "HTML and historical XMLLiteral value semantics",
       "requirements": [
         "RDF11-HTML-VALUES",
         "RDF11-XML-VALUES",
-        "RDF12-HTML-VALUES",
-        "RDF12-XML-VALUES"
+        "RDF12-HTML-VALUES"
       ],
-      "owner": "Shared datatype-semantics layer; no released HTML/XMLLiteral mapping was verified in this review.",
+      "owner": "Shared datatype-semantics layer; RDF 1.1 XML and RDF 1.1/1.2 HTML mappings remain gaps.",
       "availability": "gap",
       "why": "DOM fragment interpretation, normalization and node equality are semantic operations beyond retaining literal lexical bytes. They must remain distinct from term identity.",
-      "limits": "The reviewed rdf-reasoning 2.17.11 release supplies JSON values but does not implement HTML or XMLLiteral mapping. A concrete HTML/XML parser alone does not establish the required DOM equality, normalization and XML version/namespace contract.",
+      "limits": "Released rdf-reasoning 2.17.14 supplies the separate RDF 1.2 XML 1.1 mapping. It does not establish the historical RDF 1.1 XML 1.0/DOM4 mapping or HTML no-context fragment parsing. A parser alone does not establish DOM equality, normalization and the selected specification contract.",
       "evidence": [
         {
           "label": "Reviewed shared semantic release",
@@ -188,6 +187,35 @@
         {
           "label": "RDF 1.2 additional datatype definitions",
           "url": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes"
+        }
+      ]
+    },
+    {
+      "id": "rdf12-xml-values",
+      "title": "RDF 1.2 XMLLiteral value semantics",
+      "requirements": [
+        "RDF12-XML-VALUES"
+      ],
+      "owner": "rdf-reasoning 2.17.14, RdfXmlLiteralValue.",
+      "availability": "available",
+      "why": "DOM fragment interpretation, normalization and node equality are semantic operations beyond retaining literal lexical bytes. They must remain distinct from term identity.",
+      "limits": "The released mapping checks self-contained XML 1.1 content and namespace constraints, normalizes exclusive Text nodes and compares DOM node structure. It retains namespace declarations, element prefixes and CDATA boundaries; attribute order and attribute prefixes do not affect equality. Checked lexical-string Serde reinterprets values on decode. Limits are 1 MiB, 64 child edges and 65,536 retained nodes/attributes; resource refusal is distinct from invalid lexical input. This explicit interpreter does not add a default datatype map, preset or engine capability, and does not claim historical RDF 1.1 XML semantics.",
+      "evidence": [
+        {
+          "label": "Published semantic implementation",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/ed2b46f0a86220e2c6c91ebb0ac89fc03b2208d8/src/rdf_xml/mod.rs"
+        },
+        {
+          "label": "Requirement-linked Rust unit tests",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/ed2b46f0a86220e2c6c91ebb0ac89fc03b2208d8/src/rdf_xml/tests.rs"
+        },
+        {
+          "label": "Exact interpretation contract",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/ed2b46f0a86220e2c6c91ebb0ac89fc03b2208d8/docs/decisions/0026-rdf12-xml-literal-values.md"
+        },
+        {
+          "label": "Published registry release",
+          "url": "https://crates.io/crates/rdf-reasoning/2.17.14"
         }
       ]
     },
