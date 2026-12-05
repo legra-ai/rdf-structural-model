@@ -36,4 +36,4 @@ Open `http://localhost:8770/`. The build creates GraphArch guides, retains `targ
 
 The Documentation workflow builds the exact checked-out revision on pull requests, pushes to `main`, and manual runs. A PR retains a reviewable website artifact. Only `main` push/manual runs deploy the artifact to GitHub Pages, using the `github-pages` environment and GitHub Actions as the Pages source.
 
-GraphArch is pinned to its reviewed release commit in the workflow. Dependabot manages GitHub Action updates. The deployed `build.json` records the source revision and generator version; the API reference comes from that same source. No private repository or sibling checkout is a documentation input.
+The workflow calls the shared GraphArch action at `@latest`. The action installs the latest published stable GraphArch release. The deployed `build.json` records the source revision and generator version; the API reference comes from that same source. No private repository or sibling checkout is a documentation input.
