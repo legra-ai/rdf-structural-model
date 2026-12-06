@@ -1,6 +1,8 @@
 name: Documentation
 
 on:
+  schedule:
+    - cron: '41 14 * * *'
   pull_request:
   push:
     branches: [main]
