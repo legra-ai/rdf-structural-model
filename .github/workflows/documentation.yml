@@ -25,7 +25,7 @@ jobs:
         with:
           toolchain: 1.99.1
           rustflags: -D warnings
-      - uses: EKGF/grapharch@84e1a6341f6a1dfb0b9055a5860f3e7f451e82c7 # v0.2.51
+      - uses: EKGF/grapharch/.github/actions/grapharch@latest
         id: grapharch
         with:
           mode: install
