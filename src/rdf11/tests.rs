@@ -125,3 +125,31 @@ fn triple_objects_empty_graphs_and_borrowed_views_preserve_standard_values() {
     assert!(serde_json::from_str::<Rdf11Term>("{\"Triple\":{}}").is_err());
     assert!(serde_json::from_str::<Rdf11Term>("{\"Extension\":{}}").is_err());
 }
+
+#[test]
+fn scoped_blanks_shared_across_graph_and_object_keep_exact_identity() {
+    let scope: Iri<String> = Iri::parse("urn:document").unwrap().into();
+    let blank = crate::BlankNodeId::try_new(scope, "shared".to_owned()).unwrap();
+    let triple = Rdf11Triple::new(
+        Subject::BlankNode(blank.clone()),
+        Iri::parse("urn:p").unwrap().into(),
+        Rdf11Term::BlankNode(blank.clone()),
+    );
+    let quad = Rdf11Quad::new(triple, GraphName::BlankNode(blank));
+    let bytes = postcard::to_allocvec(&quad).unwrap();
+    let decoded: Rdf11Quad = postcard::from_bytes(&bytes).unwrap();
+    assert_eq!(decoded, quad);
+    let (triple, graph) = decoded.into_parts();
+    let (subject, _, object) = triple.into_parts();
+    let (Subject::BlankNode(subject), GraphName::BlankNode(graph), Rdf11Term::BlankNode(object)) =
+        (subject, graph, object)
+    else {
+        panic!("blank positions")
+    };
+    assert_eq!(subject, graph);
+    assert_eq!(subject, object);
+    let measured = allocation_counter::measure(|| {
+        std::hint::black_box(quad.as_ref());
+    });
+    assert_eq!(measured.count_total, 0);
+}
