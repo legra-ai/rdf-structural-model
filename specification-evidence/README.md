@@ -15,7 +15,7 @@ After checking out the declared execution inputs, reproduce with:
 ```console
 python3 scripts/test-shared-requirements.py \
   --catalog tests/fixtures/concepts-requirements.json \
-  --manifest coverage/shared-requirements.json \
+  --manifest specification-evidence/shared-requirements.json \
   --owner rdf-structural-model=/absolute/model-checkout \
   --owner rdf-reasoning=/absolute/reasoning-checkout \
   --output shared-results.json
