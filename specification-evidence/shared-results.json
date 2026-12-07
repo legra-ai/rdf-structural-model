@@ -1,14 +1,14 @@
 {
-  "verified": 69,
+  "verified": 71,
   "total": 207,
-  "gap": 129,
+  "gap": 127,
   "context": 9,
-  "percent": 33.333333333333336,
+  "percent": 34.29951690821256,
   "evidence": [
     {
       "id": "RDF12-IRI-RESOLUTION",
       "owner": "iri-rfc3987",
-      "revision": "f951bac6048b00cf147a07e39da0abd933f3d627",
+      "revision": "344d72aa15a9febccd2a839ef9a968356b677637",
       "tests": [
         "rdf_requirement_tests::rdf_relative_references_resolve_before_abstract_model_admission",
         "rdf_requirement_tests::rdf_resolution_preserves_unicode_and_existing_percent_spelling",
@@ -16,9 +16,35 @@
       ]
     },
     {
+      "id": "RDF11-IRI-TO-URI",
+      "owner": "iri-rfc3987",
+      "revision": "344d72aa15a9febccd2a839ef9a968356b677637",
+      "tests": [
+        "uri_mapping_tests::uri_mapping_encodes_unicode_utf8_in_every_iri_component",
+        "uri_mapping_tests::uri_mapping_is_identity_on_ascii_and_retains_percent_spelling",
+        "uri_mapping_tests::uri_mapping_does_not_normalize_unicode_or_change_identifier_identity",
+        "uri_mapping_tests::uri_mapping_preserves_relative_reference_semantics_and_owned_inputs",
+        "uri_mapping_tests::uri_mapping_outputs_round_trip_through_checked_transport",
+        "uri_mapping_tests::uri_mapping_covers_unicode_and_private_use_range_boundaries"
+      ]
+    },
+    {
+      "id": "RDF12-IRI-TO-URI",
+      "owner": "iri-rfc3987",
+      "revision": "344d72aa15a9febccd2a839ef9a968356b677637",
+      "tests": [
+        "uri_mapping_tests::uri_mapping_encodes_unicode_utf8_in_every_iri_component",
+        "uri_mapping_tests::uri_mapping_is_identity_on_ascii_and_retains_percent_spelling",
+        "uri_mapping_tests::uri_mapping_does_not_normalize_unicode_or_change_identifier_identity",
+        "uri_mapping_tests::uri_mapping_preserves_relative_reference_semantics_and_owned_inputs",
+        "uri_mapping_tests::uri_mapping_outputs_round_trip_through_checked_transport",
+        "uri_mapping_tests::uri_mapping_covers_unicode_and_private_use_range_boundaries"
+      ]
+    },
+    {
       "id": "RDF11-IRI-RESOLUTION",
       "owner": "iri-rfc3987",
-      "revision": "f951bac6048b00cf147a07e39da0abd933f3d627",
+      "revision": "344d72aa15a9febccd2a839ef9a968356b677637",
       "tests": [
         "rdf_requirement_tests::rdf_relative_references_resolve_before_abstract_model_admission",
         "rdf_requirement_tests::rdf_resolution_preserves_unicode_and_existing_percent_spelling",
