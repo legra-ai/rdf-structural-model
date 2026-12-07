@@ -1,10 +1,62 @@
 {
-  "verified": 151,
+  "verified": 157,
   "total": 207,
-  "gap": 47,
+  "gap": 41,
   "context": 9,
-  "percent": 72.94685990338164,
+  "percent": 75.84541062801932,
   "evidence": [
+    {
+      "id": "RDF11-DATASET-DEFAULT",
+      "owner": "inference-engine",
+      "revision": "266fc0996bb04d9e656cbaf08f3d66124195a11b",
+      "tests": [
+        "graph_analysis::tests::requirements::named_catalog_keeps_empty_and_blank_names_distinct_from_default",
+        "graph_analysis::tests::requirements::empty_default_graph_is_not_replaced_by_a_named_graph_union"
+      ]
+    },
+    {
+      "id": "RDF12-DATASET-DEFAULT",
+      "owner": "inference-engine",
+      "revision": "266fc0996bb04d9e656cbaf08f3d66124195a11b",
+      "tests": [
+        "graph_analysis::tests::requirements::named_catalog_keeps_empty_and_blank_names_distinct_from_default",
+        "graph_analysis::tests::requirements::empty_default_graph_is_not_replaced_by_a_named_graph_union"
+      ]
+    },
+    {
+      "id": "RDF12-GRAPH-TERM-OCCURRENCE",
+      "owner": "inference-engine",
+      "revision": "266fc0996bb04d9e656cbaf08f3d66124195a11b",
+      "tests": [
+        "graph_analysis::tests::requirements::occurrences_include_predicates_and_nested_components_without_asserting_them"
+      ]
+    },
+    {
+      "id": "RDF12-GRAPH-GROUNDNESS",
+      "owner": "inference-engine",
+      "revision": "266fc0996bb04d9e656cbaf08f3d66124195a11b",
+      "tests": [
+        "graph_analysis::tests::requirements::groundness_inspects_nested_blanks_and_completes_empty_graphs"
+      ]
+    },
+    {
+      "id": "RDF11-GRAPH-NODES",
+      "owner": "inference-engine",
+      "revision": "266fc0996bb04d9e656cbaf08f3d66124195a11b",
+      "tests": [
+        "graph_analysis::tests::requirements::nodes_are_only_asserted_subjects_and_objects",
+        "graph_analysis::tests::requirements::ordering_and_duplicate_physical_records_preserve_logical_queries"
+      ]
+    },
+    {
+      "id": "RDF12-GRAPH-NODES",
+      "owner": "inference-engine",
+      "revision": "266fc0996bb04d9e656cbaf08f3d66124195a11b",
+      "tests": [
+        "graph_analysis::tests::requirements::nodes_are_only_asserted_subjects_and_objects",
+        "graph_analysis::tests::requirements::ordering_and_duplicate_physical_records_preserve_logical_queries"
+      ]
+    },
     {
       "id": "RDF12-IRI-RESOLUTION",
       "owner": "iri-rfc3987",
