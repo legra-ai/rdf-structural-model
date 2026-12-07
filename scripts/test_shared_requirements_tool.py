@@ -1,0 +1,179 @@
+"""Regression tests for the shared Rust requirement evidence runner."""
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+SPEC = importlib.util.spec_from_file_location(
+    "shared_requirements", Path(__file__).with_name("test-shared-requirements.py")
+)
+runner = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(runner)
+
+SOURCE = "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples"
+REVISION = "a" * 40
+
+
+def catalog():
+    return [{"id": "RDF11-SUBJECT", "source": SOURCE}]
+
+
+def manifest():
+    return {
+        "owners": {"model": {"revision": REVISION}},
+        "requirements": [{
+            "id": "RDF11-SUBJECT", "source": SOURCE,
+            "status": "implemented", "owner": "model",
+            "tests": [{"name": "checks::subject", "path": "src/checks.rs"}],
+        }],
+    }
+
+
+class ManifestTests(unittest.TestCase):
+    def test_exact_catalog_is_required(self):
+        runner.validate_manifest(manifest(), catalog())
+
+    def test_missing_catalog_entry_cannot_claim_full_coverage(self):
+        rows = catalog() + [{"id": "RDF11-OBJECT", "source": SOURCE}]
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            runner.validate_manifest(manifest(), rows)
+
+    def test_extra_and_duplicate_claims_are_rejected(self):
+        for rows in [[], catalog() + catalog()]:
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                runner.validate_manifest(manifest(), rows)
+        data = manifest()
+        data["requirements"] *= 2
+        with self.assertRaises(ValueError):
+            runner.validate_manifest(data, catalog())
+
+    def test_status_cannot_hide_untested_implementation(self):
+        data = manifest()
+        data["requirements"][0]["tests"] = []
+        with self.assertRaisesRegex(ValueError, "test"):
+            runner.validate_manifest(data, catalog())
+
+    def test_context_and_gap_cannot_carry_implementation_claims(self):
+        for status in ["context", "gap"]:
+            data = manifest()
+            data["requirements"][0]["status"] = status
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                runner.validate_manifest(data, catalog())
+
+    def test_reference_must_match_exact_dated_catalog_url(self):
+        for source in [SOURCE.replace("2014/REC-rdf11-concepts-20140225/", "rdf11-concepts/"),
+                       SOURCE.split("#")[0], SOURCE + "-other"]:
+            data = manifest()
+            data["requirements"][0]["source"] = source
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                runner.validate_manifest(data, catalog())
+
+    def test_mutable_revision_and_unknown_owner_are_rejected(self):
+        data = manifest()
+        data["owners"]["model"]["revision"] = "main"
+        with self.assertRaisesRegex(ValueError, "revision"):
+            runner.validate_manifest(data, catalog())
+        data = manifest()
+        data["requirements"][0]["owner"] = "missing"
+        with self.assertRaises(ValueError):
+            runner.validate_manifest(data, catalog())
+
+    def test_test_name_is_exact_and_source_path_cannot_escape(self):
+        for field, value in [("name", "subject --ignored"), ("path", "../other.rs"),
+                             ("path", "/tmp/other.rs"), ("path", "docs/test.md")]:
+            data = manifest()
+            data["requirements"][0]["tests"][0][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                runner.validate_manifest(data, catalog())
+
+
+class ExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / "src").mkdir()
+        self.source = self.root / "src/checks.rs"
+        self.source.write_text(
+            f"/// Requirement RDF11-SUBJECT: <{SOURCE}>\n"
+            "#[test]\nfn subject() { assert!(true); }\n"
+        )
+
+    def execute(self, output="test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n"):
+        with patch.object(runner, "verify_owner"), patch.object(
+            runner, "command", side_effect=["checks::subject: test\n", output]
+        ) as command:
+            result = runner.run_evidence(manifest(), catalog(), {"model": self.root})
+        return result, command.call_args_list
+
+    def test_actual_exact_test_execution_is_required(self):
+        result, calls = self.execute()
+        self.assertEqual(result["verified"], 1)
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["percent"], 100.0)
+        self.assertEqual(calls[1].args[1], [
+            "cargo", "test", "--locked", "--lib", "checks::subject", "--", "--exact"
+        ])
+
+    def test_successful_zero_ignored_and_multiple_tests_are_not_evidence(self):
+        for output in ["", "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+                       "test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+                       "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n"]:
+            with self.subTest(output=output), self.assertRaisesRegex(ValueError, "exactly one"):
+                self.execute(output)
+
+    def test_missing_executable_test_is_rejected(self):
+        with patch.object(runner, "verify_owner"), patch.object(
+            runner, "command", return_value="checks::other: test\n"
+        ), self.assertRaisesRegex(ValueError, "executable"):
+            runner.run_evidence(manifest(), catalog(), {"model": self.root})
+
+    def test_reference_elsewhere_in_file_is_not_evidence(self):
+        self.source.write_text(
+            f"/// Requirement RDF11-SUBJECT: <{SOURCE}>\n#[test]\nfn other() {{}}\n"
+            "#[test]\nfn subject() {}\n"
+        )
+        with self.assertRaisesRegex(ValueError, "attached"):
+            self.execute()
+
+    def test_duplicate_leaf_functions_are_ambiguous(self):
+        self.source.write_text(self.source.read_text() * 2)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            self.execute()
+
+    def test_symlink_source_cannot_escape_owner_checkout(self):
+        external = self.root / "outside.rs"
+        external.write_text(self.source.read_text())
+        self.source.unlink()
+        self.source.symlink_to(external.parent.parent / "missing.rs")
+        with self.assertRaises(ValueError):
+            self.execute()
+
+    def test_missing_checkout_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "checkout"):
+            runner.run_evidence(manifest(), catalog(), {})
+
+    def test_gaps_and_context_remain_in_denominator(self):
+        data = manifest()
+        data["requirements"][0].update(status="context", tests=[], reason="Composition claim")
+        result = runner.run_evidence(data, catalog(), {})
+        self.assertEqual(result["verified"], 0)
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["context"], 1)
+        self.assertEqual(result["percent"], 0.0)
+
+    def test_owner_execution_inputs_are_checked_before_testing(self):
+        with patch.object(runner, "command", side_effect=[REVISION, "src/test.rs\n"]), \
+             self.assertRaisesRegex(ValueError, "differ"):
+            runner.verify_owner(self.root, REVISION)
+
+    def test_untracked_execution_inputs_are_rejected(self):
+        with patch.object(runner, "command", side_effect=[REVISION, "", "src/hidden.rs\n"]), \
+             self.assertRaisesRegex(ValueError, "untracked"):
+            runner.verify_owner(self.root, REVISION)
+
+
+if __name__ == "__main__":
+    unittest.main()

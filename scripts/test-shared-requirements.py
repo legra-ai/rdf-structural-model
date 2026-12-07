@@ -1,0 +1,179 @@
+"""Run pinned, exact Rust unit tests as evidence for every claimed RDF requirement.
+
+Usage: --catalog inventory.json --manifest evidence.json --owner name=/checkout
+The manifest has owners {name: {revision: 40-hex commit}} and requirements with
+id, source, status (implemented/gap/context), and tests [{name, path}]. Implemented
+rows also name their owner. Other rows require a reason and an empty tests list.
+Every catalog ID must occur exactly once; all rows remain in the denominator.
+This is test orchestration, not an RDF runtime validator or conformance proof.
+"""
+import argparse
+import collections
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+DATED_SOURCES = (
+    "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/",
+    "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/",
+)
+INPUTS = ["src", "tests", "Cargo.toml", "Cargo.lock", "build.rs",
+          "rust-toolchain", "rust-toolchain.toml", ".cargo"]
+
+
+def command(root, args):
+    return subprocess.check_output(args, cwd=root, text=True, stderr=subprocess.STDOUT)
+
+
+def validate_manifest(manifest, catalog):
+    rows = manifest["requirements"]
+    catalog_ids = [row["id"] for row in catalog]
+    claim_ids = [row["id"] for row in rows]
+    if (len(set(catalog_ids)) != len(catalog_ids)
+            or len(set(claim_ids)) != len(claim_ids)
+            or set(catalog_ids) != set(claim_ids)):
+        raise ValueError("Evidence must match the complete inventory exactly, without duplicate IDs")
+    sources = {row["id"]: row["source"] for row in catalog}
+    for name, owner in manifest["owners"].items():
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            raise ValueError("Invalid owner name")
+        if not re.fullmatch(r"[0-9a-f]{40}", owner["revision"]):
+            raise ValueError("Owner revision must be an immutable full Git commit")
+    for row in rows:
+        source = row["source"]
+        if (source != sources[row["id"]] or not any(
+                source.startswith(base + "#") and len(source) > len(base) + 1
+                for base in DATED_SOURCES)):
+            raise ValueError("Requirement needs its exact dated inventory source and anchor")
+        if row["status"] in ("gap", "context"):
+            if row["tests"] or not row.get("reason"):
+                raise ValueError("Gap/context rows need a reason and cannot claim passing tests")
+            continue
+        if row["status"] != "implemented" or not row["tests"]:
+            raise ValueError("Implemented requirements need executable Rust unit tests")
+        if row.get("owner") not in manifest["owners"]:
+            raise ValueError("Requirement names an unknown owner")
+        for test in row["tests"]:
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*(::[A-Za-z_][A-Za-z_0-9]*)*", test["name"]):
+                raise ValueError("Test name must be one exact Rust unit-test name")
+            path = Path(test["path"])
+            if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] != "src" or path.suffix != ".rs":
+                raise ValueError("Unit-test source must be a Rust file inside the owner's src tree")
+
+
+def verify_owner(root, revision):
+    root = root.resolve(strict=True)
+    resolved = command(root, ["git", "rev-parse", "--verify", revision + "^{commit}"]).strip()
+    if resolved != revision:
+        raise ValueError("Owner revision does not resolve to the declared commit")
+    changed = command(root, ["git", "diff", "--name-only", revision, "--", *INPUTS])
+    if changed.strip():
+        raise ValueError("Owner execution inputs differ from pinned revision: " + changed.strip())
+    untracked = command(root, ["git", "ls-files", "--others", "--exclude-standard", "--", *INPUTS])
+    if untracked.strip():
+        raise ValueError("Owner has untracked execution inputs: " + untracked.strip())
+
+
+def validate_reference(root, row, test):
+    try:
+        path = (root / test["path"]).resolve(strict=True)
+    except OSError as error:
+        raise ValueError("Missing Rust unit-test source") from error
+    if not path.is_relative_to(root.resolve()):
+        raise ValueError("Rust unit-test source escapes owner checkout")
+    text = path.read_text()
+    leaf = test["name"].split("::")[-1]
+    functions = re.findall(r"\bfn\s+" + re.escape(leaf) + r"\s*\(", text)
+    if len(functions) != 1:
+        raise ValueError("Missing or ambiguous Rust test function: " + test["name"])
+    blocks = re.findall(
+        r"((?:^///[^\n]*\n)+)(?:#\[[^\n]+\]\n)*#\[test\]\nfn (\w+)\(",
+        text, re.MULTILINE,
+    )
+    docs = {name: " ".join(line.removeprefix("///").strip() for line in comment.splitlines())
+            for comment, name in blocks}
+    marker = f"Requirement {row['id']}: <{row['source']}>"
+    if marker not in docs.get(leaf, ""):
+        raise ValueError("Exact requirement reference must be attached to the named #[test]")
+
+
+def passed_exactly_one(output):
+    summaries = re.findall(
+        r"^test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored; "
+        r"(\d+) measured; (\d+) filtered out;", output, re.MULTILINE,
+    )
+    if len(summaries) != 1 or summaries[0][:4] != ("1", "0", "0", "0"):
+        raise ValueError("Evidence must execute exactly one passing test, with none ignored")
+
+
+def run_evidence(manifest, catalog, checkouts):
+    validate_manifest(manifest, catalog)
+    rows = manifest["requirements"]
+    needed = {row["owner"] for row in rows if row["status"] == "implemented"}
+    missing = needed - checkouts.keys()
+    if missing:
+        raise ValueError("Missing owner checkout: " + ", ".join(sorted(missing)))
+    evidence = []
+    for name in sorted(needed):
+        root = checkouts[name]
+        revision = manifest["owners"][name]["revision"]
+        verify_owner(root, revision)
+        selected = [row for row in rows if row.get("owner") == name and row["status"] == "implemented"]
+        listing = command(root, ["cargo", "test", "--locked", "--lib", "--", "--list"])
+        executable = {line.removesuffix(": test") for line in listing.splitlines() if line.endswith(": test")}
+        executed = set()
+        for row in selected:
+            for test in row["tests"]:
+                validate_reference(root, row, test)
+                if test["name"] not in executable:
+                    raise ValueError("Missing executable Rust unit test: " + test["name"])
+                if test["name"] not in executed:
+                    output = command(root, ["cargo", "test", "--locked", "--lib", test["name"], "--", "--exact"])
+                    passed_exactly_one(output)
+                    executed.add(test["name"])
+            evidence.append({"id": row["id"], "owner": name, "revision": revision,
+                             "tests": [test["name"] for test in row["tests"]]})
+        # Compilation or tests must not silently modify their own checked inputs.
+        verify_owner(root, revision)
+    counts = collections.Counter(row["status"] for row in rows)
+    return {"verified": len(evidence), "total": len(rows), "gap": counts["gap"],
+            "context": counts["context"], "percent": 100 * len(evidence) / len(rows) if rows else 0.0,
+            "evidence": evidence,
+            "scope": "Declared inventory only; passing tests do not certify complete RDF conformance."}
+
+
+def checkout_arguments(values):
+    checkouts = {}
+    for value in values:
+        name, separator, raw = value.partition("=")
+        path = Path(raw)
+        if not separator or not name or name in checkouts or not path.is_absolute() or not path.is_dir():
+            raise ValueError("Each --owner must uniquely name an existing absolute checkout: name=/path")
+        checkouts[name] = path
+    return checkouts
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog", required=True, type=Path)
+    parser.add_argument("--manifest", required=True, type=Path)
+    parser.add_argument("--owner", action="append", default=[])
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    try:
+        result = run_evidence(json.loads(args.manifest.read_text()), json.loads(args.catalog.read_text()),
+                              checkout_arguments(args.owner))
+    except (KeyError, TypeError, OSError, ValueError, subprocess.CalledProcessError) as error:
+        if isinstance(error, subprocess.CalledProcessError):
+            parser.exit(1, f"Rust/Git evidence command failed:\n{error.output}\n")
+        parser.exit(1, f"Invalid requirement evidence: {error}\n")
+    output = json.dumps(result, indent=2) + "\n"
+    if args.output:
+        args.output.write_text(output)
+    print(output, end="")
+
+
+if __name__ == "__main__":
+    main()
