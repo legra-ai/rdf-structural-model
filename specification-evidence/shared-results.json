@@ -1,9 +1,9 @@
 {
-  "verified": 117,
+  "verified": 123,
   "total": 207,
-  "gap": 81,
+  "gap": 75,
   "context": 9,
-  "percent": 56.52173913043478,
+  "percent": 59.42028985507246,
   "evidence": [
     {
       "id": "RDF12-IRI-RESOLUTION",
@@ -54,7 +54,7 @@
     {
       "id": "RDF12-XML-VALUES",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "rdf_xml::tests::xml_value_identity_uses_normalized_nodes_and_preserves_lexical_spelling",
         "rdf_xml::tests::xml_dom_identity_preserves_namespace_declarations_and_element_prefixes",
@@ -65,7 +65,7 @@
     {
       "id": "RDF12-JSON-VALUES",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "rdf_json_tests::json_value_identity_is_recursive_and_distinct_from_lexical_identity",
         "rdf_json_tests::json_lexical_admission_checks_ijson_without_repairing_input"
@@ -74,7 +74,7 @@
     {
       "id": "RDF12-JSON-NUMBER-ROUNDING",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "rdf_json_tests::json_numbers_use_binary64_identity_without_integer_or_decimal_intermediates"
       ]
@@ -82,7 +82,7 @@
     {
       "id": "RDF11-XSD-string",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::string_maps_xml11_char_sequences_without_normalization",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -91,7 +91,7 @@
     {
       "id": "RDF11-XSD-boolean",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_boolean_tests::boolean_lexical_alternatives_have_two_values_and_preserve_spelling",
         "xsd_boolean_tests::boolean_rejects_xml_whitespace_around_complete_tokens",
@@ -105,7 +105,7 @@
     {
       "id": "RDF11-XSD-decimal",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::decimal_lexical_grammar_and_exact_values"
       ]
@@ -113,7 +113,7 @@
     {
       "id": "RDF11-XSD-integer",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::integer_lexical_grammar_and_unbounded_values"
       ]
@@ -121,7 +121,7 @@
     {
       "id": "RDF11-XSD-double",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::double_lexical_grammar_precision_and_specials"
       ]
@@ -129,7 +129,7 @@
     {
       "id": "RDF11-XSD-float",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::float_lexical_grammar_precision_and_specials"
       ]
@@ -137,7 +137,7 @@
     {
       "id": "RDF11-XSD-byte",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::byte_lexical_grammar_and_fixed_range"
       ]
@@ -145,7 +145,7 @@
     {
       "id": "RDF11-XSD-short",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::short_lexical_grammar_and_fixed_range"
       ]
@@ -153,7 +153,7 @@
     {
       "id": "RDF11-XSD-int",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::int_lexical_grammar_and_fixed_range"
       ]
@@ -161,7 +161,7 @@
     {
       "id": "RDF11-XSD-long",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::long_lexical_grammar_and_fixed_range"
       ]
@@ -169,7 +169,7 @@
     {
       "id": "RDF11-XSD-unsignedByte",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_byte_lexical_grammar_and_fixed_range"
       ]
@@ -177,7 +177,7 @@
     {
       "id": "RDF11-XSD-unsignedShort",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_short_lexical_grammar_and_fixed_range"
       ]
@@ -185,7 +185,7 @@
     {
       "id": "RDF11-XSD-unsignedInt",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_int_lexical_grammar_and_fixed_range"
       ]
@@ -193,7 +193,7 @@
     {
       "id": "RDF11-XSD-unsignedLong",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_long_lexical_grammar_and_fixed_range"
       ]
@@ -201,7 +201,7 @@
     {
       "id": "RDF11-XSD-positiveInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::positive_integer_lexical_grammar_and_sign_range"
       ]
@@ -209,7 +209,7 @@
     {
       "id": "RDF11-XSD-nonNegativeInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::non_negative_integer_lexical_grammar_and_sign_range"
       ]
@@ -217,7 +217,7 @@
     {
       "id": "RDF11-XSD-negativeInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::negative_integer_lexical_grammar_and_sign_range"
       ]
@@ -225,15 +225,53 @@
     {
       "id": "RDF11-XSD-nonPositiveInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::non_positive_integer_lexical_grammar_and_sign_range"
       ]
     },
     {
+      "id": "RDF11-XSD-hexBinary",
+      "owner": "rdf-reasoning",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
+      "tests": [
+        "xsd_binary_tests::hex_binary_maps_ascii_pairs_and_preserves_case_independent_value_identity",
+        "xsd_binary_tests::hex_binary_rejects_odd_digits_non_ascii_and_every_raw_space",
+        "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+        "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads"
+      ]
+    },
+    {
+      "id": "RDF11-XSD-base64Binary",
+      "owner": "rdf-reasoning",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
+      "tests": [
+        "xsd_binary_tests::base64_binary_decodes_reference_vectors_without_a_line_length_limit",
+        "xsd_binary_tests::base64_binary_accepts_only_grammar_permitted_single_internal_spaces",
+        "xsd_binary_tests::base64_binary_padding_bit_constraints_match_b04_and_b16_productions",
+        "xsd_binary_tests::base64_binary_rejects_missing_misplaced_or_nonterminal_padding_and_aliases",
+        "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+        "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads"
+      ]
+    },
+    {
+      "id": "RDF11-XSD-anyURI",
+      "owner": "rdf-reasoning",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
+      "tests": [
+        "xsd_any_uri_tests::any_uri_lexical_mapping_preserves_relative_absolute_and_non_iri_strings",
+        "xsd_any_uri_tests::any_uri_raw_whitespace_and_xml_characters_are_not_preprocessed",
+        "xsd_any_uri_tests::any_uri_xml11_character_endpoints_and_forbidden_values_are_checked",
+        "xsd_any_uri_tests::any_uri_equality_and_hash_use_exact_characters_without_uri_equivalence",
+        "xsd_any_uri_tests::any_uri_nested_text_and_binary_transport_rechecks_lexical_forms",
+        "xsd_any_uri_tests::any_uri_utf8_byte_budget_is_distinct_from_invalid_lexical_forms",
+        "xsd_any_uri_tests::any_uri_transport_reapplies_byte_budget_and_errors_are_typed"
+      ]
+    },
+    {
       "id": "RDF11-XSD-language",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::language_uses_xsd_pattern_and_case_sensitive_string_values",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -242,7 +280,7 @@
     {
       "id": "RDF11-XSD-normalizedString",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::normalized_string_rejects_xml_newlines_and_tabs_instead_of_replacing",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -251,7 +289,7 @@
     {
       "id": "RDF11-XSD-token",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::token_rejects_edge_or_repeated_xml_spaces_without_collapsing",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -260,7 +298,7 @@
     {
       "id": "RDF11-XSD-NMTOKEN",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::nmtoken_accepts_name_characters_at_any_nonempty_position",
         "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
@@ -270,7 +308,7 @@
     {
       "id": "RDF11-XSD-Name",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::name_accepts_xml_names_including_multiple_colons",
         "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
@@ -280,7 +318,7 @@
     {
       "id": "RDF11-XSD-NCName",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::ncname_rejects_colons_and_accepts_noncolonized_xml_names",
         "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
@@ -290,7 +328,7 @@
     {
       "id": "RDF12-XSD-string",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::string_maps_xml11_char_sequences_without_normalization",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -299,7 +337,7 @@
     {
       "id": "RDF12-XSD-boolean",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_boolean_tests::boolean_lexical_alternatives_have_two_values_and_preserve_spelling",
         "xsd_boolean_tests::boolean_rejects_xml_whitespace_around_complete_tokens",
@@ -313,7 +351,7 @@
     {
       "id": "RDF12-XSD-decimal",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::decimal_lexical_grammar_and_exact_values"
       ]
@@ -321,7 +359,7 @@
     {
       "id": "RDF12-XSD-integer",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::integer_lexical_grammar_and_unbounded_values"
       ]
@@ -329,7 +367,7 @@
     {
       "id": "RDF12-XSD-double",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::double_lexical_grammar_precision_and_specials"
       ]
@@ -337,7 +375,7 @@
     {
       "id": "RDF12-XSD-float",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::float_lexical_grammar_precision_and_specials"
       ]
@@ -345,7 +383,7 @@
     {
       "id": "RDF12-XSD-byte",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::byte_lexical_grammar_and_fixed_range"
       ]
@@ -353,7 +391,7 @@
     {
       "id": "RDF12-XSD-short",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::short_lexical_grammar_and_fixed_range"
       ]
@@ -361,7 +399,7 @@
     {
       "id": "RDF12-XSD-int",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::int_lexical_grammar_and_fixed_range"
       ]
@@ -369,7 +407,7 @@
     {
       "id": "RDF12-XSD-long",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::long_lexical_grammar_and_fixed_range"
       ]
@@ -377,7 +415,7 @@
     {
       "id": "RDF12-XSD-unsignedByte",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_byte_lexical_grammar_and_fixed_range"
       ]
@@ -385,7 +423,7 @@
     {
       "id": "RDF12-XSD-unsignedShort",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_short_lexical_grammar_and_fixed_range"
       ]
@@ -393,7 +431,7 @@
     {
       "id": "RDF12-XSD-unsignedInt",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_int_lexical_grammar_and_fixed_range"
       ]
@@ -401,7 +439,7 @@
     {
       "id": "RDF12-XSD-unsignedLong",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::unsigned_long_lexical_grammar_and_fixed_range"
       ]
@@ -409,7 +447,7 @@
     {
       "id": "RDF12-XSD-positiveInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::positive_integer_lexical_grammar_and_sign_range"
       ]
@@ -417,7 +455,7 @@
     {
       "id": "RDF12-XSD-nonNegativeInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::non_negative_integer_lexical_grammar_and_sign_range"
       ]
@@ -425,7 +463,7 @@
     {
       "id": "RDF12-XSD-negativeInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::negative_integer_lexical_grammar_and_sign_range"
       ]
@@ -433,15 +471,53 @@
     {
       "id": "RDF12-XSD-nonPositiveInteger",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "numeric_requirement_tests::non_positive_integer_lexical_grammar_and_sign_range"
       ]
     },
     {
+      "id": "RDF12-XSD-hexBinary",
+      "owner": "rdf-reasoning",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
+      "tests": [
+        "xsd_binary_tests::hex_binary_maps_ascii_pairs_and_preserves_case_independent_value_identity",
+        "xsd_binary_tests::hex_binary_rejects_odd_digits_non_ascii_and_every_raw_space",
+        "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+        "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads"
+      ]
+    },
+    {
+      "id": "RDF12-XSD-base64Binary",
+      "owner": "rdf-reasoning",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
+      "tests": [
+        "xsd_binary_tests::base64_binary_decodes_reference_vectors_without_a_line_length_limit",
+        "xsd_binary_tests::base64_binary_accepts_only_grammar_permitted_single_internal_spaces",
+        "xsd_binary_tests::base64_binary_padding_bit_constraints_match_b04_and_b16_productions",
+        "xsd_binary_tests::base64_binary_rejects_missing_misplaced_or_nonterminal_padding_and_aliases",
+        "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+        "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads"
+      ]
+    },
+    {
+      "id": "RDF12-XSD-anyURI",
+      "owner": "rdf-reasoning",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
+      "tests": [
+        "xsd_any_uri_tests::any_uri_lexical_mapping_preserves_relative_absolute_and_non_iri_strings",
+        "xsd_any_uri_tests::any_uri_raw_whitespace_and_xml_characters_are_not_preprocessed",
+        "xsd_any_uri_tests::any_uri_xml11_character_endpoints_and_forbidden_values_are_checked",
+        "xsd_any_uri_tests::any_uri_equality_and_hash_use_exact_characters_without_uri_equivalence",
+        "xsd_any_uri_tests::any_uri_nested_text_and_binary_transport_rechecks_lexical_forms",
+        "xsd_any_uri_tests::any_uri_utf8_byte_budget_is_distinct_from_invalid_lexical_forms",
+        "xsd_any_uri_tests::any_uri_transport_reapplies_byte_budget_and_errors_are_typed"
+      ]
+    },
+    {
       "id": "RDF12-XSD-language",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::language_uses_xsd_pattern_and_case_sensitive_string_values",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -450,7 +526,7 @@
     {
       "id": "RDF12-XSD-normalizedString",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::normalized_string_rejects_xml_newlines_and_tabs_instead_of_replacing",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -459,7 +535,7 @@
     {
       "id": "RDF12-XSD-token",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::token_rejects_edge_or_repeated_xml_spaces_without_collapsing",
         "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector"
@@ -468,7 +544,7 @@
     {
       "id": "RDF12-XSD-NMTOKEN",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::nmtoken_accepts_name_characters_at_any_nonempty_position",
         "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
@@ -478,7 +554,7 @@
     {
       "id": "RDF12-XSD-Name",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::name_accepts_xml_names_including_multiple_colons",
         "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
@@ -488,7 +564,7 @@
     {
       "id": "RDF12-XSD-NCName",
       "owner": "rdf-reasoning",
-      "revision": "c850595e39bfb5ca13188647ea95128dedbaaa22",
+      "revision": "e7d23464d57b6f23fc6dd507e5466e4d85eb34d9",
       "tests": [
         "xsd_string_tests::ncname_rejects_colons_and_accepts_noncolonized_xml_names",
         "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
