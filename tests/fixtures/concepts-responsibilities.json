@@ -34,7 +34,9 @@
       "title": "Overall conformance claims",
       "requirements": [
         "RDF11-CONFORMANCE",
-        "RDF12-CONFORMANCE"
+        "RDF12-CONFORMANCE",
+        "RDF12-CONFORMANCE-FULL",
+        "RDF12-CONFORMANCE-BASIC"
       ],
       "owner": "An implementation plus its selected syntax/semantics test harness. No single Concepts-conformance crate.",
       "availability": "composition",
@@ -60,7 +62,11 @@
         "RDF11-DATASET-UNIQUE-NAMES",
         "RDF12-GRAPH-SET",
         "RDF12-DATASET-DEFAULT",
-        "RDF12-DATASET-UNIQUE-NAMES"
+        "RDF12-DATASET-UNIQUE-NAMES",
+        "RDF11-GRAPH-NODES",
+        "RDF11-DATASET-GRAPH-FALLBACK",
+        "RDF12-GRAPH-NODES",
+        "RDF12-DATASET-GRAPH-FALLBACK"
       ],
       "owner": "Graph/dataset runtime; existing example: rdflib-turbo, using its native Rust component rdflib-turbo-native.",
       "availability": "partial",
@@ -117,14 +123,92 @@
       "title": "Datatype recognition, values and numeric rounding",
       "requirements": [
         "RDF11-DATATYPE-DEFINITION",
-        "RDF11-XSD-TYPES",
         "RDF11-XSD-IRI-MEANING",
         "RDF11-LITERAL-VALUE",
         "RDF12-DATATYPE-DEFINITION",
-        "RDF12-XSD-TYPES",
         "RDF12-XSD-IRI-MEANING",
         "RDF12-LITERAL-VALUE",
-        "RDF12-DOUBLE-ROUNDING"
+        "RDF12-DOUBLE-ROUNDING",
+        "RDF11-XSD-string",
+        "RDF11-XSD-boolean",
+        "RDF11-XSD-decimal",
+        "RDF11-XSD-integer",
+        "RDF11-XSD-double",
+        "RDF11-XSD-float",
+        "RDF11-XSD-date",
+        "RDF11-XSD-time",
+        "RDF11-XSD-dateTime",
+        "RDF11-XSD-dateTimeStamp",
+        "RDF11-XSD-gYear",
+        "RDF11-XSD-gMonth",
+        "RDF11-XSD-gDay",
+        "RDF11-XSD-gYearMonth",
+        "RDF11-XSD-gMonthDay",
+        "RDF11-XSD-duration",
+        "RDF11-XSD-yearMonthDuration",
+        "RDF11-XSD-dayTimeDuration",
+        "RDF11-XSD-byte",
+        "RDF11-XSD-short",
+        "RDF11-XSD-int",
+        "RDF11-XSD-long",
+        "RDF11-XSD-unsignedByte",
+        "RDF11-XSD-unsignedShort",
+        "RDF11-XSD-unsignedInt",
+        "RDF11-XSD-unsignedLong",
+        "RDF11-XSD-positiveInteger",
+        "RDF11-XSD-nonNegativeInteger",
+        "RDF11-XSD-negativeInteger",
+        "RDF11-XSD-nonPositiveInteger",
+        "RDF11-XSD-hexBinary",
+        "RDF11-XSD-base64Binary",
+        "RDF11-XSD-anyURI",
+        "RDF11-XSD-language",
+        "RDF11-XSD-normalizedString",
+        "RDF11-XSD-token",
+        "RDF11-XSD-NMTOKEN",
+        "RDF11-XSD-Name",
+        "RDF11-XSD-NCName",
+        "RDF12-XSD-string",
+        "RDF12-XSD-boolean",
+        "RDF12-XSD-decimal",
+        "RDF12-XSD-integer",
+        "RDF12-XSD-double",
+        "RDF12-XSD-float",
+        "RDF12-XSD-date",
+        "RDF12-XSD-time",
+        "RDF12-XSD-dateTime",
+        "RDF12-XSD-dateTimeStamp",
+        "RDF12-XSD-gYear",
+        "RDF12-XSD-gMonth",
+        "RDF12-XSD-gDay",
+        "RDF12-XSD-gYearMonth",
+        "RDF12-XSD-gMonthDay",
+        "RDF12-XSD-duration",
+        "RDF12-XSD-yearMonthDuration",
+        "RDF12-XSD-dayTimeDuration",
+        "RDF12-XSD-byte",
+        "RDF12-XSD-short",
+        "RDF12-XSD-int",
+        "RDF12-XSD-long",
+        "RDF12-XSD-unsignedByte",
+        "RDF12-XSD-unsignedShort",
+        "RDF12-XSD-unsignedInt",
+        "RDF12-XSD-unsignedLong",
+        "RDF12-XSD-positiveInteger",
+        "RDF12-XSD-nonNegativeInteger",
+        "RDF12-XSD-negativeInteger",
+        "RDF12-XSD-nonPositiveInteger",
+        "RDF12-XSD-hexBinary",
+        "RDF12-XSD-base64Binary",
+        "RDF12-XSD-anyURI",
+        "RDF12-XSD-language",
+        "RDF12-XSD-normalizedString",
+        "RDF12-XSD-token",
+        "RDF12-XSD-NMTOKEN",
+        "RDF12-XSD-Name",
+        "RDF12-XSD-NCName",
+        "RDF11-XSD-UNSUITABLE-TYPES",
+        "RDF12-XSD-UNSUITABLE-TYPES"
       ],
       "owner": "Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer.",
       "availability": "partial",
@@ -173,7 +257,8 @@
       "requirements": [
         "RDF11-HTML-VALUES",
         "RDF11-XML-VALUES",
-        "RDF12-HTML-VALUES"
+        "RDF12-HTML-VALUES",
+        "RDF11-XML-CANONICAL-MAPPING"
       ],
       "owner": "Shared datatype-semantics layer; RDF 1.1 XML and RDF 1.1/1.2 HTML mappings remain gaps.",
       "availability": "gap",
@@ -254,7 +339,8 @@
       "title": "Skolem namespace ownership and global freshness",
       "requirements": [
         "RDF11-SKOLEM-FRESH",
-        "RDF12-SKOLEM-FRESH"
+        "RDF12-SKOLEM-FRESH",
+        "RDF12-SKOLEM-ENTAILMENT"
       ],
       "owner": "Caller controlling a reserved namespace; rdf-structural-model supplies checked stateless Skolemizer replacement.",
       "availability": "consumer",
@@ -288,7 +374,12 @@
       "id": "versions",
       "title": "Version labels and announcement order",
       "requirements": [
-        "RDF12-VERSION-LABELS"
+        "RDF12-VERSION-LABELS",
+        "RDF12-VERSION-SUBSET",
+        "RDF12-VERSION-SEMANTICS",
+        "RDF12-VERSION-EARLY",
+        "RDF12-HTTP-VERSION-SERVER",
+        "RDF12-HTTP-VERSION-CLIENT"
       ],
       "owner": "Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling.",
       "availability": "gap",
@@ -305,7 +396,10 @@
       "id": "resolution",
       "title": "IRI reference resolution",
       "requirements": [
-        "RDF12-IRI-RESOLUTION"
+        "RDF12-IRI-RESOLUTION",
+        "RDF11-IRI-TO-URI",
+        "RDF12-IRI-TO-URI",
+        "RDF11-IRI-RESOLUTION"
       ],
       "owner": "iri-rfc3987: IriRef::resolve_against, called by an input adapter before constructing model values.",
       "availability": "available",
@@ -350,6 +444,25 @@
         {
           "label": "Workflow-specific nested-term traversal",
           "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/src/reasoning/target/grounding.rs"
+        }
+      ]
+    },
+    {
+      "id": "optional-rdf-forms",
+      "title": "Optional generalized and symmetric RDF",
+      "requirements": [
+        "RDF11-GENERALIZED-GRAPHS",
+        "RDF12-GENERALIZED-GRAPHS",
+        "RDF12-SYMMETRIC-GRAPHS"
+      ],
+      "owner": "Explicit optional graph/API contracts in shared crates and their consumers.",
+      "availability": "gap",
+      "why": "These informative extensions are separate from standard RDF statement positions.",
+      "limits": "Representing generalized terms does not establish graph membership or a complete selected extension contract.",
+      "evidence": [
+        {
+          "label": "RDF 1.2 optional forms",
+          "url": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-generalized-rdf"
         }
       ]
     }

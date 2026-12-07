@@ -7,6 +7,8 @@ nav_order: 5
 
 The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 November 2026](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/). Representation of a concept does not establish complete syntax, semantics or implementation conformance.
 
+The implementation target spans the shared RDF crates: every inventory entry needs an owning component and executable requirement-linked Rust tests. The table below remains the contribution of this structural crate only. External source inspection, a test being listed, or a documented precondition does not prove a requirement passed. The inventory includes conditional and informative contracts explicitly; it is not a W3C conformance certificate.
+
 <!-- specification-breadth:start -->
 ## Specification breadth
 
@@ -14,10 +16,10 @@ This counts implemented entries against **all entries in our RDF Concepts invent
 
 | Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 25 | 2 | 18 | 45 | 55.6% |
-| RDF 1.2 | 39 | 0 | 26 | 65 | 60.0% |
+| RDF 1.1 | 25 | 2 | 63 | 90 | 27.8% |
+| RDF 1.2 | 39 | 0 | 78 | 117 | 33.3% |
 
-The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size: several graph-isomorphism clauses count separately, while datatype families are grouped. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.
+The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision; graph and document contracts are also separated into their stated obligations. Informative guidance, conditional contracts and conformance definitions remain explicitly labelled rather than treated as mandatory algorithms. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.
 
 [Why the remaining entries are not implemented here, existing crates, and gaps](specification-coverage.md).
 <!-- specification-breadth:end -->

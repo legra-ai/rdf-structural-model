@@ -118,7 +118,7 @@ def breadth_summary(rows):
         counts = collections.Counter(row["status"] for row in rows if row["revision"] == revision)
         total = sum(counts.values())
         lines.append(f"| {revision} | {counts['unit']} | {counts['boundary']} | {counts['outside']} | {total} | {100 * counts['unit'] / total:.1f}% |")
-    lines += ["", "The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size: several graph-isomorphism clauses count separately, while datatype families are grouped. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.", ""]
+    lines += ["", "The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision; graph and document contracts are also separated into their stated obligations. Informative guidance, conditional contracts and conformance definitions remain explicitly labelled rather than treated as mandatory algorithms. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.", ""]
     return "\n".join(lines)
 
 
