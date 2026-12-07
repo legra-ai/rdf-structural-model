@@ -289,4 +289,4 @@ RDF 1.1 terms have no nested-triple or extension variant. Constructors and check
 JSON/Postcard decoding enforce the selected family's invariants. `as_ref()` and
 `Rdf11TermView` borrow checked fields without allocation; graph declarations
 represent empty graphs without storing a dataset. See
-[ADR 0001](docs/adr/0001-rdf11-and-rdf12-values.md).
+[ADR 0001](https://github.com/legra-ai/rdf-structural-model/blob/main/docs/adr/0001-rdf11-and-rdf12-values.md).
