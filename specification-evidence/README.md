@@ -4,7 +4,7 @@ The target is implementation across the shared RDF crates. This evidence is sepa
 
 The audited Concepts inventory currently has 207 entries, including conditional datatype contracts, informative guidance and contextual conformance definitions. The inventory is still subject to audit; its size is not a W3C score or an exhaustive count of every transitive specification clause.
 
-The executed baseline verifies **150 of 207 entries (72.5%)**: 65 structural requirements, three JSON/XML interpretation requirements and 78 conditional datatype-mapping requirements covering all 39 compatible XSD types in both revisions in rdf-reasoning, and four IRI-resolution/conversion requirements in iri-rfc3987. All other entries remain in the denominator. A gap means passing evidence is not yet recorded; it does not establish that no implementation exists anywhere. Context entries also remain unimplemented in this metric. A documented freshness precondition is not a global-freshness algorithm. The two absolute-IRI admission entries include the fixed dependency adopted in model 0.7.11, alongside checked term and transport controls and compile-fail regressions for invalid defaults.
+The executed baseline verifies **151 of 207 entries (72.9%)**: 66 structural requirements, three JSON/XML interpretation requirements and 78 conditional datatype-mapping requirements covering all 39 compatible XSD types in both revisions in rdf-reasoning, and four IRI-resolution/conversion requirements in iri-rfc3987. All other entries remain in the denominator. A gap means passing evidence is not yet recorded; it does not establish that no implementation exists anywhere. Context entries also remain unimplemented in this metric. A documented freshness precondition is not a global-freshness algorithm. The two absolute-IRI admission entries include the fixed dependency adopted in model 0.7.11, alongside checked term and transport controls and compile-fail regressions for invalid defaults.
 
 `shared-requirements.json` names immutable execution-input revisions, exact Rust unit-test names, source files and dated specification URLs. `shared-results.json` records the actual successful executions at those inputs. It does not prove full RDF conformance or semantic completeness from finite tests.
 
@@ -23,3 +23,5 @@ python3 scripts/test-shared-requirements.py \
 ```
 
 Source, test, manifest, lockfile and build inputs must match their declared revisions before and after execution. Repository documentation may advance independently. No runtime RDF validator is introduced.
+
+The explicit `Rdf11Literal` family accepts facet-free datatype IRIs under RDF 1.1; RDF 1.2 `Literal` retains its directional-facet restrictions. The positive family test closes the historical reserved-datatype representation boundary without changing either standard’s contract.

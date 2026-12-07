@@ -14,6 +14,7 @@ use crate::{
     ModelError,
     Quad,
     RDF_DIR_LANG_STRING,
+    Rdf11Literal,
     Subject,
     Term,
     Triple,
@@ -78,10 +79,27 @@ struct LiteralInput {
 }
 
 /// Spec: RDF 1.1 Concepts §3.3; RDF 1.2 Concepts §3.4.
-/// The selected RDF 1.2 contract cannot carry this facet-free historical use.
+/// Explicit RDF families retain their respective datatype and facet contracts.
 /// Requirement RDF11-RESERVED-DATATYPE: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Historical facet-free use of an IRI now reserved by RDF 1.2.
 #[test]
-fn rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets() {
+fn rdf11_accepts_facet_free_datatype_while_rdf12_requires_direction_facets() {
+    let historical = Rdf11Literal::typed("legacy value", iri(RDF_DIR_LANG_STRING)).unwrap();
+    assert_eq!(historical.lexical(), "legacy value");
+    assert_eq!(
+        historical.metadata().datatype().as_str(),
+        RDF_DIR_LANG_STRING
+    );
+    assert_eq!(historical.metadata().facets(), &LiteralFacets::None);
+    let json = serde_json::to_string(&historical).unwrap();
+    let bytes = postcard::to_allocvec(&historical).unwrap();
+    assert_eq!(
+        serde_json::from_str::<Rdf11Literal>(&json).unwrap(),
+        historical
+    );
+    assert_eq!(
+        postcard::from_bytes::<Rdf11Literal>(&bytes).unwrap(),
+        historical
+    );
     let metadata = LiteralMetadata::new(iri(RDF_DIR_LANG_STRING), LiteralFacets::None);
     assert_eq!(
         metadata.validate_standard(),
