@@ -15,7 +15,7 @@ Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. 
 
 For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.
 
-## Model requirements with Rust unit tests (64)
+## Model requirements with Rust unit tests (65)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
 | --- | --- | --- |
@@ -85,11 +85,10 @@ For the percentage denominators, why a requirement is not implemented here, and 
 | [RDF11-EMPTY-GRAPH-DECLARATION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset) (RDF 1.1 §4) | Graph existence is representable independently of statements, including empty graphs. | [`requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs`](../src/requirement_tests/empty_graphs.rs) |
 | [RDF12-EMPTY-GRAPH-DECLARATION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset) (RDF 1.2 §4) | Graph existence is representable independently of statements, including empty graphs. | [`requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs`](../src/requirement_tests/empty_graphs.rs) |
 
-## Known representation boundaries (2)
+## Known representation boundaries (1)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
 | --- | --- | --- |
-| [RDF11-LANG-CASE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Historical character-comparison language identity. | [`requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive`](../src/requirement_tests/identity.rs) — The crate deliberately selects RDF 1.2 case-insensitive identity; this test records the difference, not RDF 1.1 conformance. |
 | [RDF11-RESERVED-DATATYPE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Historical facet-free use of an IRI now reserved by RDF 1.2. | [`profile_tests::rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets`](../src/profile_tests.rs) — RDF 1.2 facet rules reject this older representation; the unit test asserts the limitation. |
 
 ## Requirements outside this value library (141)
