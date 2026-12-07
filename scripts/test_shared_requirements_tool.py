@@ -164,13 +164,18 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(result["context"], 1)
         self.assertEqual(result["percent"], 0.0)
 
+    def test_owner_mapping_must_be_repository_root(self):
+        with patch.object(runner, "command", return_value=str(self.root.parent)), \
+             self.assertRaisesRegex(ValueError, "repository root"):
+            runner.verify_owner(self.root, REVISION)
+
     def test_owner_execution_inputs_are_checked_before_testing(self):
-        with patch.object(runner, "command", side_effect=[REVISION, "src/test.rs\n"]), \
+        with patch.object(runner, "command", side_effect=[str(self.root), REVISION, "src/test.rs\n"]), \
              self.assertRaisesRegex(ValueError, "differ"):
             runner.verify_owner(self.root, REVISION)
 
     def test_ignored_execution_inputs_are_also_checked(self):
-        with patch.object(runner, "command", side_effect=[REVISION, "", ""]) as command:
+        with patch.object(runner, "command", side_effect=[str(self.root), REVISION, "", ""]) as command:
             runner.verify_owner(self.root, REVISION)
         self.assertNotIn("--exclude-standard", command.call_args_list[-1].args[1])
 
@@ -189,7 +194,7 @@ class ExecutionTests(unittest.TestCase):
             runner.run_evidence(manifest(), catalog(), {"model": self.root})
 
     def test_untracked_execution_inputs_are_rejected(self):
-        with patch.object(runner, "command", side_effect=[REVISION, "", "src/hidden.rs\n"]), \
+        with patch.object(runner, "command", side_effect=[str(self.root), REVISION, "", "src/hidden.rs\n"]), \
              self.assertRaisesRegex(ValueError, "untracked"):
             runner.verify_owner(self.root, REVISION)
 

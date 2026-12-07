@@ -65,6 +65,9 @@ def validate_manifest(manifest, catalog):
 
 def verify_owner(root, revision):
     root = root.resolve(strict=True)
+    repository = command(root, ["git", "rev-parse", "--show-toplevel"]).strip()
+    if Path(repository).resolve() != root:
+        raise ValueError("Owner checkout must be the Git repository root")
     resolved = command(root, ["git", "rev-parse", "--verify", revision + "^{commit}"]).strip()
     if resolved != revision:
         raise ValueError("Owner revision does not resolve to the declared commit")
