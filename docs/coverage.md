@@ -9,6 +9,8 @@ The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 
 
 The implementation target spans the shared RDF crates: every inventory entry needs an owning component and executable requirement-linked Rust tests. The table below remains the contribution of this structural crate only. External source inspection, a test being listed, or a documented precondition does not prove a requirement passed. The inventory includes conditional and informative contracts explicitly; it is not a W3C conformance certificate.
 
+See [executed shared-crate requirement coverage](../specification-evidence/README.md) for the combined evidence across owning crates. The structural-only table below reports this crate’s contribution.
+
 <!-- specification-breadth:start -->
 ## Specification breadth
 
