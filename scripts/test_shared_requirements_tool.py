@@ -274,5 +274,40 @@ class ExecutionTests(unittest.TestCase):
             runner.verify_owner(self.root, REVISION)
 
 
+class RootRustInputsTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git("init", "--quiet")
+        self.git("config", "user.name", "Evidence fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.git("config", "commit.gpgsign", "false")
+        (self.root / "build.rs").write_text("mod build_support; fn main() {}\n")
+        (self.root / "build_support.rs").write_text("pub const VALUE: u8 = 1;\n")
+        (self.root / ".gitignore").write_text("/generated.rs\n")
+        self.git("add", ".")
+        self.git("commit", "--quiet", "-m", "fixture")
+        self.revision = self.git("rev-parse", "HEAD").strip()
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True)
+
+    def test_changed_root_rust_build_helper_is_rejected(self):
+        (self.root / "build_support.rs").write_text("pub const VALUE: u8 = 2;\n")
+        with self.assertRaisesRegex(ValueError, "differ.*build_support.rs"):
+            runner.verify_owner(self.root, self.revision)
+
+    def test_untracked_ignored_root_rust_input_is_rejected(self):
+        (self.root / "generated.rs").write_text("pub const VALUE: u8 = 3;\n")
+        with self.assertRaisesRegex(ValueError, "untracked.*generated.rs"):
+            runner.verify_owner(self.root, self.revision)
+
+    def test_output_cannot_replace_root_rust_input(self):
+        with self.assertRaisesRegex(ValueError, "execution inputs"):
+            runner.validate_output(self.root / "build_support.rs", self.root / "catalog.json",
+                self.root / "manifest.json", {"model": self.root})
+
+
 if __name__ == "__main__":
     unittest.main()
