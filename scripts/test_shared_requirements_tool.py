@@ -196,6 +196,36 @@ class ExecutionTests(unittest.TestCase):
         self.assertTrue(link.is_symlink())
         self.assertEqual(source.read_text(), "retained input")
 
+    def test_report_directory_outside_execution_inputs_is_allowed(self):
+        runner.validate_output(self.root / "specification-evidence/result.json",
+            self.root / "catalog.json", self.root / "manifest.json", {"model": self.root})
+
+    def test_symlinked_owner_input_directories_are_protected(self):
+        owner = self.root / "owner"
+        owner.mkdir()
+        target = self.root / "external-source"
+        target.mkdir()
+        (owner / "src").symlink_to(target, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "execution inputs"):
+            runner.validate_output(target / "result.json", self.root / "catalog.json",
+                self.root / "manifest.json", {"model": owner})
+
+    def test_output_target_is_rechecked_after_tests_execute(self):
+        source = self.root / "src/lib.rs"
+        source.write_text("retained input")
+        output = self.root / "result.json"
+        (self.root / "catalog.json").write_text("[]")
+        (self.root / "manifest.json").write_text("{}")
+        def redirect(*_):
+            output.symlink_to(source)
+            return {"verified": 1}
+        with patch.object(sys, "argv", ["runner", "--catalog", str(self.root / "catalog.json"),
+                "--manifest", str(self.root / "manifest.json"), "--owner", "model=" + str(self.root),
+                "--output", str(output)]), patch.object(runner, "run_evidence", side_effect=redirect), \
+             self.assertRaises(SystemExit):
+            runner.main()
+        self.assertEqual(source.read_text(), "retained input")
+
     def test_missing_checkout_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "checkout"):
             runner.run_evidence(manifest(), catalog(), {})
