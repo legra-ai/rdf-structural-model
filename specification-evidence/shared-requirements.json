@@ -1,7 +1,7 @@
 {
   "owners": {
     "rdf-structural-model": {
-      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c"
+      "revision": "17992b1ff1302a4075aef91530543f9327ac232e"
     },
     "rdf-reasoning": {
       "revision": "2577b2d50a6099b5f66ef970bbee0e5ee0ebf498"
@@ -19,8 +19,8 @@
     {"id": "RDF12-BASIC-OBJECT", "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates", "path": "src/requirement_tests/shapes.rs"}]},
     {"id": "RDF11-DISTINCT-KINDS", "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds", "path": "src/requirement_tests/shapes.rs"}]},
     {"id": "RDF12-DISTINCT-KINDS", "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds", "path": "src/requirement_tests/shapes.rs"}]},
-    {"id": "RDF11-IRI-SYNTAX", "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments", "path": "src/requirement_tests/shapes.rs"}]},
-    {"id": "RDF12-IRI-SYNTAX", "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments", "path": "src/requirement_tests/shapes.rs"}]},
+    {"id": "RDF11-IRI-SYNTAX", "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs", "status": "gap", "tests": [], "reason": "Known safe-constructor defect: the pinned IRI dependency permits an empty absolute Iri via Default. Upstream PR90 fixes it; the fixed release and coherent dependency adoption are required before claiming this admission contract, despite passing parser tests."},
+    {"id": "RDF12-IRI-SYNTAX", "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs", "status": "gap", "tests": [], "reason": "Known safe-constructor defect: the pinned IRI dependency permits an empty absolute Iri via Default. Upstream PR90 fixes it; the fixed release and coherent dependency adoption are required before claiming this admission contract, despite passing parser tests."},
     {"id": "RDF11-IRI-FRAGMENT", "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments", "path": "src/requirement_tests/shapes.rs"}]},
     {"id": "RDF12-IRI-FRAGMENT", "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments", "path": "src/requirement_tests/shapes.rs"}]},
     {"id": "RDF11-IRI-EQUALITY", "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs", "status": "implemented", "owner": "rdf-structural-model", "tests": [{"name": "requirement_tests::contract_audit::rdf_iri_identity_does_not_apply_uri_normalization", "path": "src/requirement_tests/contract_audit.rs"}]},
