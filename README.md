@@ -275,3 +275,18 @@ arrays decode into owned payloads; borrowed decoding requires a lending format.
 No storage identity, address, codec, placement, encryption or payload resolver is
 part of the value. Owned payloads are caller-bounded; streams and graph-sized
 relations are not collected by this model.
+
+## RDF 1.1 values alongside RDF 1.2
+
+`Rdf11Literal`, `Rdf11Term`, `Rdf11Triple`, `Rdf11Quad` and `Rdf11DatasetItem`
+represent RDF 1.1 independently of the default RDF 1.2 types. RDF 1.1 permits
+facet-free `rdf:dirLangString` literals; RDF 1.2 requires their language and
+direction. Cross-family literal conversions use `TryFrom` and reject incompatible
+metadata without inventing facets. Neither family is an unrestricted structural
+subset of the other. Ill-typed lexical forms remain structurally representable.
+
+RDF 1.1 terms have no nested-triple or extension variant. Constructors and checked
+JSON/Postcard decoding enforce the selected family's invariants. `as_ref()` and
+`Rdf11TermView` borrow checked fields without allocation; graph declarations
+represent empty graphs without storing a dataset. See
+[ADR 0001](docs/adr/0001-rdf11-and-rdf12-values.md).

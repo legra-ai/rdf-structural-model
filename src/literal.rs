@@ -130,6 +130,10 @@ impl<Text: Bos<str> + AsRef<str>> Literal<Text> {
         Ok(Self { lexical, metadata })
     }
 
+    pub(crate) fn into_parts(self) -> (Text, LiteralMetadata<Text>) {
+        (self.lexical, self.metadata)
+    }
+
     /// The exact lexical form, without value normalization.
     #[must_use]
     pub fn lexical(&self) -> &str {
