@@ -1,10 +1,30 @@
 {
-  "verified": 67,
+  "verified": 69,
   "total": 207,
-  "gap": 131,
+  "gap": 129,
   "context": 9,
-  "percent": 32.367149758454104,
+  "percent": 33.333333333333336,
   "evidence": [
+    {
+      "id": "RDF12-IRI-RESOLUTION",
+      "owner": "iri-rfc3987",
+      "revision": "f951bac6048b00cf147a07e39da0abd933f3d627",
+      "tests": [
+        "rdf_requirement_tests::rdf_relative_references_resolve_before_abstract_model_admission",
+        "rdf_requirement_tests::rdf_resolution_preserves_unicode_and_existing_percent_spelling",
+        "rdf_requirement_tests::rdf_resolved_iri_transport_preserves_resolution_boundary"
+      ]
+    },
+    {
+      "id": "RDF11-IRI-RESOLUTION",
+      "owner": "iri-rfc3987",
+      "revision": "f951bac6048b00cf147a07e39da0abd933f3d627",
+      "tests": [
+        "rdf_requirement_tests::rdf_relative_references_resolve_before_abstract_model_admission",
+        "rdf_requirement_tests::rdf_resolution_preserves_unicode_and_existing_percent_spelling",
+        "rdf_requirement_tests::rdf_resolved_iri_transport_preserves_resolution_boundary"
+      ]
+    },
     {
       "id": "RDF12-XML-VALUES",
       "owner": "rdf-reasoning",

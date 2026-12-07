@@ -4,11 +4,11 @@ The target is implementation across the shared RDF crates. This evidence is sepa
 
 The audited Concepts inventory currently has 207 entries, including conditional datatype contracts, informative guidance and contextual conformance definitions. The inventory is still subject to audit; its size is not a W3C score or an exhaustive count of every transitive specification clause.
 
-The initial executed baseline verifies **67 of 207 entries (32.4%)**: 64 structural requirements and three JSON/XML interpretation requirements in rdf-reasoning. All other entries remain in the denominator. A gap means passing evidence is not yet recorded; it does not establish that no implementation exists anywhere. Context entries also remain unimplemented in this metric. A documented freshness precondition is not a global-freshness algorithm.
+The initial executed baseline verifies **69 of 207 entries (33.3%)**: 64 structural requirements, three JSON/XML interpretation requirements in rdf-reasoning, and two IRI-resolution requirements in iri-rfc3987. All other entries remain in the denominator. A gap means passing evidence is not yet recorded; it does not establish that no implementation exists anywhere. Context entries also remain unimplemented in this metric. A documented freshness precondition is not a global-freshness algorithm.
 
 `shared-requirements.json` names immutable execution-input revisions, exact Rust unit-test names, source files and dated specification URLs. `shared-results.json` records the actual successful executions at those inputs. It does not prove full RDF conformance or semantic completeness from finite tests.
 
-The runner is introduced in [PR 105](https://github.com/legra-ai/rdf-structural-model/pull/105). The semantic test markers are introduced in [rdf-reasoning PR 125](https://github.com/legra-ai/rdf-reasoning/pull/125); those commits are evidence inputs, not claims of publication. The runner rejects omitted catalog entries, altered execution inputs, missing markers, nonexistent tests, ignored tests and zero-match executions.
+The runner is introduced in [PR 105](https://github.com/legra-ai/rdf-structural-model/pull/105). The semantic test markers are introduced in [rdf-reasoning PR 125](https://github.com/legra-ai/rdf-reasoning/pull/125); those commits are evidence inputs, not claims of publication. IRI resolution test markers are introduced in [iri-rfc3987 PR 88](https://github.com/legra-ai/iri-rfc3987/pull/88). The runner rejects omitted catalog entries, altered execution inputs, missing markers, nonexistent tests, ignored tests and zero-match executions.
 
 After checking out the declared execution inputs, reproduce with:
 
@@ -18,6 +18,7 @@ python3 scripts/test-shared-requirements.py \
   --manifest specification-evidence/shared-requirements.json \
   --owner rdf-structural-model=/absolute/model-checkout \
   --owner rdf-reasoning=/absolute/reasoning-checkout \
+  --owner iri-rfc3987=/absolute/iri-checkout \
   --output shared-results.json
 ```
 
