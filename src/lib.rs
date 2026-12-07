@@ -77,3 +77,13 @@ pub use vocabulary::{
     RDF_REIFIES,
     XSD_STRING,
 };
+
+mod rdf11;
+pub use rdf11::{
+    Rdf11DatasetItem,
+    Rdf11Literal,
+    Rdf11Quad,
+    Rdf11Term,
+    Rdf11TermView,
+    Rdf11Triple,
+};
