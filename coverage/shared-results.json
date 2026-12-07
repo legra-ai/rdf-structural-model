@@ -1,0 +1,560 @@
+{
+  "verified": 67,
+  "total": 207,
+  "gap": 131,
+  "context": 9,
+  "percent": 32.367149758454104,
+  "evidence": [
+    {
+      "id": "RDF12-XML-VALUES",
+      "owner": "rdf-reasoning",
+      "revision": "2577b2d50a6099b5f66ef970bbee0e5ee0ebf498",
+      "tests": [
+        "rdf_xml::tests::xml_value_identity_uses_normalized_nodes_and_preserves_lexical_spelling",
+        "rdf_xml::tests::xml_dom_identity_preserves_namespace_declarations_and_element_prefixes",
+        "rdf_xml::tests::xml11_characters_line_endings_and_attribute_normalization_are_explicit",
+        "rdf_xml::tests::xml_lexical_admission_rejects_namespace_and_content_violations"
+      ]
+    },
+    {
+      "id": "RDF12-JSON-VALUES",
+      "owner": "rdf-reasoning",
+      "revision": "2577b2d50a6099b5f66ef970bbee0e5ee0ebf498",
+      "tests": [
+        "rdf_json_tests::json_value_identity_is_recursive_and_distinct_from_lexical_identity",
+        "rdf_json_tests::json_lexical_admission_checks_ijson_without_repairing_input"
+      ]
+    },
+    {
+      "id": "RDF12-JSON-NUMBER-ROUNDING",
+      "owner": "rdf-reasoning",
+      "revision": "2577b2d50a6099b5f66ef970bbee0e5ee0ebf498",
+      "tests": [
+        "rdf_json_tests::json_numbers_use_binary64_identity_without_integer_or_decimal_intermediates"
+      ]
+    },
+    {
+      "id": "RDF11-SUBJECT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates"
+      ]
+    },
+    {
+      "id": "RDF12-SUBJECT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates"
+      ]
+    },
+    {
+      "id": "RDF11-PREDICATE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates"
+      ]
+    },
+    {
+      "id": "RDF12-PREDICATE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates"
+      ]
+    },
+    {
+      "id": "RDF11-BASIC-OBJECT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates"
+      ]
+    },
+    {
+      "id": "RDF12-BASIC-OBJECT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates"
+      ]
+    },
+    {
+      "id": "RDF11-DISTINCT-KINDS",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds"
+      ]
+    },
+    {
+      "id": "RDF12-DISTINCT-KINDS",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds"
+      ]
+    },
+    {
+      "id": "RDF11-IRI-SYNTAX",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments"
+      ]
+    },
+    {
+      "id": "RDF12-IRI-SYNTAX",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments"
+      ]
+    },
+    {
+      "id": "RDF11-IRI-FRAGMENT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments"
+      ]
+    },
+    {
+      "id": "RDF12-IRI-FRAGMENT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments"
+      ]
+    },
+    {
+      "id": "RDF11-IRI-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::contract_audit::rdf_iri_identity_does_not_apply_uri_normalization"
+      ]
+    },
+    {
+      "id": "RDF12-IRI-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::contract_audit::rdf_iri_identity_does_not_apply_uri_normalization"
+      ]
+    },
+    {
+      "id": "RDF11-LEXICAL-STRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::literal_payload_boundaries::unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation"
+      ]
+    },
+    {
+      "id": "RDF12-LEXICAL-STRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::literal_payload_boundaries::unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation"
+      ]
+    },
+    {
+      "id": "RDF11-DATATYPE-IRI",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position"
+      ]
+    },
+    {
+      "id": "RDF12-DATATYPE-IRI",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position"
+      ]
+    },
+    {
+      "id": "RDF11-LANG-WELLFORMED",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::well_formed_language_tags_include_private_use_and_grandfathered_forms",
+        "requirement_tests::language_tag_errors::private_use_subtags_are_one_to_eight_alphanumerics",
+        "requirement_tests::language_tag_errors::extension_subtags_are_two_to_eight_alphanumerics",
+        "requirement_tests::contract_audit::extension_payloads_and_private_use_subtags_are_not_duplicate_variants"
+      ]
+    },
+    {
+      "id": "RDF12-LANG-WELLFORMED",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::well_formed_language_tags_include_private_use_and_grandfathered_forms",
+        "requirement_tests::language_tag_errors::private_use_subtags_are_one_to_eight_alphanumerics",
+        "requirement_tests::language_tag_errors::extension_subtags_are_two_to_eight_alphanumerics",
+        "requirement_tests::contract_audit::extension_payloads_and_private_use_subtags_are_not_duplicate_variants"
+      ]
+    },
+    {
+      "id": "RDF11-LANG-PAIRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::metadata_validation::metadata_validation_matches_construction_and_nested_decoding_without_reading_payload"
+      ]
+    },
+    {
+      "id": "RDF12-LANG-PAIRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::metadata_validation::metadata_validation_matches_construction_and_nested_decoding_without_reading_payload"
+      ]
+    },
+    {
+      "id": "RDF11-LITERAL-LEXICAL-EQ",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::literal_identity_preserves_lexical_form",
+        "requirement_tests::shapes::each_literal_identity_component_is_observable"
+      ]
+    },
+    {
+      "id": "RDF12-LITERAL-LEXICAL-EQ",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::literal_identity_preserves_lexical_form",
+        "requirement_tests::shapes::each_literal_identity_component_is_observable"
+      ]
+    },
+    {
+      "id": "RDF11-LITERAL-DATATYPE-EQ",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::each_literal_identity_component_is_observable"
+      ]
+    },
+    {
+      "id": "RDF12-LITERAL-DATATYPE-EQ",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::each_literal_identity_component_is_observable"
+      ]
+    },
+    {
+      "id": "RDF11-LITERAL-LANG-EQ",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::each_literal_identity_component_is_observable"
+      ]
+    },
+    {
+      "id": "RDF12-LITERAL-LANG-EQ",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::each_literal_identity_component_is_observable"
+      ]
+    },
+    {
+      "id": "RDF11-SIMPLE-STRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::rdf11_simple_string_and_explicit_xsd_string_are_the_same_term"
+      ]
+    },
+    {
+      "id": "RDF12-SIMPLE-STRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::rdf11_simple_string_and_explicit_xsd_string_are_the_same_term"
+      ]
+    },
+    {
+      "id": "RDF11-ILL-TYPED-ACCEPT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position"
+      ]
+    },
+    {
+      "id": "RDF12-ILL-TYPED-ACCEPT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position"
+      ]
+    },
+    {
+      "id": "RDF11-UNKNOWN-DATATYPE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position"
+      ]
+    },
+    {
+      "id": "RDF12-UNKNOWN-DATATYPE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position"
+      ]
+    },
+    {
+      "id": "RDF11-BLANK-DISJOINT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds"
+      ]
+    },
+    {
+      "id": "RDF12-BLANK-DISJOINT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds"
+      ]
+    },
+    {
+      "id": "RDF11-BLANK-IDENTITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::blank_node_labels_are_scoped"
+      ]
+    },
+    {
+      "id": "RDF12-BLANK-IDENTITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::blank_node_labels_are_scoped"
+      ]
+    },
+    {
+      "id": "RDF11-BLANK-IDENTIFIER",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::blank_node_identifiers_do_not_inherit_turtle_token_rules"
+      ]
+    },
+    {
+      "id": "RDF12-BLANK-IDENTIFIER",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::blank_node_identifiers_do_not_inherit_turtle_token_rules"
+      ]
+    },
+    {
+      "id": "RDF11-GRAPH-NAME",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names"
+      ]
+    },
+    {
+      "id": "RDF12-GRAPH-NAME",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names"
+      ]
+    },
+    {
+      "id": "RDF11-BLANK-SHARING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names"
+      ]
+    },
+    {
+      "id": "RDF12-BLANK-SHARING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names"
+      ]
+    },
+    {
+      "id": "RDF12-SCALAR-STRINGS",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::lexical_identity_preserves_scalar_sequence_without_normalization"
+      ]
+    },
+    {
+      "id": "RDF12-STRING-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::lexical_identity_preserves_scalar_sequence_without_normalization"
+      ]
+    },
+    {
+      "id": "RDF12-TRIPLE-OBJECT",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::rdf12_full_nested_objects_do_not_become_standard_subjects"
+      ]
+    },
+    {
+      "id": "RDF12-TRIPLE-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triple_equality_changes_with_each_component_independently"
+      ]
+    },
+    {
+      "id": "RDF12-TERM-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds",
+        "requirement_tests::shapes::triple_equality_changes_with_each_component_independently"
+      ]
+    },
+    {
+      "id": "RDF12-TRIPLE-TERM-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::shapes::triple_equality_changes_with_each_component_independently"
+      ]
+    },
+    {
+      "id": "RDF12-DIRECTION-PAIRING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::metadata_validation::metadata_validation_matches_construction_and_nested_decoding_without_reading_payload"
+      ]
+    },
+    {
+      "id": "RDF12-DIRECTION-VALUES",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "profile_tests::rdf12_basic_directional_values_preserve_spelling_and_both_directions"
+      ]
+    },
+    {
+      "id": "RDF12-DIRECTION-LOWERCASE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::directions::base_direction_is_lowercase_only"
+      ]
+    },
+    {
+      "id": "RDF12-DIRECTION-EQUALITY",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive"
+      ]
+    },
+    {
+      "id": "RDF12-LANG-CASE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive"
+      ]
+    },
+    {
+      "id": "RDF12-LANG-SPELLING",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::contract_audit::nested_round_trips_preserve_scope_lexical_form_and_language_spelling"
+      ]
+    },
+    {
+      "id": "RDF11-SKOLEM-OPTION",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::skolemization::replacement_is_consistent_across_nested_terms_graph_names_and_declarations"
+      ]
+    },
+    {
+      "id": "RDF11-SKOLEM-RECOGNITION",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::skolemization::checked_namespace_and_serialization_retain_recognizable_genid_iris"
+      ]
+    },
+    {
+      "id": "RDF12-SKOLEM-OPTION",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::skolemization::replacement_is_consistent_across_nested_terms_graph_names_and_declarations"
+      ]
+    },
+    {
+      "id": "RDF12-SKOLEM-RECOGNITION",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::skolemization::checked_namespace_and_serialization_retain_recognizable_genid_iris"
+      ]
+    },
+    {
+      "id": "RDF12-TERM-OCCURRENCE",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::traversal::walk_yields_each_occurrence_in_subject_predicate_object_order",
+        "requirement_tests::traversal::occurrence_queries_preserve_scope_and_ignore_nonterm_metadata"
+      ]
+    },
+    {
+      "id": "RDF12-GROUNDNESS",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::traversal::groundness_checks_blank_nodes_inside_nested_subjects_and_objects"
+      ]
+    },
+    {
+      "id": "RDF11-EMPTY-GRAPH-DECLARATION",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs"
+      ]
+    },
+    {
+      "id": "RDF12-EMPTY-GRAPH-DECLARATION",
+      "owner": "rdf-structural-model",
+      "revision": "2be57d6c32eccdc4a52bcb9acd1ed03bdbdd7f6c",
+      "tests": [
+        "requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs"
+      ]
+    }
+  ],
+  "scope": "Declared inventory only; passing tests do not certify complete RDF conformance."
+}

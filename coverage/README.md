@@ -1,0 +1,24 @@
+# Shared RDF requirement evidence
+
+The target is implementation across the shared RDF crates. This evidence is separate from the structural crate's own coverage percentage.
+
+The audited Concepts inventory currently has 207 entries, including conditional datatype contracts, informative guidance and contextual conformance definitions. The inventory is still subject to audit; its size is not a W3C score or an exhaustive count of every transitive specification clause.
+
+The initial executed baseline verifies **67 of 207 entries (32.4%)**: 64 structural requirements and three JSON/XML interpretation requirements in rdf-reasoning. All other entries remain in the denominator. A gap means passing evidence is not yet recorded; it does not establish that no implementation exists anywhere. Context entries also remain unimplemented in this metric. A documented freshness precondition is not a global-freshness algorithm.
+
+`shared-requirements.json` names immutable execution-input revisions, exact Rust unit-test names, source files and dated specification URLs. `shared-results.json` records the actual successful executions at those inputs. It does not prove full RDF conformance or semantic completeness from finite tests.
+
+The runner is introduced in [PR 105](https://github.com/legra-ai/rdf-structural-model/pull/105). The semantic test markers are introduced in [rdf-reasoning PR 125](https://github.com/legra-ai/rdf-reasoning/pull/125); those commits are evidence inputs, not claims of publication. The runner rejects omitted catalog entries, altered execution inputs, missing markers, nonexistent tests, ignored tests and zero-match executions.
+
+After checking out the declared execution inputs, reproduce with:
+
+```console
+python3 scripts/test-shared-requirements.py \
+  --catalog tests/fixtures/concepts-requirements.json \
+  --manifest coverage/shared-requirements.json \
+  --owner rdf-structural-model=/absolute/model-checkout \
+  --owner rdf-reasoning=/absolute/reasoning-checkout \
+  --output shared-results.json
+```
+
+Source, test, manifest, lockfile and build inputs must match their declared revisions before and after execution. Repository documentation may advance independently. No runtime RDF validator is introduced.
