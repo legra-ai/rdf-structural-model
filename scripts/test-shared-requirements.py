@@ -158,6 +158,25 @@ def checkout_arguments(values):
     return checkouts
 
 
+
+def validate_output(output, catalog, manifest, checkouts):
+    if output.resolve() in (catalog.resolve(), manifest.resolve()):
+        raise ValueError("Evidence output must not overwrite a catalog or manifest")
+    directories = {"src", "tests", ".cargo"}
+    # Check spelling and target: both a symlink into source and source containing
+    # a symlink out must stay protected before stale-report invalidation.
+    for root in checkouts.values():
+        for resolve in (False, True):
+            candidate = output.resolve() if resolve else output.absolute()
+            owner = root.resolve() if resolve else root.absolute()
+            for name in INPUTS:
+                protected = owner / name
+                if resolve:
+                    protected = protected.resolve()
+                if candidate == protected or (name in directories and candidate.is_relative_to(protected)):
+                    raise ValueError("Evidence output must not modify owner execution inputs")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", required=True, type=Path)
@@ -166,12 +185,14 @@ def main():
     parser.add_argument("--output", type=Path, help="Replace report; remove stale evidence before a run")
     args = parser.parse_args()
     try:
+        checkouts = checkout_arguments(args.owner)
         if args.output:
-            if args.output.resolve() in (args.catalog.resolve(), args.manifest.resolve()):
-                raise ValueError("Evidence output must not overwrite a catalog or manifest")
+            validate_output(args.output, args.catalog, args.manifest, checkouts)
             args.output.unlink(missing_ok=True)
         result = run_evidence(json.loads(args.manifest.read_text()), json.loads(args.catalog.read_text()),
-                              checkout_arguments(args.owner))
+                              checkouts)
+        if args.output:
+            validate_output(args.output, args.catalog, args.manifest, checkouts)
     except (KeyError, TypeError, OSError, ValueError, subprocess.CalledProcessError) as error:
         if isinstance(error, subprocess.CalledProcessError):
             parser.exit(1, f"Rust/Git evidence command failed:\n{error.output}\n")

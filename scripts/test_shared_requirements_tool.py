@@ -170,6 +170,32 @@ class ExecutionTests(unittest.TestCase):
             runner.main()
         self.assertEqual(source.read_text(), "[]")
 
+    def test_output_cannot_delete_or_overwrite_owner_execution_inputs(self):
+        inputs = [self.root / "src/lib.rs", self.root / "Cargo.lock"]
+        for source in inputs:
+            source.write_text("retained execution input")
+            with self.subTest(source=source), patch.object(sys, "argv", [
+                    "runner", "--catalog", str(self.root / "missing.json"),
+                    "--manifest", str(self.root / "missing-manifest.json"),
+                    "--owner", "model=" + str(self.root), "--output", str(source)]), \
+                 self.assertRaises(SystemExit):
+                runner.main()
+            self.assertTrue(source.exists())
+            self.assertEqual(source.read_text(), "retained execution input")
+
+    def test_output_symlink_to_owner_input_is_rejected_without_deletion(self):
+        source = self.root / "src/lib.rs"
+        source.write_text("retained input")
+        link = self.root / "result.json"
+        link.symlink_to(source)
+        with patch.object(sys, "argv", ["runner", "--catalog", str(self.root / "missing.json"),
+                "--manifest", str(self.root / "missing-manifest.json"),
+                "--owner", "model=" + str(self.root), "--output", str(link)]), \
+             self.assertRaises(SystemExit):
+            runner.main()
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(source.read_text(), "retained input")
+
     def test_missing_checkout_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "checkout"):
             runner.run_evidence(manifest(), catalog(), {})
