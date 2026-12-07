@@ -36,8 +36,11 @@ It is a structural model, not a parser, graph store, reasoner or conformance cla
   carrying a `LanguageTagErrorReason` and the failing `SubtagIndex`. `primary()`,
   `script()`, `region()` and `variants()` return subtags in their original
   spelling; private-use and irregular grandfathered tags have no language parts.
-  Equality, hashing and ordering ignore ASCII case; original spelling survives
-  serialization. Tags need not be registered in the IANA database.
+  Equality, hashing and ordering use the ASCII-lowercase tag as identity. This
+  is the selected lowercase normalization allowed by RDF 1.1 and agrees with
+  RDF 1.2 case-insensitive identity. Original spelling is representation metadata
+  that survives accessors and serialization. Tags need not be registered in the
+  IANA database.
 - `LiteralMetadata` and `LiteralFacets` carry no payload or storage address.
   Metadata can describe extended literals whose language is independent of the
   datatype; constructing a standard `Literal` enforces the RDF combinations.

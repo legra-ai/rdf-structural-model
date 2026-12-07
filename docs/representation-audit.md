@@ -18,7 +18,7 @@ The current RDF 1.2 publication URL resolved to that same November draft when ch
 
 The crate supplies the standard RDF 1.2 term and statement forms within its documented decoding/conversion depth limit. No additional term-kind or statement-position type was found necessary for that scope. This conclusion is based on inspection and the linked crate tests, not exhaustive proof or a W3C implementation report.
 
-The earlier statement that all RDF 1.1 structural values are representable was too broad. The crate deliberately applies RDF 1.2 facet rules and language identity. It has no strict RDF 1.1 or RDF 1.2-basic profile validator. The concrete differences below must remain visible.
+The earlier statement that all RDF 1.1 structural values are representable was too broad. The crate applies RDF 1.2 datatype/facet restrictions. Its lowercase language-tag identity supports the selected normalization permitted by RDF 1.1 as well as RDF 1.2 case-insensitive identity. It has no strict RDF 1.1 or RDF 1.2-basic profile validator. The concrete representation boundaries below remain visible.
 
 ## Types and test evidence
 
@@ -54,7 +54,11 @@ This is a concrete representation limitation for an unrestricted RDF 1.1 input, 
 
 ### Language spelling and equality
 
-The crate retains original language-tag spelling while comparing tags without ASCII case. This follows its RDF 1.2 identity contract. RDF 1.1's wording allowed lowercasing but described literal components using character comparison. There is no mode here for distinguishing otherwise identical literals by retained language-tag case. See the `EN-us`/`en-US` identity test cited above.
+[RDF 1.1 §3.3](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) permits lowercasing lexical representations of language tags and defines their value space in lowercase. This crate selects `N(tag) = ASCII lowercase(tag)` for language identity. Character comparison after this normalization gives the same identity key for `EN-us`, `en-US` and `en-us`.
+
+`LanguageTag::as_str()` and JSON/Postcard serialization retain source spelling as representation metadata; that spelling does not introduce a distinct abstract language tag. Composed owned and borrowed `Literal` equality, hashing and ordering use the normalized tag while preserving exact lexical payloads and distinct datatype/direction metadata. No raw-case identity mode or version-selection API is required for this selected policy.
+
+The three requirement-linked Rust tests in [language_normalization.rs](../src/requirement_tests/language_normalization.rs) compare composed literals and terms, retain source spelling through owned and borrowed JSON/Postcard decoding, and distinguish other languages, lexical forms, datatype IRIs and RDF 1.2 base directions. These tests support reclassifying `RDF11-LANG-CASE` as implemented under the selected normalization; they do not remove the other representation boundaries.
 
 ### Restricting input to an older profile
 
