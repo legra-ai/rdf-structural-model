@@ -64,7 +64,7 @@ Selecting the default empty feature set does not prohibit directional literals o
 
 ### Absolute-IRI constructor invariant
 
-A 7 December follow-up found that the pinned `iri-rfc3987` dependency exposes `Iri::default()`, producing an empty value even though the absolute-IRI parser rejects it. Safe default construction therefore bypasses the parsed-type invariant. [Upstream PR 90](https://github.com/legra-ai/iri-rfc3987/pull/90) removes that invalid default and retains the valid empty `IriRef` default, with compile-fail and runtime regressions. Until the fixed dependency is published and adopted, the two IRI admission requirements are known boundaries, even though their checked-parser tests pass.
+The absolute-IRI dependency no longer offers invalid empty defaults. `iri-rfc3987` 0.3.15 retains valid empty `IriRef` defaults while rejecting `Iri::default()` at compile time. The model adopts that checked dependency; owned and borrowed term controls and checked JSON/Postcard tests verify composition. The two absolute-IRI admission entries therefore count as implemented. See [the constructor correction](https://github.com/legra-ai/iri-rfc3987/pull/90) and [model adoption](https://github.com/legra-ai/rdf-structural-model/pull/109).
 
 ### Resolved IRIs
 
