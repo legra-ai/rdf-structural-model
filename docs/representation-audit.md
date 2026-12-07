@@ -62,6 +62,10 @@ Selecting the default empty feature set does not prohibit directional literals o
 
 ## RDF 1.2 admission boundaries
 
+### Absolute-IRI constructor invariant
+
+The absolute-IRI dependency no longer offers invalid empty defaults. `iri-rfc3987` 0.3.15 retains valid empty `IriRef` defaults while rejecting `Iri::default()` at compile time. The model adopts that checked dependency; owned and borrowed term controls and checked JSON/Postcard tests verify composition. The two absolute-IRI admission entries therefore count as implemented. See [the constructor correction](https://github.com/legra-ai/iri-rfc3987/pull/90) and [model adoption](https://github.com/legra-ai/rdf-structural-model/pull/109).
+
 ### Resolved IRIs
 
 `Iri::parse` checks IRI syntax; it does not resolve a reference against a base or establish scheme-specific suitability as a global reference. The parser/adapter must supply already resolved IRIs. The model never rewrites text during comparison.
