@@ -21,6 +21,7 @@ DATED_SOURCES = (
 )
 INPUTS = ["src", "tests", "Cargo.toml", "Cargo.lock", "build.rs",
           "rust-toolchain", "rust-toolchain.toml", ".cargo"]
+ROOT_RUST = ":(top,glob)*.rs"
 
 
 def command(root, args):
@@ -71,10 +72,10 @@ def verify_owner(root, revision):
     resolved = command(root, ["git", "rev-parse", "--verify", revision + "^{commit}"]).strip()
     if resolved != revision:
         raise ValueError("Owner revision does not resolve to the declared commit")
-    changed = command(root, ["git", "diff", "--name-only", revision, "--", *INPUTS])
+    changed = command(root, ["git", "diff", "--name-only", revision, "--", *INPUTS, ROOT_RUST])
     if changed.strip():
         raise ValueError("Owner execution inputs differ from pinned revision: " + changed.strip())
-    untracked = command(root, ["git", "ls-files", "--others", "--", *INPUTS])
+    untracked = command(root, ["git", "ls-files", "--others", "--", *INPUTS, ROOT_RUST])
     if untracked.strip():
         raise ValueError("Owner has untracked execution inputs: " + untracked.strip())
 
@@ -169,7 +170,10 @@ def validate_output(output, catalog, manifest, checkouts):
         for resolve in (False, True):
             candidate = output.resolve() if resolve else output.absolute()
             owner = root.resolve() if resolve else root.absolute()
-            for name in INPUTS:
+            if candidate.parent == owner and candidate.suffix == ".rs":
+                raise ValueError("Evidence output must not modify owner execution inputs")
+            root_rust_files = [path.name for path in root.glob("*.rs")]
+            for name in [*INPUTS, *root_rust_files]:
                 protected = owner / name
                 if resolve:
                     protected = protected.resolve()
