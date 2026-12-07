@@ -163,9 +163,13 @@ def main():
     parser.add_argument("--catalog", required=True, type=Path)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--owner", action="append", default=[])
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=Path, help="Replace report; remove stale evidence before a run")
     args = parser.parse_args()
     try:
+        if args.output:
+            if args.output.resolve() in (args.catalog.resolve(), args.manifest.resolve()):
+                raise ValueError("Evidence output must not overwrite a catalog or manifest")
+            args.output.unlink(missing_ok=True)
         result = run_evidence(json.loads(args.manifest.read_text()), json.loads(args.catalog.read_text()),
                               checkout_arguments(args.owner))
     except (KeyError, TypeError, OSError, ValueError, subprocess.CalledProcessError) as error:

@@ -1,6 +1,7 @@
 """Regression tests for the shared Rust requirement evidence runner."""
 import importlib.util
 import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -150,6 +151,24 @@ class ExecutionTests(unittest.TestCase):
         self.source.symlink_to(external.parent.parent / "missing.rs")
         with self.assertRaises(ValueError):
             self.execute()
+
+    def test_failed_run_does_not_leave_stale_success_report(self):
+        output = self.root / "result.json"
+        output.write_text('{"verified": 100, "percent": 100}')
+        with patch.object(sys, "argv", ["runner", "--catalog", str(self.root / "missing.json"),
+                "--manifest", str(self.root / "missing-manifest.json"), "--output", str(output)]), \
+             self.assertRaises(SystemExit):
+            runner.main()
+        self.assertFalse(output.exists())
+
+    def test_output_cannot_destroy_evidence_inputs(self):
+        source = self.root / "catalog.json"
+        source.write_text("[]")
+        with patch.object(sys, "argv", ["runner", "--catalog", str(source),
+                "--manifest", str(self.root / "missing-manifest.json"), "--output", str(source)]), \
+             self.assertRaises(SystemExit):
+            runner.main()
+        self.assertEqual(source.read_text(), "[]")
 
     def test_missing_checkout_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "checkout"):
