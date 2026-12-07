@@ -71,7 +71,7 @@ def verify_owner(root, revision):
     changed = command(root, ["git", "diff", "--name-only", revision, "--", *INPUTS])
     if changed.strip():
         raise ValueError("Owner execution inputs differ from pinned revision: " + changed.strip())
-    untracked = command(root, ["git", "ls-files", "--others", "--exclude-standard", "--", *INPUTS])
+    untracked = command(root, ["git", "ls-files", "--others", "--", *INPUTS])
     if untracked.strip():
         raise ValueError("Owner has untracked execution inputs: " + untracked.strip())
 

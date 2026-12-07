@@ -1,6 +1,6 @@
 """Regression tests for the shared Rust requirement evidence runner."""
 import importlib.util
-import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -168,6 +168,25 @@ class ExecutionTests(unittest.TestCase):
         with patch.object(runner, "command", side_effect=[REVISION, "src/test.rs\n"]), \
              self.assertRaisesRegex(ValueError, "differ"):
             runner.verify_owner(self.root, REVISION)
+
+    def test_ignored_execution_inputs_are_also_checked(self):
+        with patch.object(runner, "command", side_effect=[REVISION, "", ""]) as command:
+            runner.verify_owner(self.root, REVISION)
+        self.assertNotIn("--exclude-standard", command.call_args_list[-1].args[1])
+
+    def test_failing_rust_test_never_returns_coverage(self):
+        failure = subprocess.CalledProcessError(101, ["cargo"], "test failed")
+        with patch.object(runner, "verify_owner"), patch.object(
+            runner, "command", side_effect=["checks::subject: test\n", failure]
+        ), self.assertRaises(subprocess.CalledProcessError):
+            runner.run_evidence(manifest(), catalog(), {"model": self.root})
+
+    def test_test_mutation_of_pinned_source_refuses_evidence(self):
+        with patch.object(runner, "verify_owner", side_effect=[None, ValueError("changed after run")]), patch.object(
+            runner, "command", side_effect=["checks::subject: test\n",
+                "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n"]
+        ), self.assertRaisesRegex(ValueError, "changed after run"):
+            runner.run_evidence(manifest(), catalog(), {"model": self.root})
 
     def test_untracked_execution_inputs_are_rejected(self):
         with patch.object(runner, "command", side_effect=[REVISION, "", "src/hidden.rs\n"]), \
