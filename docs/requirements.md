@@ -15,7 +15,7 @@ Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. 
 
 For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.
 
-## Model requirements with Rust unit tests (64)
+## Model requirements with Rust unit tests (62)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
 | --- | --- | --- |
@@ -27,8 +27,6 @@ For the percentage denominators, why a requirement is not implemented here, and 
 | [RDF12-BASIC-OBJECT](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples) (RDF 1.2 §3.1) | Basic object domain: IRI, blank node or literal. | [`requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates`](../src/requirement_tests/shapes.rs) |
 | [RDF11-DISTINCT-KINDS](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples) (RDF 1.1 §3.1) | IRI, literal and blank-node kinds remain distinguishable. | [`requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds`](../src/requirement_tests/shapes.rs) |
 | [RDF12-DISTINCT-KINDS](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms) (RDF 1.2 §3.2) | IRI, literal and blank-node kinds remain distinguishable. | [`requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds`](../src/requirement_tests/shapes.rs) |
-| [RDF11-IRI-SYNTAX](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs) (RDF 1.1 §3.2) | IRI syntax excludes relative references. | [`requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments`](../src/requirement_tests/shapes.rs) |
-| [RDF12-IRI-SYNTAX](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs) (RDF 1.2 §3.3) | IRI syntax excludes relative references. | [`requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments`](../src/requirement_tests/shapes.rs) |
 | [RDF11-IRI-FRAGMENT](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs) (RDF 1.1 §3.2) | An IRI can contain a fragment identifier. | [`requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments`](../src/requirement_tests/shapes.rs) |
 | [RDF12-IRI-FRAGMENT](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs) (RDF 1.2 §3.3) | An IRI can contain a fragment identifier. | [`requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments`](../src/requirement_tests/shapes.rs) |
 | [RDF11-IRI-EQUALITY](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs) (RDF 1.1 §3.2) | IRI equality is exact string comparison without further normalization. | [`requirement_tests::contract_audit::rdf_iri_identity_does_not_apply_uri_normalization`](../src/requirement_tests/contract_audit.rs) |
@@ -84,10 +82,12 @@ For the percentage denominators, why a requirement is not implemented here, and 
 | [RDF11-EMPTY-GRAPH-DECLARATION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset) (RDF 1.1 §4) | Graph existence is representable independently of statements, including empty graphs. | [`requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs`](../src/requirement_tests/empty_graphs.rs) |
 | [RDF12-EMPTY-GRAPH-DECLARATION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset) (RDF 1.2 §4) | Graph existence is representable independently of statements, including empty graphs. | [`requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs`](../src/requirement_tests/empty_graphs.rs) |
 
-## Known representation boundaries (2)
+## Known representation boundaries (4)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
 | --- | --- | --- |
+| [RDF11-IRI-SYNTAX](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs) (RDF 1.1 §3.2) | IRI syntax excludes relative references. | [`requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments`](../src/requirement_tests/shapes.rs) — Checked parsing rejects relative references, but the pinned IRI dependency exposes a safe Default that constructs an empty absolute-IRI value. The upstream constructor-invariant fix and adoption are required before this whole admission contract is counted as implemented. |
+| [RDF12-IRI-SYNTAX](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs) (RDF 1.2 §3.3) | IRI syntax excludes relative references. | [`requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments`](../src/requirement_tests/shapes.rs) — Checked parsing rejects relative references, but the pinned IRI dependency exposes a safe Default that constructs an empty absolute-IRI value. The upstream constructor-invariant fix and adoption are required before this whole admission contract is counted as implemented. |
 | [RDF11-LANG-CASE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Historical character-comparison language identity. | [`requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive`](../src/requirement_tests/identity.rs) — The crate deliberately selects RDF 1.2 case-insensitive identity; this test records the difference, not RDF 1.1 conformance. |
 | [RDF11-RESERVED-DATATYPE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Historical facet-free use of an IRI now reserved by RDF 1.2. | [`profile_tests::rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets`](../src/profile_tests.rs) — RDF 1.2 facet rules reject this older representation; the unit test asserts the limitation. |
 
