@@ -29,7 +29,7 @@ fn literal_identity_preserves_lexical_form() {
 /// Spec: RDF 1.2 Concepts §3.4 Literals.
 /// Requirement RDF12-DIRECTION-EQUALITY: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Literal identity distinguishes opposite base directions.
 /// Requirement RDF12-LANG-CASE: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal> — Language tag equality ignores ASCII case.
-/// Requirement RDF11-LANG-CASE: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Historical character-comparison language identity.
+/// Requirement RDF11-LANG-CASE: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal> — Language identity uses the selected lowercase normalization.
 #[test]
 fn language_identity_is_case_insensitive_and_direction_sensitive() {
     let upper = Literal::language_tagged("text", LanguageTag::try_new("EN-us".to_owned()).unwrap());

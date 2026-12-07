@@ -15,7 +15,7 @@ Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. 
 
 For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.
 
-## Model requirements with Rust unit tests (64)
+## Model requirements with Rust unit tests (65)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
 | --- | --- | --- |
@@ -75,6 +75,7 @@ For the percentage denominators, why a requirement is not implemented here, and 
 | [RDF12-DIRECTION-EQUALITY](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal) (RDF 1.2 §3.4) | Literal identity distinguishes opposite base directions. | [`requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive`](../src/requirement_tests/identity.rs) |
 | [RDF12-LANG-CASE](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal) (RDF 1.2 §3.4) | Language tag equality ignores ASCII case. | [`requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive`](../src/requirement_tests/identity.rs) |
 | [RDF12-LANG-SPELLING](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#representation-of-literals) (RDF 1.2 §3.4.1) | Preserved tag spelling coexists with case-insensitive identity. | [`requirement_tests::contract_audit::nested_round_trips_preserve_scope_lexical_form_and_language_spelling`](../src/requirement_tests/contract_audit.rs) |
+| [RDF11-LANG-CASE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Language-tag character identity after the selected permitted lowercase normalization. | [`requirement_tests::language_normalization::rdf11_lowercase_language_key_defines_owned_and_borrowed_literal_identity`](../src/requirement_tests/language_normalization.rs); [`requirement_tests::language_normalization::rdf11_language_source_spelling_survives_json_and_postcard_literal_transport`](../src/requirement_tests/language_normalization.rs); [`requirement_tests::language_normalization::lowercase_language_policy_preserves_other_literal_identity_components`](../src/requirement_tests/language_normalization.rs) — RDF 1.1 permits lowercasing lexical tag representations. The crate selects ASCII-lowercase identity while accessors and JSON/Postcard retain source spelling as representation metadata. |
 | [RDF11-SKOLEM-OPTION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization) (RDF 1.1 §3.5) | Optional replacement of blank nodes by Skolem IRIs. | [`requirement_tests::skolemization::replacement_is_consistent_across_nested_terms_graph_names_and_declarations`](../src/requirement_tests/skolemization.rs) |
 | [RDF11-SKOLEM-RECOGNITION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization) (RDF 1.1 §3.5) | Recognizable well-known genid IRI guidance. | [`requirement_tests::skolemization::checked_namespace_and_serialization_retain_recognizable_genid_iris`](../src/requirement_tests/skolemization.rs) |
 | [RDF12-SKOLEM-OPTION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization) (RDF 1.2 §B) | Optional replacement of blank nodes by Skolem IRIs. | [`requirement_tests::skolemization::replacement_is_consistent_across_nested_terms_graph_names_and_declarations`](../src/requirement_tests/skolemization.rs) |
@@ -84,11 +85,10 @@ For the percentage denominators, why a requirement is not implemented here, and 
 | [RDF11-EMPTY-GRAPH-DECLARATION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset) (RDF 1.1 §4) | Graph existence is representable independently of statements, including empty graphs. | [`requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs`](../src/requirement_tests/empty_graphs.rs) |
 | [RDF12-EMPTY-GRAPH-DECLARATION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset) (RDF 1.2 §4) | Graph existence is representable independently of statements, including empty graphs. | [`requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs`](../src/requirement_tests/empty_graphs.rs) |
 
-## Known representation boundaries (2)
+## Known representation boundaries (1)
 
 | ID and clause reference | Assertion / obligation | Test or scope boundary |
 | --- | --- | --- |
-| [RDF11-LANG-CASE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Historical character-comparison language identity. | [`requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive`](../src/requirement_tests/identity.rs) — The crate deliberately selects RDF 1.2 case-insensitive identity; this test records the difference, not RDF 1.1 conformance. |
 | [RDF11-RESERVED-DATATYPE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal) (RDF 1.1 §3.3) | Historical facet-free use of an IRI now reserved by RDF 1.2. | [`profile_tests::rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets`](../src/profile_tests.rs) — RDF 1.2 facet rules reject this older representation; the unit test asserts the limitation. |
 
 ## Requirements outside this value library (141)

@@ -11,7 +11,7 @@ This counts implemented entries against **all entries in our RDF Concepts invent
 
 | Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 25 | 2 | 63 | 90 | 27.8% |
+| RDF 1.1 | 26 | 1 | 63 | 90 | 28.9% |
 | RDF 1.2 | 39 | 0 | 78 | 117 | 33.3% |
 
 The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision; graph and document contracts are also separated into their stated obligations. Informative guidance, conditional contracts and conformance definitions remain explicitly labelled rather than treated as mandatory algorithms. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.

@@ -20,8 +20,11 @@ use crate::ModelError;
 
 /// A well-formed language tag backed by owned or borrowed text.
 ///
-/// Spelling is preserved; equality, hashing and ordering are ASCII
-/// case-insensitive. Validation is syntactic (RFC 5646 §2.1, plus unique
+/// The ASCII-lowercase tag defines identity for equality, hashing and ordering.
+/// This is the selected lowercase normalization allowed by RDF 1.1 and agrees
+/// with RDF 1.2 case-insensitive identity. Original spelling is representation
+/// metadata, retained separately by accessors and Serde. Validation is
+/// syntactic (RFC 5646 §2.1, plus unique
 /// variants and extension singletons) and does not consult the IANA
 /// registration database.
 #[derive(Debug, Clone, Copy)]
@@ -39,7 +42,10 @@ impl<Text: AsRef<str>> LanguageTag<Text> {
         Ok(Self(text))
     }
 
-    /// Original language-tag spelling.
+    /// Original language-tag spelling, which may contain uppercase letters.
+    ///
+    /// This is representation text, not the normalized language identity key.
+    /// Equality, hashing and ordering use the ASCII-lowercase tag.
     #[must_use]
     pub fn as_str(&self) -> &str {
         self.0.as_ref()
