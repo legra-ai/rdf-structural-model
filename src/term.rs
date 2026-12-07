@@ -40,7 +40,25 @@ pub enum Term<Text: Bos<str> + AsRef<str> = String, Extension = NoExtension> {
 }
 
 impl<Text: Bos<str> + AsRef<str>, Extension> Term<Text, Extension> {
-    /// Construct an IRI term.
+    /// Construct an IRI term from an explicitly checked IRI.
+    ///
+    /// Requirement RDF11-IRI-SYNTAX: <https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs>.
+    /// Requirement RDF12-IRI-SYNTAX: <https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs>.
+    /// An empty default cannot supply the required IRI scheme.
+    ///
+    /// ```compile_fail
+    /// use iri_rfc3987::Iri;
+    /// use rdf_structural_model::Term as DefaultTerm;
+    ///
+    /// let _invalid: DefaultTerm = DefaultTerm::iri(Iri::<String>::default());
+    /// ```
+    ///
+    /// ```compile_fail
+    /// use iri_rfc3987::Iri;
+    /// use rdf_structural_model::Term;
+    ///
+    /// let _invalid: Term<&str> = Term::iri(Iri::<&str>::default());
+    /// ```
     #[must_use]
     pub const fn iri(iri: Iri<Text>) -> Self {
         Self::Iri(iri)

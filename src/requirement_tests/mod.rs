@@ -5,6 +5,7 @@ mod directions;
 mod empty_graphs;
 mod generalized;
 mod identity;
+mod iri_adoption;
 mod language_tag_errors;
 mod literal_payload_boundaries;
 mod metadata_validation;
