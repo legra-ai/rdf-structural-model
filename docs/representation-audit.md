@@ -18,7 +18,7 @@ The current RDF 1.2 publication URL resolved to that same November draft when ch
 
 The crate supplies the standard RDF 1.2 term and statement forms within its documented decoding/conversion depth limit. No additional term-kind or statement-position type was found necessary for that scope. This conclusion is based on inspection and the linked crate tests, not exhaustive proof or a W3C implementation report.
 
-The earlier statement that all RDF 1.1 structural values are representable was too broad. The crate applies RDF 1.2 datatype/facet restrictions. Its lowercase language-tag identity supports the selected normalization permitted by RDF 1.1 as well as RDF 1.2 case-insensitive identity. It has no strict RDF 1.1 or RDF 1.2-basic profile validator. The concrete representation boundaries below remain visible.
+The crate exposes explicit RDF 1.1 and RDF 1.2 value families. `Rdf11Literal` represents the RDF 1.1 literal contract; `Literal` retains RDF 1.2 datatype/facet restrictions. Both use the selected lowercase language-tag identity permitted by RDF 1.1. Selecting the family is explicit; no runtime profile validator is implied.
 
 ## Types and test evidence
 
@@ -46,11 +46,9 @@ Section columns point into the reference revisions above. Test files are executa
 
 ### A datatype name newly reserved by RDF 1.2
 
-Under the RDF 1.1 literal structure, a facet-free literal may use an unrecognized datatype IRI. This model instead reserves `rdf:dirLangString` for its RDF 1.2 directional form. The broad compatibility claim was first tested with an expectation that the following construction succeeded; that test failed. The retained example records the actual boundary:
+Under the RDF 1.1 literal structure, a facet-free literal may use an unrecognized datatype IRI. `Rdf11Literal::typed` accepts `rdf:dirLangString` without direction facets. The RDF 1.2 `Literal` family reserves that IRI for its directional form and rejects the same facet-free input.
 
-The Rust unit test `rdf11_datatype_name_reserved_by_rdf12_is_rejected_without_facets` in [profile_tests.rs](../src/profile_tests.rs) checks `InconsistentLiteralFacets` at construction and rejection through owned/borrowed JSON and Postcard decoding. It runs with `cargo test --locked --lib`, including from the extracted crate package.
-
-This is a concrete representation limitation for an unrestricted RDF 1.1 input, not missing RDF 1.2 directional support. Metadata can carry that pairing separately, but cannot turn it into a standard `Literal`. A caller-selected extension is an explicit extension, not a standard-profile workaround or a complete RDF 1.1 mode.
+The Rust unit test `rdf11_accepts_facet_free_datatype_while_rdf12_requires_direction_facets` in [profile_tests.rs](../src/profile_tests.rs) proves both contracts, including checked JSON/Postcard transport. The RDF 1.1 family is a concrete standard representation rather than an extension workaround.
 
 ### Language spelling and equality
 
