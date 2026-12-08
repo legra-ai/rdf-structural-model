@@ -1,9 +1,3325 @@
 {
   "verified": 157,
-  "total": 207,
-  "gap": 41,
-  "context": 9,
-  "percent": 75.84541062801932,
+  "total": 200,
+  "gap": 39,
+  "context": 4,
+  "percent": 78.5,
+  "inventory": {
+    "total": 207,
+    "visible_rows": 207
+  },
+  "categories": {
+    "IMPLEMENTABLE-CONTRACT": 200,
+    "GUIDANCE": 5,
+    "DECLARATION": 2,
+    "EXTERNAL-OBLIGATION": 0
+  },
+  "rows": [
+    {
+      "id": "RDF11-SUBJECT",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-SUBJECT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF11-PREDICATE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-PREDICATE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF11-BASIC-OBJECT",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-BASIC-OBJECT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triples_accept_all_basic_position_combinations_and_reject_non_iri_predicates",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF11-DISTINCT-KINDS",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-DISTINCT-KINDS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF11-IRI-SYNTAX",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments",
+          "path": "src/requirement_tests/shapes.rs"
+        },
+        {
+          "name": "requirement_tests::iri_adoption::checked_iri_values_enter_owned_and_borrowed_model_terms",
+          "path": "src/requirement_tests/iri_adoption.rs"
+        },
+        {
+          "name": "requirement_tests::iri_adoption::empty_reference_defaults_require_resolution_before_model_construction",
+          "path": "src/requirement_tests/iri_adoption.rs"
+        }
+      ],
+      "owner": "rdf-structural-model",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Checked IRI admission, fragment retention or exact comparison is an observable value-level contract; world referents and namespace ownership are separate facts, not substitutes for these checks."
+    },
+    {
+      "id": "RDF12-IRI-SYNTAX",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments",
+          "path": "src/requirement_tests/shapes.rs"
+        },
+        {
+          "name": "requirement_tests::iri_adoption::checked_iri_values_enter_owned_and_borrowed_model_terms",
+          "path": "src/requirement_tests/iri_adoption.rs"
+        },
+        {
+          "name": "requirement_tests::iri_adoption::empty_reference_defaults_require_resolution_before_model_construction",
+          "path": "src/requirement_tests/iri_adoption.rs"
+        }
+      ],
+      "owner": "rdf-structural-model",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Checked IRI admission, fragment retention or exact comparison is an observable value-level contract; world referents and namespace ownership are separate facts, not substitutes for these checks."
+    },
+    {
+      "id": "RDF11-IRI-FRAGMENT",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Checked IRI admission, fragment retention or exact comparison is an observable value-level contract; world referents and namespace ownership are separate facts, not substitutes for these checks."
+    },
+    {
+      "id": "RDF12-IRI-FRAGMENT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::iri_admission_rejects_relative_references_and_keeps_unicode_and_fragments",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Checked IRI admission, fragment retention or exact comparison is an observable value-level contract; world referents and namespace ownership are separate facts, not substitutes for these checks."
+    },
+    {
+      "id": "RDF11-IRI-EQUALITY",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::contract_audit::rdf_iri_identity_does_not_apply_uri_normalization",
+          "path": "src/requirement_tests/contract_audit.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Checked IRI admission, fragment retention or exact comparison is an observable value-level contract; world referents and namespace ownership are separate facts, not substitutes for these checks."
+    },
+    {
+      "id": "RDF12-IRI-EQUALITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::contract_audit::rdf_iri_identity_does_not_apply_uri_normalization",
+          "path": "src/requirement_tests/contract_audit.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Checked IRI admission, fragment retention or exact comparison is an observable value-level contract; world referents and namespace ownership are separate facts, not substitutes for these checks."
+    },
+    {
+      "id": "RDF11-LEXICAL-STRING",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::literal_payload_boundaries::unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation",
+          "path": "src/requirement_tests/literal_payload_boundaries.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LEXICAL-STRING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::literal_payload_boundaries::unicode_boundary_payloads_survive_owned_and_borrowed_serde_without_datatype_evaluation",
+          "path": "src/requirement_tests/literal_payload_boundaries.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-DATATYPE-IRI",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-DATATYPE-IRI",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-LANG-WELLFORMED",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::well_formed_language_tags_include_private_use_and_grandfathered_forms",
+          "path": "src/requirement_tests/identity.rs"
+        },
+        {
+          "name": "requirement_tests::language_tag_errors::private_use_subtags_are_one_to_eight_alphanumerics",
+          "path": "src/requirement_tests/language_tag_errors.rs"
+        },
+        {
+          "name": "requirement_tests::language_tag_errors::extension_subtags_are_two_to_eight_alphanumerics",
+          "path": "src/requirement_tests/language_tag_errors.rs"
+        },
+        {
+          "name": "requirement_tests::contract_audit::extension_payloads_and_private_use_subtags_are_not_duplicate_variants",
+          "path": "src/requirement_tests/contract_audit.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LANG-WELLFORMED",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::well_formed_language_tags_include_private_use_and_grandfathered_forms",
+          "path": "src/requirement_tests/identity.rs"
+        },
+        {
+          "name": "requirement_tests::language_tag_errors::private_use_subtags_are_one_to_eight_alphanumerics",
+          "path": "src/requirement_tests/language_tag_errors.rs"
+        },
+        {
+          "name": "requirement_tests::language_tag_errors::extension_subtags_are_two_to_eight_alphanumerics",
+          "path": "src/requirement_tests/language_tag_errors.rs"
+        },
+        {
+          "name": "requirement_tests::contract_audit::extension_payloads_and_private_use_subtags_are_not_duplicate_variants",
+          "path": "src/requirement_tests/contract_audit.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-LANG-PAIRING",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::metadata_validation::metadata_validation_matches_construction_and_nested_decoding_without_reading_payload",
+          "path": "src/requirement_tests/metadata_validation.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LANG-PAIRING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::metadata_validation::metadata_validation_matches_construction_and_nested_decoding_without_reading_payload",
+          "path": "src/requirement_tests/metadata_validation.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-LITERAL-LEXICAL-EQ",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::literal_identity_preserves_lexical_form",
+          "path": "src/requirement_tests/identity.rs"
+        },
+        {
+          "name": "requirement_tests::shapes::each_literal_identity_component_is_observable",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LITERAL-LEXICAL-EQ",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::literal_identity_preserves_lexical_form",
+          "path": "src/requirement_tests/identity.rs"
+        },
+        {
+          "name": "requirement_tests::shapes::each_literal_identity_component_is_observable",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-LITERAL-DATATYPE-EQ",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::each_literal_identity_component_is_observable",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LITERAL-DATATYPE-EQ",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::each_literal_identity_component_is_observable",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-LITERAL-LANG-EQ",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::each_literal_identity_component_is_observable",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LITERAL-LANG-EQ",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::each_literal_identity_component_is_observable",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-SIMPLE-STRING",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::rdf11_simple_string_and_explicit_xsd_string_are_the_same_term",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-SIMPLE-STRING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#representation-of-literals",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::rdf11_simple_string_and_explicit_xsd_string_are_the_same_term",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-ILL-TYPED-ACCEPT",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-ILL-TYPED-ACCEPT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#literal-value",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-UNKNOWN-DATATYPE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#datatype-iris",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-UNKNOWN-DATATYPE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#datatype-iris",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::datatype_payloads_remain_opaque_in_each_standard_graph_position",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-BLANK-DISJOINT",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-blank-nodes",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF12-BLANK-DISJOINT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-blank-nodes",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF11-BLANK-IDENTITY",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-blank-nodes",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::blank_node_labels_are_scoped",
+          "path": "src/requirement_tests/identity.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF12-BLANK-IDENTITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-blank-nodes",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::blank_node_labels_are_scoped",
+          "path": "src/requirement_tests/identity.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF11-BLANK-IDENTIFIER",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-blank-nodes",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::blank_node_identifiers_do_not_inherit_turtle_token_rules",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF12-BLANK-IDENTIFIER",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-blank-nodes",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::blank_node_identifiers_do_not_inherit_turtle_token_rules",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF11-GRAPH-NAME",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF12-GRAPH-NAME",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF11-BLANK-SHARING",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF12-BLANK-SHARING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::graph_positions_keep_shared_blank_nodes_and_reject_literal_names",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Identifier kind, domain, scoped sameness or graph-position admission can be enforced and tested on concrete values. No global resource or ownership assertion is inferred from local identifiers."
+    },
+    {
+      "id": "RDF12-SCALAR-STRINGS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#rdf-strings",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::lexical_identity_preserves_scalar_sequence_without_normalization",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-STRING-EQUALITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#rdf-strings",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::lexical_identity_preserves_scalar_sequence_without_normalization",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-TRIPLE-OBJECT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::rdf12_full_nested_objects_do_not_become_standard_subjects",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-TRIPLE-EQUALITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triple_equality_changes_with_each_component_independently",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-TERM-EQUALITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::identical_text_does_not_collapse_distinct_term_kinds",
+          "path": "src/requirement_tests/shapes.rs"
+        },
+        {
+          "name": "requirement_tests::shapes::triple_equality_changes_with_each_component_independently",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-TRIPLE-TERM-EQUALITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triple-terms",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::shapes::triple_equality_changes_with_each_component_independently",
+          "path": "src/requirement_tests/shapes.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The permitted term domain, recursive structure or component identity is directly observable in checked constructors, accessors and equality operations."
+    },
+    {
+      "id": "RDF12-DIRECTION-PAIRING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::metadata_validation::metadata_validation_matches_construction_and_nested_decoding_without_reading_payload",
+          "path": "src/requirement_tests/metadata_validation.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-DIRECTION-VALUES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "profile_tests::rdf12_basic_directional_values_preserve_spelling_and_both_directions",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-DIRECTION-LOWERCASE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::directions::base_direction_is_lowercase_only",
+          "path": "src/requirement_tests/directions.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-DIRECTION-EQUALITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive",
+          "path": "src/requirement_tests/identity.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LANG-CASE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::identity::language_identity_is_case_insensitive_and_direction_sensitive",
+          "path": "src/requirement_tests/identity.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF12-LANG-SPELLING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#representation-of-literals",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::contract_audit::nested_round_trips_preserve_scope_lexical_form_and_language_spelling",
+          "path": "src/requirement_tests/contract_audit.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-LANG-CASE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::language_normalization::rdf11_lowercase_language_key_defines_owned_and_borrowed_literal_identity",
+          "path": "src/requirement_tests/language_normalization.rs"
+        },
+        {
+          "name": "requirement_tests::language_normalization::rdf11_language_source_spelling_survives_json_and_postcard_literal_transport",
+          "path": "src/requirement_tests/language_normalization.rs"
+        },
+        {
+          "name": "requirement_tests::language_normalization::lowercase_language_policy_preserves_other_literal_identity_components",
+          "path": "src/requirement_tests/language_normalization.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-RESERVED-DATATYPE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "profile_tests::rdf11_accepts_facet_free_datatype_while_rdf12_requires_direction_facets",
+          "path": "src/profile_tests.rs"
+        }
+      ],
+      "owner": "rdf-structural-model",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Literal/string structure, admission, retained spelling or identity is a concrete checked-value contract. Semantic ill-typedness and optional producer advice must not weaken abstract-syntax acceptance or exact identity."
+    },
+    {
+      "id": "RDF11-CONFORMANCE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#conformance",
+      "status": "context",
+      "tests": [],
+      "reason": "This inventory is model-test traceability, not a standalone W3C conformance certificate.",
+      "category": "DECLARATION",
+      "category_reason": "Defines the relationship to a referencing syntax/API specification; no constructor or finite test suite can issue the umbrella conformance certificate. Concrete level-admission contracts remain separately counted."
+    },
+    {
+      "id": "RDF11-GRAPH-SET",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-rdf-graph",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared graph inspection consumes caller-owned relations; this row still lacks executable evidence enforcing the graph-set contract rather than assuming it from the provider.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
+    },
+    {
+      "id": "RDF11-ISOMORPHISM-BIJECTIVE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism bijective contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF11-ISOMORPHISM-BLANKS",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism blanks contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF11-ISOMORPHISM-FIXED-TERMS",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism fixed terms contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF11-ISOMORPHISM-GRAPH-EQUIVALENCE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism graph equivalence contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF11-DATASET-DEFAULT",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "graph_analysis::tests::requirements::named_catalog_keeps_empty_and_blank_names_distinct_from_default",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        },
+        {
+          "name": "graph_analysis::tests::requirements::empty_default_graph_is_not_replaced_by_a_named_graph_union",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        }
+      ],
+      "owner": "inference-engine",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
+    },
+    {
+      "id": "RDF11-DATASET-UNIQUE-NAMES",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset",
+      "status": "gap",
+      "tests": [],
+      "reason": "Empty-graph declaration and catalog queries are tested separately. This row still lacks executable evidence enforcing dataset-wide graph-name uniqueness rather than relying on provider admission.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
+    },
+    {
+      "id": "RDF11-DATASET-ISOMORPHISM",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Dataset-isomorphism evidence is not yet qualified and linked to this row; graph inspection alone does not establish dataset equivalence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF11-DATATYPE-DEFINITION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Datatypes",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared scalar interpreters have datatype-specific tests. This aggregate datatype-definition row still lacks qualified executable evidence for its complete lexical-space, value-space and mapping contract.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
+    },
+    {
+      "id": "RDF11-XSD-IRI-MEANING",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#datatype-iris",
+      "status": "gap",
+      "tests": [],
+      "reason": "The individual compatible XSD mappings have recorded evidence. This aggregate fixed-datatype-IRI meaning contract still lacks its own qualified executable evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
+    },
+    {
+      "id": "RDF11-LITERAL-VALUE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared value interpreters exist and individual mappings are tested. This aggregate RDF literal-value interpretation contract still lacks complete qualified executable evidence, including its conditional cases.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
+    },
+    {
+      "id": "RDF11-DATATYPE-WARNINGS",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "context",
+      "tests": [],
+      "reason": "The library supplies structural values and errors, not an application diagnostics policy.",
+      "category": "GUIDANCE",
+      "category_reason": "Permits application warnings without prescribing a warning API, output format or mandatory emission. Ill-typed acceptance, unknown-type handling and lexical/value determination remain counted contracts; this exemption never removes those obligations."
+    },
+    {
+      "id": "RDF11-SKOLEM-OPTION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::skolemization::replacement_is_consistent_across_nested_terms_graph_names_and_declarations",
+          "path": "src/requirement_tests/skolemization.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF11-SKOLEM-FRESH",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization",
+      "status": "gap",
+      "tests": [],
+      "reason": "The model mapping preserves scoped identity. Evidence for the complete conditional freshness contract, including supplied existing-IRI collision obligations, is not yet qualified; namespace ownership and global reservation remain explicit external premises.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF11-SKOLEM-RECOGNITION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::skolemization::checked_namespace_and_serialization_retain_recognizable_genid_iris",
+          "path": "src/requirement_tests/skolemization.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF11-HTML-VALUES",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-html",
+      "status": "gap",
+      "tests": [],
+      "reason": "A complete shared HTML lexical-to-value contract has not been qualified with executable requirement-linked evidence. Structural literal transport does not satisfy this row.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF11-XML-VALUES",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-XMLLiteral",
+      "status": "gap",
+      "tests": [],
+      "reason": "The RDF 1.2 DOM-value interpreter is tested separately; the RDF 1.1 non-normative XML interpretation still lacks qualified executable evidence for its own dated interpretation/mapping contract.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF12-CONFORMANCE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance",
+      "status": "context",
+      "tests": [],
+      "reason": "This inventory is model-test traceability, not a standalone W3C conformance certificate.",
+      "category": "DECLARATION",
+      "category_reason": "Defines the relationship to a referencing syntax/API specification; no constructor or finite test suite can issue the umbrella conformance certificate. Concrete level-admission contracts remain separately counted."
+    },
+    {
+      "id": "RDF12-GRAPH-SET",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-rdf-graph",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared graph inspection consumes caller-owned relations; this row still lacks executable evidence enforcing the graph-set contract rather than assuming it from the provider.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
+    },
+    {
+      "id": "RDF12-ISOMORPHISM-BIJECTIVE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism bijective contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF12-ISOMORPHISM-BLANKS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism blanks contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF12-ISOMORPHISM-FIXED-TERMS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism fixed terms contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF12-ISOMORPHISM-GRAPH-EQUIVALENCE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism graph equivalence contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF12-DATASET-DEFAULT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "graph_analysis::tests::requirements::named_catalog_keeps_empty_and_blank_names_distinct_from_default",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        },
+        {
+          "name": "graph_analysis::tests::requirements::empty_default_graph_is_not_replaced_by_a_named_graph_union",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        }
+      ],
+      "owner": "inference-engine",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
+    },
+    {
+      "id": "RDF12-DATASET-UNIQUE-NAMES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset",
+      "status": "gap",
+      "tests": [],
+      "reason": "Empty-graph declaration and catalog queries are tested separately. This row still lacks executable evidence enforcing dataset-wide graph-name uniqueness rather than relying on provider admission.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
+    },
+    {
+      "id": "RDF12-DATASET-ISOMORPHISM",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Dataset-isomorphism evidence is not yet qualified and linked to this row; graph inspection alone does not establish dataset equivalence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF12-DATATYPE-DEFINITION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Datatypes",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared scalar interpreters have datatype-specific tests. This aggregate datatype-definition row still lacks qualified executable evidence for its complete lexical-space, value-space and mapping contract.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
+    },
+    {
+      "id": "RDF12-XSD-IRI-MEANING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#datatype-iris",
+      "status": "gap",
+      "tests": [],
+      "reason": "The individual compatible XSD mappings have recorded evidence. This aggregate fixed-datatype-IRI meaning contract still lacks its own qualified executable evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
+    },
+    {
+      "id": "RDF12-LITERAL-VALUE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#literal-value",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared value interpreters exist and individual mappings are tested. This aggregate RDF literal-value interpretation contract still lacks complete qualified executable evidence, including its conditional cases.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
+    },
+    {
+      "id": "RDF12-DATATYPE-WARNINGS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#literal-value",
+      "status": "context",
+      "tests": [],
+      "reason": "The library supplies structural values and errors, not an application diagnostics policy.",
+      "category": "GUIDANCE",
+      "category_reason": "Permits application warnings without prescribing a warning API, output format or mandatory emission. Ill-typed acceptance, unknown-type handling and lexical/value determination remain counted contracts; this exemption never removes those obligations."
+    },
+    {
+      "id": "RDF12-SKOLEM-OPTION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::skolemization::replacement_is_consistent_across_nested_terms_graph_names_and_declarations",
+          "path": "src/requirement_tests/skolemization.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF12-SKOLEM-FRESH",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization",
+      "status": "gap",
+      "tests": [],
+      "reason": "The model mapping preserves scoped identity. Evidence for the complete conditional freshness contract, including supplied existing-IRI collision obligations, is not yet qualified; namespace ownership and global reservation remain explicit external premises.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF12-SKOLEM-RECOGNITION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::skolemization::checked_namespace_and_serialization_retain_recognizable_genid_iris",
+          "path": "src/requirement_tests/skolemization.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF12-HTML-VALUES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-html",
+      "status": "gap",
+      "tests": [],
+      "reason": "A complete shared HTML lexical-to-value contract has not been qualified with executable requirement-linked evidence. Structural literal transport does not satisfy this row.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF12-XML-VALUES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-XMLLiteral",
+      "status": "implemented",
+      "owner": "rdf-reasoning",
+      "tests": [
+        {
+          "name": "rdf_xml::tests::xml_value_identity_uses_normalized_nodes_and_preserves_lexical_spelling",
+          "path": "src/rdf_xml/tests.rs"
+        },
+        {
+          "name": "rdf_xml::tests::xml_dom_identity_preserves_namespace_declarations_and_element_prefixes",
+          "path": "src/rdf_xml/tests.rs"
+        },
+        {
+          "name": "rdf_xml::tests::xml11_characters_line_endings_and_attribute_normalization_are_explicit",
+          "path": "src/rdf_xml/tests.rs"
+        },
+        {
+          "name": "rdf_xml::tests::xml_lexical_admission_rejects_namespace_and_content_violations",
+          "path": "src/rdf_xml/tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF11-NFC-GUIDANCE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
+      "status": "context",
+      "tests": [],
+      "reason": "Producer guidance does not authorize normalizing stored identity; exact scalar sequences are unit-tested.",
+      "category": "GUIDANCE",
+      "category_reason": "Advises authors about newly produced lexical forms, rather than prescribing a semantics-preserving RDF normalization transform. Non-NFC strings remain representable and exact literal identity remains counted; mutating stored strings is not authorized by this advice."
+    },
+    {
+      "id": "RDF12-VERSION-LABELS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
+      "status": "gap",
+      "tests": [],
+      "reason": "The version-label selection and interpretation contract still lacks qualified shared parser/serializer executable evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
+    },
+    {
+      "id": "RDF12-IRI-RESOLUTION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "rdf_requirement_tests::rdf_relative_references_resolve_before_abstract_model_admission",
+          "path": "src/rdf_requirement_tests.rs"
+        },
+        {
+          "name": "rdf_requirement_tests::rdf_resolution_preserves_unicode_and_existing_percent_spelling",
+          "path": "src/rdf_requirement_tests.rs"
+        },
+        {
+          "name": "rdf_requirement_tests::rdf_resolved_iri_transport_preserves_resolution_boundary",
+          "path": "src/rdf_requirement_tests.rs"
+        }
+      ],
+      "owner": "iri-rfc3987",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Resolution, conditional URI conversion or selected scheme validation imposes executable input/output constraints. Keep supported-scheme conditions distinct from external registry authority; unknown schemes must not be silently certified."
+    },
+    {
+      "id": "RDF12-IRI-SCHEMES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
+      "status": "gap",
+      "tests": [],
+      "reason": "Shared IRI syntax, resolution and conversion are tested separately; applicable scheme-specific obligations still lack selected, qualified executable evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Resolution, conditional URI conversion or selected scheme validation imposes executable input/output constraints. Keep supported-scheme conditions distinct from external registry authority; unknown schemes must not be silently certified."
+    },
+    {
+      "id": "RDF12-TERM-OCCURRENCE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::traversal::walk_yields_each_occurrence_in_subject_predicate_object_order",
+          "path": "src/requirement_tests/traversal.rs"
+        },
+        {
+          "name": "requirement_tests::traversal::occurrence_queries_preserve_scope_and_ignore_nonterm_metadata",
+          "path": "src/requirement_tests/traversal.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The term-position, recursive occurrence or blank-absence property is computable. Correct implementation requires real traversal and complete failure handling, not a declaration that an input satisfies the property."
+    },
+    {
+      "id": "RDF12-GROUNDNESS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::traversal::groundness_checks_blank_nodes_inside_nested_subjects_and_objects",
+          "path": "src/requirement_tests/traversal.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The term-position, recursive occurrence or blank-absence property is computable. Correct implementation requires real traversal and complete failure handling, not a declaration that an input satisfies the property."
+    },
+    {
+      "id": "RDF12-ISOMORPHISM-TRIPLE-TERMS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
+      "status": "gap",
+      "tests": [],
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism triple terms contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
+    },
+    {
+      "id": "RDF12-DOUBLE-ROUNDING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "gap",
+      "tests": [],
+      "reason": "The shared numeric interpreter and its datatype-specific tests exist. This distinct RDF double-rounding requirement still lacks qualified evidence linked directly to this row.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF12-JSON-VALUES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-json",
+      "status": "implemented",
+      "owner": "rdf-reasoning",
+      "tests": [
+        {
+          "name": "rdf_json_tests::json_value_identity_is_recursive_and_distinct_from_lexical_identity",
+          "path": "src/rdf_json_tests.rs"
+        },
+        {
+          "name": "rdf_json_tests::json_lexical_admission_checks_ijson_without_repairing_input",
+          "path": "src/rdf_json_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF12-JSON-NUMBER-ROUNDING",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-json",
+      "status": "implemented",
+      "owner": "rdf-reasoning",
+      "tests": [
+        {
+          "name": "rdf_json_tests::json_numbers_use_binary64_identity_without_integer_or_decimal_intermediates",
+          "path": "src/rdf_json_tests.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF11-EMPTY-GRAPH-DECLARATION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs",
+          "path": "src/requirement_tests/empty_graphs.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
+    },
+    {
+      "id": "RDF12-EMPTY-GRAPH-DECLARATION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset",
+      "status": "implemented",
+      "owner": "rdf-structural-model",
+      "tests": [
+        {
+          "name": "requirement_tests::empty_graphs::declarations_retain_empty_default_iri_and_blank_node_graphs",
+          "path": "src/requirement_tests/empty_graphs.rs"
+        }
+      ],
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
+    },
+    {
+      "id": "RDF12-GRAPH-TERM-OCCURRENCE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "graph_analysis::tests::requirements::occurrences_include_predicates_and_nested_components_without_asserting_them",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        }
+      ],
+      "owner": "inference-engine",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The term-position, recursive occurrence or blank-absence property is computable. Correct implementation requires real traversal and complete failure handling, not a declaration that an input satisfies the property."
+    },
+    {
+      "id": "RDF12-GRAPH-GROUNDNESS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-terms",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "graph_analysis::tests::requirements::groundness_inspects_nested_blanks_and_completes_empty_graphs",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        }
+      ],
+      "owner": "inference-engine",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The term-position, recursive occurrence or blank-absence property is computable. Correct implementation requires real traversal and complete failure handling, not a declaration that an input satisfies the property."
+    },
+    {
+      "id": "RDF11-XSD-string",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::string_maps_xml11_char_sequences_without_normalization",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:string has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-boolean",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_boolean_tests::boolean_lexical_alternatives_have_two_values_and_preserve_spelling",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_rejects_xml_whitespace_around_complete_tokens",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_rejects_case_numeric_aliases_and_interior_whitespace",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_does_not_trim_unicode_whitespace_or_format_characters",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_checked_text_and_binary_roundtrips_retain_original_lexical",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_deserialization_cannot_supply_invalid_or_unchecked_values",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_byte_budget_precedes_grammar_and_applies_to_checked_transport",
+          "path": "src/xsd_boolean_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:boolean has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-decimal",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::decimal_lexical_grammar_and_exact_values",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:decimal has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-integer",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::integer_lexical_grammar_and_unbounded_values",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:integer has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-double",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::double_lexical_grammar_precision_and_specials",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:double has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-float",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::float_lexical_grammar_precision_and_specials",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:float has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-date",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_date_mapping",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:date has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-time",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_time_mapping",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:time has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-dateTime",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_datetime_raw_mapping",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_tests::calendar_rollover_astronomical_year_and_timezone_boundaries",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:dateTime has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-dateTimeStamp",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_datetime_stamp_subset_identity",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_tests::calendar_rollover_astronomical_year_and_timezone_boundaries",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:dateTimeStamp has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-gYear",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_year_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gYear has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-gMonth",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_month_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gMonth has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-gDay",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_day_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gDay has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-gYearMonth",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_year_month_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gYearMonth has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-gMonthDay",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_month_day_raw_mapping_without_invented_year",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gMonthDay has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-duration",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_duration_tests::duration_maps_months_and_exact_seconds",
+          "path": "src/xsd_duration_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:duration has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-yearMonthDuration",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_duration_tests::year_month_duration_uses_common_duration_identity",
+          "path": "src/xsd_duration_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:yearMonthDuration has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-dayTimeDuration",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_duration_tests::day_time_duration_follows_defining_fractional_productions",
+          "path": "src/xsd_duration_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:dayTimeDuration has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-byte",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::byte_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:byte has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-short",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::short_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:short has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-int",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::int_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:int has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-long",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::long_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:long has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-unsignedByte",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_byte_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedByte has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-unsignedShort",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_short_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedShort has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-unsignedInt",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_int_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedInt has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-unsignedLong",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_long_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedLong has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-positiveInteger",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::positive_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:positiveInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-nonNegativeInteger",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::non_negative_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:nonNegativeInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-negativeInteger",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::negative_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:negativeInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-nonPositiveInteger",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::non_positive_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:nonPositiveInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-hexBinary",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_binary_tests::hex_binary_maps_ascii_pairs_and_preserves_case_independent_value_identity",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::hex_binary_rejects_odd_digits_non_ascii_and_every_raw_space",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads",
+          "path": "src/xsd_binary_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:hexBinary has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-base64Binary",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_binary_tests::base64_binary_decodes_reference_vectors_without_a_line_length_limit",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::base64_binary_accepts_only_grammar_permitted_single_internal_spaces",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::base64_binary_padding_bit_constraints_match_b04_and_b16_productions",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::base64_binary_rejects_missing_misplaced_or_nonterminal_padding_and_aliases",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads",
+          "path": "src/xsd_binary_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:base64Binary has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-anyURI",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_any_uri_tests::any_uri_lexical_mapping_preserves_relative_absolute_and_non_iri_strings",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_raw_whitespace_and_xml_characters_are_not_preprocessed",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_xml11_character_endpoints_and_forbidden_values_are_checked",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_equality_and_hash_use_exact_characters_without_uri_equivalence",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_nested_text_and_binary_transport_rechecks_lexical_forms",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_utf8_byte_budget_is_distinct_from_invalid_lexical_forms",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_transport_reapplies_byte_budget_and_errors_are_typed",
+          "path": "src/xsd_any_uri_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:anyURI has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-language",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::language_uses_xsd_pattern_and_case_sensitive_string_values",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:language has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-normalizedString",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::normalized_string_rejects_xml_newlines_and_tabs_instead_of_replacing",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:normalizedString has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-token",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::token_rejects_edge_or_repeated_xml_spaces_without_collapsing",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:token has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-NMTOKEN",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::nmtoken_accepts_name_characters_at_any_nonempty_position",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:NMTOKEN has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-Name",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::name_accepts_xml_names_including_multiple_colons",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:Name has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-XSD-NCName",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::ncname_rejects_colons_and_accepts_noncolonized_xml_names",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:NCName has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-string",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::string_maps_xml11_char_sequences_without_normalization",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:string has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-boolean",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_boolean_tests::boolean_lexical_alternatives_have_two_values_and_preserve_spelling",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_rejects_xml_whitespace_around_complete_tokens",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_rejects_case_numeric_aliases_and_interior_whitespace",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_does_not_trim_unicode_whitespace_or_format_characters",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_checked_text_and_binary_roundtrips_retain_original_lexical",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_deserialization_cannot_supply_invalid_or_unchecked_values",
+          "path": "src/xsd_boolean_tests.rs"
+        },
+        {
+          "name": "xsd_boolean_tests::boolean_byte_budget_precedes_grammar_and_applies_to_checked_transport",
+          "path": "src/xsd_boolean_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:boolean has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-decimal",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::decimal_lexical_grammar_and_exact_values",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:decimal has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-integer",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::integer_lexical_grammar_and_unbounded_values",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:integer has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-double",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::double_lexical_grammar_precision_and_specials",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:double has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-float",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::float_lexical_grammar_precision_and_specials",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:float has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-date",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_date_mapping",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:date has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-time",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_time_mapping",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:time has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-dateTime",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_datetime_raw_mapping",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_tests::calendar_rollover_astronomical_year_and_timezone_boundaries",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:dateTime has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-dateTimeStamp",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_calendar_tests::xsd_datetime_stamp_subset_identity",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_tests::calendar_rollover_astronomical_year_and_timezone_boundaries",
+          "path": "src/xsd_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_postcard_and_json_revalidate_all_selectors",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_cap_boundary_checked_on_both_wire_formats",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_unicode_and_malformed_suffixes_are_errors_without_panics",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_calendar_transport_tests::calendar_hash_matches_normalized_identity_across_subset_and_spellings",
+          "path": "src/xsd_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:dateTimeStamp has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-gYear",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_year_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gYear has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-gMonth",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_month_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gMonth has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-gDay",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_day_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gDay has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-gYearMonth",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_year_month_raw_mapping",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gYearMonth has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-gMonthDay",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_partial_calendar_tests::xsd_g_month_day_raw_mapping_without_invented_year",
+          "path": "src/xsd_partial_calendar_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_checked_wires_retain_all_five_selectors_and_spellings",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_hash_masks_do_not_invent_dates_or_timezones",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        },
+        {
+          "name": "xsd_partial_calendar_transport_tests::partial_calendar_resources_and_unicode_are_checked_on_every_selector",
+          "path": "src/xsd_partial_calendar_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:gMonthDay has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-duration",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_duration_tests::duration_maps_months_and_exact_seconds",
+          "path": "src/xsd_duration_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:duration has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-yearMonthDuration",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_duration_tests::year_month_duration_uses_common_duration_identity",
+          "path": "src/xsd_duration_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:yearMonthDuration has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-dayTimeDuration",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_duration_tests::day_time_duration_follows_defining_fractional_productions",
+          "path": "src/xsd_duration_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:dayTimeDuration has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-byte",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::byte_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:byte has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-short",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::short_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:short has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-int",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::int_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:int has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-long",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::long_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:long has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-unsignedByte",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_byte_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedByte has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-unsignedShort",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_short_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedShort has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-unsignedInt",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_int_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedInt has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-unsignedLong",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::unsigned_long_lexical_grammar_and_fixed_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:unsignedLong has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-positiveInteger",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::positive_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:positiveInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-nonNegativeInteger",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::non_negative_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:nonNegativeInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-negativeInteger",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::negative_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:negativeInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-nonPositiveInteger",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "numeric_requirement_tests::non_positive_integer_lexical_grammar_and_sign_range",
+          "path": "src/numeric_requirement_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:nonPositiveInteger has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-hexBinary",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_binary_tests::hex_binary_maps_ascii_pairs_and_preserves_case_independent_value_identity",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::hex_binary_rejects_odd_digits_non_ascii_and_every_raw_space",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads",
+          "path": "src/xsd_binary_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:hexBinary has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-base64Binary",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_binary_tests::base64_binary_decodes_reference_vectors_without_a_line_length_limit",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::base64_binary_accepts_only_grammar_permitted_single_internal_spaces",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::base64_binary_padding_bit_constraints_match_b04_and_b16_productions",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::base64_binary_rejects_missing_misplaced_or_nonterminal_padding_and_aliases",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_tests::binary_reference_fixtures_decode_all_256_octets",
+          "path": "src/xsd_binary_tests.rs"
+        },
+        {
+          "name": "xsd_binary_transport_tests::binary_text_and_binary_decoders_reject_invalid_lexical_or_cached_value_payloads",
+          "path": "src/xsd_binary_transport_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:base64Binary has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-anyURI",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_any_uri_tests::any_uri_lexical_mapping_preserves_relative_absolute_and_non_iri_strings",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_raw_whitespace_and_xml_characters_are_not_preprocessed",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_xml11_character_endpoints_and_forbidden_values_are_checked",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_equality_and_hash_use_exact_characters_without_uri_equivalence",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_nested_text_and_binary_transport_rechecks_lexical_forms",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_utf8_byte_budget_is_distinct_from_invalid_lexical_forms",
+          "path": "src/xsd_any_uri_tests.rs"
+        },
+        {
+          "name": "xsd_any_uri_tests::any_uri_transport_reapplies_byte_budget_and_errors_are_typed",
+          "path": "src/xsd_any_uri_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:anyURI has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-language",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::language_uses_xsd_pattern_and_case_sensitive_string_values",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:language has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-normalizedString",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::normalized_string_rejects_xml_newlines_and_tabs_instead_of_replacing",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:normalizedString has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-token",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::token_rejects_edge_or_repeated_xml_spaces_without_collapsing",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:token has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-NMTOKEN",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::nmtoken_accepts_name_characters_at_any_nonempty_position",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:NMTOKEN has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-Name",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::name_accepts_xml_names_including_multiple_colons",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:Name has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF12-XSD-NCName",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "xsd_string_tests::ncname_rejects_colons_and_accepts_noncolonized_xml_names",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::xml_name_unicode_range_boundaries_are_shared_and_exact",
+          "path": "src/xsd_string_tests.rs"
+        },
+        {
+          "name": "xsd_string_tests::common_string_value_equality_and_hash_ignore_the_admitting_selector",
+          "path": "src/xsd_string_tests.rs"
+        }
+      ],
+      "owner": "rdf-reasoning",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Conditional recognition of xsd:NCName has an observable lexical acceptance, exact value-domain and lexical-to-value contract. Lack of implementation, ambiguity or optional recognition does not exclude this row."
+    },
+    {
+      "id": "RDF11-GRAPH-NODES",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-triples",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "graph_analysis::tests::requirements::nodes_are_only_asserted_subjects_and_objects",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        },
+        {
+          "name": "graph_analysis::tests::requirements::ordering_and_duplicate_physical_records_preserve_logical_queries",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        }
+      ],
+      "owner": "inference-engine",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The term-position, recursive occurrence or blank-absence property is computable. Correct implementation requires real traversal and complete failure handling, not a declaration that an input satisfies the property."
+    },
+    {
+      "id": "RDF11-XSD-UNSUITABLE-TYPES",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#xsd-datatypes",
+      "status": "gap",
+      "tests": [],
+      "reason": "This is producer guidance, not an obligation to reject structurally valid RDF literals.",
+      "category": "GUIDANCE",
+      "category_reason": "Recommends producer datatype choices; it does not make every literal bearing one of these IRIs invalid or prescribe a general datatype-selection operation. Recognized compatible-type meanings and all listed XSD mapping contracts remain counted."
+    },
+    {
+      "id": "RDF11-DATASET-GRAPH-FALLBACK",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset-conneg",
+      "status": "gap",
+      "tests": [],
+      "reason": "The conditional dataset-response to graph-consumer selection algorithm still lacks qualified executable evidence with supplied document and negotiation inputs.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
+    },
+    {
+      "id": "RDF11-IRI-TO-URI",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "uri_mapping_tests::uri_mapping_encodes_unicode_utf8_in_every_iri_component",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_is_identity_on_ascii_and_retains_percent_spelling",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_does_not_normalize_unicode_or_change_identifier_identity",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_preserves_relative_reference_semantics_and_owned_inputs",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_outputs_round_trip_through_checked_transport",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_covers_unicode_and_private_use_range_boundaries",
+          "path": "src/uri_mapping_tests.rs"
+        }
+      ],
+      "owner": "iri-rfc3987",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Resolution, conditional URI conversion or selected scheme validation imposes executable input/output constraints. Keep supported-scheme conditions distinct from external registry authority; unknown schemes must not be silently certified."
+    },
+    {
+      "id": "RDF12-GRAPH-NODES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-triples",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "graph_analysis::tests::requirements::nodes_are_only_asserted_subjects_and_objects",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        },
+        {
+          "name": "graph_analysis::tests::requirements::ordering_and_duplicate_physical_records_preserve_logical_queries",
+          "path": "src/graph_analysis/tests/requirements.rs"
+        }
+      ],
+      "owner": "inference-engine",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The term-position, recursive occurrence or blank-absence property is computable. Correct implementation requires real traversal and complete failure handling, not a declaration that an input satisfies the property."
+    },
+    {
+      "id": "RDF12-XSD-UNSUITABLE-TYPES",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
+      "status": "gap",
+      "tests": [],
+      "reason": "This is producer guidance, not an obligation to reject structurally valid RDF literals.",
+      "category": "GUIDANCE",
+      "category_reason": "Recommends producer datatype choices; it does not make every literal bearing one of these IRIs invalid or prescribe a general datatype-selection operation. Recognized compatible-type meanings and all listed XSD mapping contracts remain counted."
+    },
+    {
+      "id": "RDF12-DATASET-GRAPH-FALLBACK",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset-conneg",
+      "status": "gap",
+      "tests": [],
+      "reason": "The conditional dataset-response to graph-consumer selection algorithm still lacks qualified executable evidence with supplied document and negotiation inputs.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
+    },
+    {
+      "id": "RDF12-IRI-TO-URI",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "uri_mapping_tests::uri_mapping_encodes_unicode_utf8_in_every_iri_component",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_is_identity_on_ascii_and_retains_percent_spelling",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_does_not_normalize_unicode_or_change_identifier_identity",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_preserves_relative_reference_semantics_and_owned_inputs",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_outputs_round_trip_through_checked_transport",
+          "path": "src/uri_mapping_tests.rs"
+        },
+        {
+          "name": "uri_mapping_tests::uri_mapping_covers_unicode_and_private_use_range_boundaries",
+          "path": "src/uri_mapping_tests.rs"
+        }
+      ],
+      "owner": "iri-rfc3987",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Resolution, conditional URI conversion or selected scheme validation imposes executable input/output constraints. Keep supported-scheme conditions distinct from external registry authority; unknown schemes must not be silently certified."
+    },
+    {
+      "id": "RDF12-CONFORMANCE-FULL",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance",
+      "status": "context",
+      "tests": [],
+      "reason": "Full-level admission is an implementable conditional contract. Qualified executable evidence enforcing the selected level is not yet linked; sample term construction is insufficient.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Selecting this level imposes executable feature-admission/refusal behavior. The umbrella certificate is separate; missing parser/API enforcement is an implementation gap, not a reason to exclude the row."
+    },
+    {
+      "id": "RDF12-CONFORMANCE-BASIC",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance",
+      "status": "context",
+      "tests": [],
+      "reason": "Basic-level admission is an implementable conditional contract. Qualified executable evidence enforcing the selected level is not yet linked; sample term construction is insufficient.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Selecting this level imposes executable feature-admission/refusal behavior. The umbrella certificate is separate; missing parser/API enforcement is an implementation gap, not a reason to exclude the row."
+    },
+    {
+      "id": "RDF12-VERSION-SUBSET",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
+      "status": "gap",
+      "tests": [],
+      "reason": "Blocked by the dated subset assertion versus reserved rdf:dirLangString admission tension: an RDF 1.1 facet-free literal using that datatype IRI fails RDF 1.2 metadata requirements. No unrestricted subset proof or successful conversion is claimed pending clarification; the contract remains in the denominator.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
+    },
+    {
+      "id": "RDF12-VERSION-SEMANTICS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
+      "status": "gap",
+      "tests": [],
+      "reason": "The selected-version semantic compatibility contract still lacks qualified executable evidence; preserving individual terms is insufficient.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
+    },
+    {
+      "id": "RDF12-VERSION-EARLY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
+      "status": "gap",
+      "tests": [],
+      "reason": "The requirement to announce a version before dependent syntax still lacks qualified executable parser/serializer evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
+    },
+    {
+      "id": "RDF11-XML-CANONICAL-MAPPING",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-XMLLiteral",
+      "status": "gap",
+      "tests": [],
+      "reason": "The existing RDF 1.2 DOM-value interpreter is not evidence for the RDF 1.1 historical canonical mapping. That separate mapping still lacks qualified executable evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
+    },
+    {
+      "id": "RDF11-IRI-RESOLUTION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-IRIs",
+      "status": "implemented",
+      "tests": [
+        {
+          "name": "rdf_requirement_tests::rdf_relative_references_resolve_before_abstract_model_admission",
+          "path": "src/rdf_requirement_tests.rs"
+        },
+        {
+          "name": "rdf_requirement_tests::rdf_resolution_preserves_unicode_and_existing_percent_spelling",
+          "path": "src/rdf_requirement_tests.rs"
+        },
+        {
+          "name": "rdf_requirement_tests::rdf_resolved_iri_transport_preserves_resolution_boundary",
+          "path": "src/rdf_requirement_tests.rs"
+        }
+      ],
+      "owner": "iri-rfc3987",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "Resolution, conditional URI conversion or selected scheme validation imposes executable input/output constraints. Keep supported-scheme conditions distinct from external registry authority; unknown schemes must not be silently certified."
+    },
+    {
+      "id": "RDF12-SKOLEM-ENTAILMENT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization",
+      "status": "gap",
+      "tests": [],
+      "reason": "The conditional Skolem entailment postconditions still lack qualified semantic proof/tests under explicit freshness premises. No unconditional graph equivalence or witness replacement is claimed.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
+    },
+    {
+      "id": "RDF11-GENERALIZED-GRAPHS",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-generalized-rdf",
+      "status": "gap",
+      "tests": [],
+      "reason": "The optional generalized-graph contract remains counted. Existing value representations do not establish the complete graph-level contract; qualified executable evidence is still pending.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "An optional extension still specifies concrete position domains and graph/dataset behavior if provided. A complete selectable implementation can be tested; optionality does not hide its absence."
+    },
+    {
+      "id": "RDF12-GENERALIZED-GRAPHS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-generalized-rdf",
+      "status": "gap",
+      "tests": [],
+      "reason": "The optional generalized-graph contract remains counted. Existing value representations do not establish the complete graph-level contract; qualified executable evidence is still pending.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "An optional extension still specifies concrete position domains and graph/dataset behavior if provided. A complete selectable implementation can be tested; optionality does not hide its absence."
+    },
+    {
+      "id": "RDF12-SYMMETRIC-GRAPHS",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-symmetric-rdf",
+      "status": "gap",
+      "tests": [],
+      "reason": "The optional symmetric-graph contract remains counted; a selected shared implementation has not yet been qualified with executable evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "An optional extension still specifies concrete position domains and graph/dataset behavior if provided. A complete selectable implementation can be tested; optionality does not hide its absence."
+    },
+    {
+      "id": "RDF12-HTTP-VERSION-SERVER",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#sec-version-conneg",
+      "status": "context",
+      "tests": [],
+      "reason": "The conditional HTTP server version-selection behavior still lacks qualified executable integration evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The described version/content-negotiation behavior is executable when the HTTP role is selected. Non-normative placement and absence of a current adapter do not turn the conditional behavior into an excluded world fact."
+    },
+    {
+      "id": "RDF12-HTTP-VERSION-CLIENT",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#sec-version-conneg",
+      "status": "context",
+      "tests": [],
+      "reason": "The conditional HTTP client version-selection behavior still lacks qualified executable integration evidence.",
+      "category": "IMPLEMENTABLE-CONTRACT",
+      "category_reason": "The described version/content-negotiation behavior is executable when the HTTP role is selected. Non-normative placement and absence of a current adapter do not turn the conditional behavior into an excluded world fact."
+    }
+  ],
   "evidence": [
     {
       "id": "RDF11-DATASET-DEFAULT",
@@ -1426,5 +4742,5 @@
       ]
     }
   ],
-  "scope": "Declared inventory only; passing tests do not certify complete RDF conformance."
+  "scope": "Reviewed-inventory implementation coverage only; not exhaustive W3C certification. Optional, blocked and ambiguous executable contracts remain in the denominator. Passing selected tests does not prove semantic completeness."
 }

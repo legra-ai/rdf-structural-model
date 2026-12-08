@@ -4,7 +4,8 @@ Usage: --catalog inventory.json --manifest evidence.json --owner name=/checkout
 The manifest has owners {name: {revision: 40-hex commit}} and requirements with
 id, source, status (implemented/gap/context), and tests [{name, path}]. Implemented
 rows also name their owner. Other rows require a reason and an empty tests list.
-Every catalog ID must occur exactly once; all rows remain in the denominator.
+Every catalog ID must occur exactly once and remains visible. Reviewed executable
+contracts form the denominator; guidance and declarations are tracked separately.
 This is test orchestration, not an RDF runtime validator or conformance proof.
 """
 import argparse
@@ -19,6 +20,7 @@ DATED_SOURCES = (
     "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/",
     "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/",
 )
+CATEGORIES = ("IMPLEMENTABLE-CONTRACT", "GUIDANCE", "DECLARATION", "EXTERNAL-OBLIGATION")
 INPUTS = ["src", "tests", "Cargo.toml", "Cargo.lock", "build.rs",
           "rust-toolchain", "rust-toolchain.toml", ".cargo"]
 ROOT_RUST = ":(top,glob)*.rs"
@@ -36,6 +38,10 @@ def validate_manifest(manifest, catalog):
             or len(set(claim_ids)) != len(claim_ids)
             or set(catalog_ids) != set(claim_ids)):
         raise ValueError("Evidence must match the complete inventory exactly, without duplicate IDs")
+    for row in catalog:
+        if row.get("category") not in CATEGORIES or not row.get("category_reason"):
+            raise ValueError("Every inventory row needs a reviewed category and rationale")
+    indexed = {row["id"]: row for row in catalog}
     sources = {row["id"]: row["source"] for row in catalog}
     for name, owner in manifest["owners"].items():
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
@@ -43,6 +49,8 @@ def validate_manifest(manifest, catalog):
         if not re.fullmatch(r"[0-9a-f]{40}", owner["revision"]):
             raise ValueError("Owner revision must be an immutable full Git commit")
     for row in rows:
+        if indexed[row["id"]]["category"] != "IMPLEMENTABLE-CONTRACT" and row["status"] == "implemented":
+            raise ValueError("Guidance, declarations and external facts cannot claim implementation")
         source = row["source"]
         if (source != sources[row["id"]] or not any(
                 source.startswith(base + "#") and len(source) > len(base) + 1
@@ -141,11 +149,21 @@ def run_evidence(manifest, catalog, checkouts):
                              "tests": [test["name"] for test in row["tests"]]})
         # Compilation or tests must not silently modify their own checked inputs.
         verify_owner(root, revision)
-    counts = collections.Counter(row["status"] for row in rows)
-    return {"verified": len(evidence), "total": len(rows), "gap": counts["gap"],
-            "context": counts["context"], "percent": 100 * len(evidence) / len(rows) if rows else 0.0,
-            "evidence": evidence,
-            "scope": "Declared inventory only; passing tests do not certify complete RDF conformance."}
+    indexed = {row["id"]: row for row in catalog}
+    visible = [{**row, "category": indexed[row["id"]]["category"],
+                "category_reason": indexed[row["id"]]["category_reason"]} for row in rows]
+    contracts = [row for row in visible if row["category"] == "IMPLEMENTABLE-CONTRACT"]
+    counts = collections.Counter(row["status"] for row in contracts)
+    categories = collections.Counter(row["category"] for row in visible)
+    return {"verified": len(evidence), "total": len(contracts), "gap": counts["gap"],
+            "context": counts["context"],
+            "percent": 100 * len(evidence) / len(contracts) if contracts else None,
+            "inventory": {"total": len(rows), "visible_rows": len(visible)},
+            "categories": {name: categories[name] for name in CATEGORIES},
+            "rows": visible, "evidence": evidence,
+            "scope": "Reviewed-inventory implementation coverage only; not exhaustive W3C certification. "
+                     "Optional, blocked and ambiguous executable contracts remain in the denominator. "
+                     "Passing selected tests does not prove semantic completeness."}
 
 
 def checkout_arguments(values):

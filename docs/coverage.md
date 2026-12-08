@@ -7,21 +7,23 @@ nav_order: 5
 
 The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 November 2026](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/). Representation of a concept does not establish complete syntax, semantics or implementation conformance.
 
-The implementation target spans the shared RDF crates: every inventory entry needs an owning component and executable requirement-linked Rust tests. The table below remains the contribution of this structural crate only. External source inspection, a test being listed, or a documented precondition does not prove a requirement passed. The inventory includes conditional and informative contracts explicitly; it is not a W3C conformance certificate.
+The implementation target spans the shared RDF crates: every implementable contract needs an owning component and executable requirement-linked Rust tests; guidance and declarations remain visible separately. The table below remains the contribution of this structural crate only. External source inspection, a test being listed, or a documented precondition does not prove a requirement passed. The inventory includes conditional and informative contracts explicitly; it is not a W3C conformance certificate.
 
 See [executed shared-crate requirement coverage](../specification-evidence/README.md) for the combined evidence across owning crates. The structural-only table below reports this crate’s contribution.
 
 <!-- specification-breadth:start -->
 ## Specification breadth
 
-This counts implemented entries against **all entries in our RDF Concepts inventory**, including intentional omissions. It does not measure Rust test coverage or the whole RDF specification family.
+This is this crate's contribution to the reviewed executable-contract inventory. Guidance and umbrella declarations remain visible separately. It is not source-code coverage or exhaustive W3C certification.
 
-| Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 27 | 0 | 63 | 90 | 30.0% |
-| RDF 1.2 | 39 | 0 | 78 | 117 | 33.3% |
+| Concepts revision | Implemented | Known limitations | Not implemented here | Contract total | Implemented share | Other visible entries | Inventory total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| RDF 1.1 | 27 | 0 | 59 | 86 | 31.4% | 4 | 90 |
+| RDF 1.2 | 39 | 0 | 75 | 114 | 34.2% | 3 | 117 |
 
-The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision; graph and document contracts are also separated into their stated obligations. Informative guidance, conditional contracts and conformance definitions remain explicitly labelled rather than treated as mandatory algorithms. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.
+All 207 reviewed entries remain visible: 200 implementable contracts, 5 guidance items, 2 declarations and 0 external obligations. Each row records its category and rationale in the [inventory](../tests/fixtures/concepts-requirements.json).
+
+The denominator is curated and unweighted, not exhaustive of every sentence or transitive RFC/XSD obligation. Optional algorithms, conditional obligations, blocked or ambiguous contracts and unfinished implementations remain in the denominator. Refusal-only tests and documented provider preconditions do not establish an implemented positive algorithm. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision. Separate guidance and declaration tracking does not assert that those statements are unimportant or satisfied.
 
 [Why the remaining entries are not implemented here, existing crates, and gaps](specification-coverage.md).
 <!-- specification-breadth:end -->
