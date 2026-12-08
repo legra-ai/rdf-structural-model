@@ -5,14 +5,14 @@
   "context": 4,
   "percent": 84.0,
   "inventory": {
-    "total": 207,
-    "visible_rows": 207
+    "total": 223,
+    "visible_rows": 223
   },
   "categories": {
     "IMPLEMENTABLE-CONTRACT": 200,
-    "GUIDANCE": 5,
-    "DECLARATION": 2,
-    "EXTERNAL-OBLIGATION": 0
+    "GUIDANCE": 11,
+    "DECLARATION": 10,
+    "EXTERNAL-OBLIGATION": 2
   },
   "rows": [
     {
@@ -3400,6 +3400,150 @@
       "reason": "The conditional HTTP client version-selection behavior still lacks qualified executable integration evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The described version/content-negotiation behavior is executable when the HTTP role is selected. Non-normative placement and absence of a current adapter do not turn the conditional behavior into an excluded world fact."
+    },
+    {
+      "id": "RDF11-IRI-DENOTATION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Arbitrary resource denotation is a semantic declaration; existing exact IRI identity tests remain separate.",
+      "category": "DECLARATION",
+      "category_reason": "Arbitrary resource denotation is a semantic declaration; existing exact IRI identity tests remain separate."
+    },
+    {
+      "id": "RDF11-IRI-AUTHORITY",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Namespace ownership and intended meaning require external evidence; parsing authority syntax proves neither.",
+      "category": "EXTERNAL-OBLIGATION",
+      "category_reason": "Namespace ownership and intended meaning require external evidence; parsing authority syntax proves neither."
+    },
+    {
+      "id": "RDF11-IRI-DEREFERENCE-GUIDANCE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Publisher advice does not define a universal retrieval protocol or require successful dereferencing.",
+      "category": "GUIDANCE",
+      "category_reason": "Publisher advice does not define a universal retrieval protocol or require successful dereferencing."
+    },
+    {
+      "id": "RDF11-FRAGMENT-DENOTATION",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID",
+      "status": "context",
+      "tests": [],
+      "reason": "Resource denotation is not reducible to fragment substring or DOM-node equality; concrete syntax retention stays separately counted.",
+      "category": "DECLARATION",
+      "category_reason": "Resource denotation is not reducible to fragment substring or DOM-node equality; concrete syntax retention stays separately counted."
+    },
+    {
+      "id": "RDF11-FRAGMENT-MEDIA-CONSISTENCY",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID",
+      "status": "context",
+      "tests": [],
+      "reason": "This text supplies no general representation-to-referent algorithm or resource-equality oracle. A supplied callback would assume the missing semantics, not implement them.",
+      "category": "GUIDANCE",
+      "category_reason": "This text supplies no general representation-to-referent algorithm or resource-equality oracle. A supplied callback would assume the missing semantics, not implement them."
+    },
+    {
+      "id": "RDF11-FRAGMENT-GLOBAL-CONSISTENCY",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID",
+      "status": "context",
+      "tests": [],
+      "reason": "Agreement of externally controlled representations is a publication obligation. Finite local comparison proves only its separately selected policy.",
+      "category": "GUIDANCE",
+      "category_reason": "Agreement of externally controlled representations is a publication obligation. Finite local comparison proves only its separately selected policy."
+    },
+    {
+      "id": "RDF11-IRI-REFERENT-SCOPE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Existing datatype interpretation contracts retain implementation credit; this scope statement adds none.",
+      "category": "DECLARATION",
+      "category_reason": "Existing datatype interpretation contracts retain implementation credit; this scope statement adds none."
+    },
+    {
+      "id": "RDF11-IRI-INTERACTION-SCOPE",
+      "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "This scope boundary does not remove independently selected HTTP or version-selection contracts.",
+      "category": "DECLARATION",
+      "category_reason": "This scope boundary does not remove independently selected HTTP or version-selection contracts."
+    },
+    {
+      "id": "RDF12-IRI-DENOTATION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Arbitrary resource denotation is a semantic declaration; existing exact IRI identity tests remain separate.",
+      "category": "DECLARATION",
+      "category_reason": "Arbitrary resource denotation is a semantic declaration; existing exact IRI identity tests remain separate."
+    },
+    {
+      "id": "RDF12-IRI-AUTHORITY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Namespace ownership and intended meaning require external evidence; parsing authority syntax proves neither.",
+      "category": "EXTERNAL-OBLIGATION",
+      "category_reason": "Namespace ownership and intended meaning require external evidence; parsing authority syntax proves neither."
+    },
+    {
+      "id": "RDF12-IRI-DEREFERENCE-GUIDANCE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Publisher advice does not define a universal retrieval protocol or require successful dereferencing.",
+      "category": "GUIDANCE",
+      "category_reason": "Publisher advice does not define a universal retrieval protocol or require successful dereferencing."
+    },
+    {
+      "id": "RDF12-FRAGMENT-DENOTATION",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID",
+      "status": "context",
+      "tests": [],
+      "reason": "Resource denotation is not reducible to fragment substring or DOM-node equality; concrete syntax retention stays separately counted.",
+      "category": "DECLARATION",
+      "category_reason": "Resource denotation is not reducible to fragment substring or DOM-node equality; concrete syntax retention stays separately counted."
+    },
+    {
+      "id": "RDF12-FRAGMENT-MEDIA-CONSISTENCY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID",
+      "status": "context",
+      "tests": [],
+      "reason": "This text supplies no general representation-to-referent algorithm or resource-equality oracle. A supplied callback would assume the missing semantics, not implement them.",
+      "category": "GUIDANCE",
+      "category_reason": "This text supplies no general representation-to-referent algorithm or resource-equality oracle. A supplied callback would assume the missing semantics, not implement them."
+    },
+    {
+      "id": "RDF12-FRAGMENT-GLOBAL-CONSISTENCY",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID",
+      "status": "context",
+      "tests": [],
+      "reason": "Agreement of externally controlled representations is a publication obligation. Finite local comparison proves only its separately selected policy.",
+      "category": "GUIDANCE",
+      "category_reason": "Agreement of externally controlled representations is a publication obligation. Finite local comparison proves only its separately selected policy."
+    },
+    {
+      "id": "RDF12-IRI-REFERENT-SCOPE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "Existing datatype interpretation contracts retain implementation credit; this scope statement adds none.",
+      "category": "DECLARATION",
+      "category_reason": "Existing datatype interpretation contracts retain implementation credit; this scope statement adds none."
+    },
+    {
+      "id": "RDF12-IRI-INTERACTION-SCOPE",
+      "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents",
+      "status": "context",
+      "tests": [],
+      "reason": "This scope boundary does not remove independently selected HTTP or version-selection contracts.",
+      "category": "DECLARATION",
+      "category_reason": "This scope boundary does not remove independently selected HTTP or version-selection contracts."
     }
   ],
   "evidence": [
