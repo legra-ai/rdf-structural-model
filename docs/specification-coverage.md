@@ -11,10 +11,10 @@ This is this crate's contribution to the reviewed executable-contract inventory.
 
 | Concepts revision | Implemented | Known limitations | Not implemented here | Contract total | Implemented share | Other visible entries | Inventory total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 27 | 0 | 59 | 86 | 31.4% | 4 | 90 |
-| RDF 1.2 | 39 | 0 | 75 | 114 | 34.2% | 3 | 117 |
+| RDF 1.1 | 27 | 0 | 59 | 86 | 31.4% | 12 | 98 |
+| RDF 1.2 | 39 | 0 | 75 | 114 | 34.2% | 11 | 125 |
 
-All 207 reviewed entries remain visible: 200 implementable contracts, 5 guidance items, 2 declarations and 0 external obligations. Each row records its category and rationale in the [inventory](../tests/fixtures/concepts-requirements.json).
+All 223 reviewed entries remain visible: 200 implementable contracts, 11 guidance items, 10 declarations and 2 external obligations. Each row records its category and rationale in the [inventory](../tests/fixtures/concepts-requirements.json).
 
 The denominator is curated and unweighted, not exhaustive of every sentence or transitive RFC/XSD obligation. Optional algorithms, conditional obligations, blocked or ambiguous contracts and unfinished implementations remain in the denominator. Refusal-only tests and documented provider preconditions do not establish an implemented positive algorithm. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision. Separate guidance and declaration tracking does not assert that those statements are unimportant or satisfied.
 
@@ -47,6 +47,8 @@ Review date: 2026-11-30. Pinned public source, documentation and test inspection
 | [Scheme-specific IRI rules](#scheme-specific-iri-rules) | 1 | Scheme-aware input adapters; no single all-scheme validator was verified. | consumer |
 | [Graph-wide occurrence and groundness](#graph-wide-occurrence-and-groundness) | 2 | Graph/analysis layer over caller-owned triples. | consumer |
 | [Optional generalized and symmetric RDF](#optional-generalized-and-symmetric-rdf) | 3 | Explicit optional graph/API contracts in shared crates and their consumers. | gap |
+| [IRI referent context](#iri-referent-context) | 10 | IRI publishers, namespace authorities and referencing specifications | context |
+| [Fragment referent context](#fragment-referent-context) | 6 | Representation publishers and the selected media-type specifications | context |
 
 ## Overall conformance claims
 
@@ -258,6 +260,34 @@ Inventory entries: [RDF11-GENERALIZED-GRAPHS](https://www.w3.org/TR/2014/REC-rdf
 
 Evidence: [RDF 1.2 optional forms](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-generalized-rdf).
 
+## IRI referent context
+
+Status: **context**.
+
+Owner/component: IRI publishers, namespace authorities and referencing specifications
+
+Why separate today: Visible non-executable Concepts context with exact sources; responsibility is interpretation/publication evidence rather than a Rust scalar algorithm.
+
+Current support and gaps: Does not satisfy or remove any separately specified executable IRI, media-parser, HTTP, graph or datatype obligation.
+
+Inventory entries: [RDF11-IRI-DENOTATION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents), [RDF11-IRI-AUTHORITY](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents), [RDF11-IRI-DEREFERENCE-GUIDANCE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents), [RDF11-IRI-REFERENT-SCOPE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents), [RDF11-IRI-INTERACTION-SCOPE](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents), [RDF12-IRI-DENOTATION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents), [RDF12-IRI-AUTHORITY](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents), [RDF12-IRI-DEREFERENCE-GUIDANCE](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents), [RDF12-IRI-REFERENT-SCOPE](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents), [RDF12-IRI-INTERACTION-SCOPE](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents).
+
+Evidence: [RDF 1.1 Concepts §1.3](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#referents); [RDF 1.2 Concepts §1.3](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#referents).
+
+## Fragment referent context
+
+Status: **context**.
+
+Owner/component: Representation publishers and the selected media-type specifications
+
+Why separate today: Visible non-executable Concepts context with exact sources; responsibility is interpretation/publication evidence rather than a Rust scalar algorithm.
+
+Current support and gaps: Does not satisfy or remove any separately specified executable IRI, media-parser, HTTP, graph or datatype obligation.
+
+Inventory entries: [RDF11-FRAGMENT-DENOTATION](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID), [RDF11-FRAGMENT-MEDIA-CONSISTENCY](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID), [RDF11-FRAGMENT-GLOBAL-CONSISTENCY](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID), [RDF12-FRAGMENT-DENOTATION](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID), [RDF12-FRAGMENT-MEDIA-CONSISTENCY](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID), [RDF12-FRAGMENT-GLOBAL-CONSISTENCY](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID).
+
+Evidence: [RDF 1.1 Concepts §6](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-fragID); [RDF 1.2 Concepts §6](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-fragID).
+
 ## Reviewed source revisions
 
 - [rdflib-turbo at `c4c9e0442fc6`](https://github.com/legra-ai/rdflib-turbo/tree/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f)
@@ -266,4 +296,4 @@ Evidence: [RDF 1.2 optional forms](https://www.w3.org/TR/2026/CRD-rdf12-concepts
 - [iri-rfc3987 at `f912a102e565`](https://github.com/legra-ai/iri-rfc3987/tree/f912a102e5658f5ed8d2ea59dcf650fd08885e18)
 - [rdf-winnow at `7388f1ac7fdc`](https://github.com/legra-ai/rdf-winnow/tree/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49)
 
-No joint ecosystem percentage is inferred from these references. The source/test inspection identifies components and gaps; it does not rerun their complete conformance suites or verify every release artifact. Every one of the 63 RDF 1.1 and 78 RDF 1.2 outside entries is assigned exactly once in the [responsibility data](../tests/fixtures/concepts-responsibilities.json); CI checks that assignment against the [requirement inventory](requirements.md).
+No joint ecosystem percentage is inferred from these references. The source/test inspection identifies components and gaps; it does not rerun their complete conformance suites or verify every release artifact. Every one of the 71 RDF 1.1 and 86 RDF 1.2 outside entries is assigned exactly once in the [responsibility data](../tests/fixtures/concepts-responsibilities.json); CI checks that assignment against the [requirement inventory](requirements.md).
