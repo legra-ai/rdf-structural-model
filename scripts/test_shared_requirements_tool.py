@@ -18,7 +18,8 @@ REVISION = "a" * 40
 
 
 def catalog():
-    return [{"id": "RDF11-SUBJECT", "source": SOURCE}]
+    return [{"id": "RDF11-SUBJECT", "source": SOURCE,
+             "category": "IMPLEMENTABLE-CONTRACT", "category_reason": "Executable term admission"}]
 
 
 def manifest():
@@ -239,6 +240,39 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(result["context"], 1)
         self.assertEqual(result["percent"], 0.0)
 
+    def test_guidance_visible_outside_implementation_denominator(self):
+        rows = catalog()
+        rows[0].update(category="GUIDANCE", category_reason="Producer advice")
+        data = manifest()
+        data["requirements"][0].update(status="context", tests=[], reason="Producer advice")
+        result = runner.run_evidence(data, rows, {})
+        self.assertEqual(result["inventory"]["total"], 1)
+        self.assertEqual(result["total"], 0)
+        self.assertIsNone(result["percent"])
+        self.assertEqual(result["categories"]["GUIDANCE"], 1)
+        self.assertEqual(result["rows"][0]["category"], "GUIDANCE")
+
+    def test_classification_cannot_hide_hard_context_contract(self):
+        data = manifest()
+        data["requirements"][0].update(status="context", tests=[], reason="Blocked algorithm")
+        result = runner.run_evidence(data, catalog(), {})
+        self.assertEqual(result["total"], 1)
+        self.assertEqual(result["percent"], 0.0)
+        self.assertEqual(result["inventory"]["total"], 1)
+
+    def test_missing_or_unknown_classification_fails(self):
+        for category in [None, "OUTSIDE"]:
+            rows = catalog()
+            rows[0]["category"] = category
+            with self.subTest(category=category), self.assertRaisesRegex(ValueError, "category"):
+                runner.validate_manifest(manifest(), rows)
+
+    def test_advice_cannot_claim_implemented_status(self):
+        rows = catalog()
+        rows[0]["category"] = "GUIDANCE"
+        with self.assertRaisesRegex(ValueError, "implementation"):
+            runner.validate_manifest(manifest(), rows)
+
     def test_owner_mapping_must_be_repository_root(self):
         with patch.object(runner, "command", return_value=str(self.root.parent)), \
              self.assertRaisesRegex(ValueError, "repository root"):
@@ -287,7 +321,7 @@ class RootRustInputsTests(unittest.TestCase):
         (self.root / "build_support.rs").write_text("pub const VALUE: u8 = 1;\n")
         (self.root / ".gitignore").write_text("/generated.rs\n")
         self.git("add", ".")
-        self.git("commit", "--quiet", "-m", "fixture")
+        self.git("commit", "--quiet", "-m", "test(evidence): initialize pinned Rust input fixture")
         self.revision = self.git("rev-parse", "HEAD").strip()
 
     def git(self, *args):
