@@ -65,16 +65,16 @@ def document(rows):
     lines = [
         "---", "title: Requirement-to-test inventory", "permalink: /requirements/", "nav_order: 7", "---",
         "# Requirement-to-test inventory", "",
-        "This inventory reviews the normative definitions and obligations in RDF 1.1 Concepts (2014 Recommendation) and RDF 1.2 Concepts (16 November 2026 CR Draft). IDs below are local audit identifiers, not W3C requirement numbers. Each reference identifies the dated section and a specific clause. Shared clauses have separate entries for both revisions.", "",
+        "This inventory reviews executable contracts and visible guidance, declarations and external premises in RDF 1.1 Concepts (2014 Recommendation) and RDF 1.2 Concepts (16 November 2026 CR Draft). IDs below are local audit identifiers, not W3C requirement numbers. Each reference identifies the dated section and a specific clause. Shared clauses have separate entries for both revisions.", "",
         "Every model requirement has at least one executable Rust `#[test]` with the same ID and exact specification URL in its doc comment. `scripts/test-requirement-coverage.py` checks the references against `cargo test --locked --lib -- --list`. It also keeps this page synchronized with the [machine-readable inventory](../tests/fixtures/concepts-requirements.json).", "",
         "A passing test is evidence for the stated assertion, not an exhaustive proof or W3C conformance claim. Known historical-profile differences are labelled **boundary**, not counted as implemented requirements. Graph relations, datatype evaluators and document/HTTP behavior are explicitly **outside** this individual-value library; their rows deliberately have no pretend passing tests. Non-normative sections are guidance, not normative requirements. Requirements inherited from RFC/Unicode/XSD are referenced through the Concepts clauses; this is not a separate exhaustive audit of those specifications.", "",
         "Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. No runtime profile validator is introduced. Tests also run from the extracted published crate. See the [representation audit](representation-audit.md) for scope and the [coverage overview](coverage.md).", "",
         "For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.", "",
     ]
-    groups = [("unit", "Model requirements with Rust unit tests"), ("boundary", "Known representation boundaries"), ("outside", "Requirements outside this value library")]
+    groups = [("unit", "Model requirements with Rust unit tests"), ("boundary", "Known representation boundaries"), ("outside", "Contracts and context outside this value library")]
     for status, title in groups:
         selected = [row for row in rows if row["status"] == status]
-        lines += [f"## {title} ({len(selected)})", "", "| ID and clause reference | Assertion / obligation | Test or scope boundary |", "| --- | --- | --- |"]
+        lines += [f"## {title} ({len(selected)})", "", "| ID and clause reference | Category | Assertion / obligation | Test or scope boundary |", "| --- | --- | --- | --- |"]
         for row in selected:
             reference = f"[{row['id']}]({row['source']}) ({row['revision']} §{row['section']})"
             links = []
@@ -84,13 +84,14 @@ def document(rows):
             evidence = "; ".join(links)
             if row["reason"]:
                 evidence += (" — " if evidence else "") + row["reason"]
-            lines.append(f"| {reference} | {row['clause']} | {evidence} |")
+            lines.append(f"| {reference} | {row['category']} | {row['clause']} | {evidence} |")
         lines.append("")
     return "\n".join(lines)
 
 
 def validate_responsibilities(rows, responsibilities):
     outside = {row["id"] for row in rows if row["status"] == "outside"}
+    indexed = {row["id"]: row for row in rows}
     assigned = []
     groups = set()
     for group in responsibilities["groups"]:
@@ -100,8 +101,12 @@ def validate_responsibilities(rows, responsibilities):
         for field in ("title", "owner", "why", "limits", "requirements", "evidence"):
             if not group[field]:
                 raise ValueError(f"Responsibility group lacks {field}: {group['id']}")
-        if group["availability"] not in {"available", "partial", "consumer", "gap", "candidate", "utility", "composition"}:
+        if group["availability"] not in {"available", "partial", "consumer", "gap", "candidate", "utility", "composition", "context"}:
             raise ValueError("Responsibility group needs an explicit implementation status")
+        if group["availability"] == "context" and any(
+                indexed[identifier]["category"] == "IMPLEMENTABLE-CONTRACT"
+                for identifier in group["requirements"]):
+            raise ValueError("Executable contracts cannot be hidden in a context responsibility group")
         assigned.extend(group["requirements"])
     if len(assigned) != len(set(assigned)) or set(assigned) != outside:
         raise ValueError("Every outside-model requirement needs exactly one responsibility assignment")
