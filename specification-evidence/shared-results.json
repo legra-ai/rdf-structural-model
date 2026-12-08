@@ -901,7 +901,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-rdf-graph",
       "status": "gap",
       "tests": [],
-      "reason": "No graph container or assertion store exists in this crate.",
+      "reason": "Shared graph inspection consumes caller-owned relations; this row still lacks executable evidence enforcing the graph-set contract rather than assuming it from the provider.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
     },
@@ -910,7 +910,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism bijective contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -919,7 +919,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism blanks contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -928,7 +928,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism fixed terms contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -937,7 +937,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism graph equivalence contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -964,7 +964,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset",
       "status": "gap",
       "tests": [],
-      "reason": "Collection-level uniqueness and empty named-graph declarations are outside Quad/GraphName.",
+      "reason": "Empty-graph declaration and catalog queries are tested separately. This row still lacks executable evidence enforcing dataset-wide graph-name uniqueness rather than relying on provider admission.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
     },
@@ -973,7 +973,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "No dataset relation or isomorphism algorithm is implemented.",
+      "reason": "Dataset-isomorphism evidence is not yet qualified and linked to this row; graph inspection alone does not establish dataset equivalence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -982,7 +982,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Datatypes",
       "status": "gap",
       "tests": [],
-      "reason": "The structural model retains lexical form and datatype; it does not evaluate values.",
+      "reason": "Shared scalar interpreters have datatype-specific tests. This aggregate datatype-definition row still lacks qualified executable evidence for its complete lexical-space, value-space and mapping contract.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
     },
@@ -991,7 +991,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#datatype-iris",
       "status": "gap",
       "tests": [],
-      "reason": "Conditional on an evaluator recognizing a datatype; this crate performs no value interpretation.",
+      "reason": "The individual compatible XSD mappings have recorded evidence. This aggregate fixed-datatype-IRI meaning contract still lacks its own qualified executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
     },
@@ -1000,7 +1000,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-Graph-Literal",
       "status": "gap",
       "tests": [],
-      "reason": "Metadata is retained and tested, but value interpretation is not an implemented capability.",
+      "reason": "Shared value interpreters exist and individual mappings are tested. This aggregate RDF literal-value interpretation contract still lacks complete qualified executable evidence, including its conditional cases.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
     },
@@ -1032,7 +1032,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization",
       "status": "gap",
       "tests": [],
-      "reason": "Skolemizer guarantees distinct scoped identities map to distinct IRIs within a namespace. Ownership and global freshness against other producers and existing IRIs must be assured by the caller; unit tests cannot certify that external condition.",
+      "reason": "The model mapping preserves scoped identity. Evidence for the complete conditional freshness contract, including supplied existing-IRI collision obligations, is not yet qualified; namespace ownership and global reservation remain explicit external premises.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
     },
@@ -1055,7 +1055,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-html",
       "status": "gap",
       "tests": [],
-      "reason": "Optional datatype evaluation is not implemented; metadata/payload preservation has unit coverage.",
+      "reason": "A complete shared HTML lexical-to-value contract has not been qualified with executable requirement-linked evidence. Structural literal transport does not satisfy this row.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
     },
@@ -1064,7 +1064,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-XMLLiteral",
       "status": "gap",
       "tests": [],
-      "reason": "Optional datatype evaluation is not implemented; metadata/payload preservation has unit coverage.",
+      "reason": "The RDF 1.2 DOM-value interpreter is tested separately; the RDF 1.1 XML interpretation contract still lacks qualified executable evidence for its own normative mapping.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
     },
@@ -1082,7 +1082,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-rdf-graph",
       "status": "gap",
       "tests": [],
-      "reason": "No graph container or assertion store exists in this crate.",
+      "reason": "Shared graph inspection consumes caller-owned relations; this row still lacks executable evidence enforcing the graph-set contract rather than assuming it from the provider.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
     },
@@ -1091,7 +1091,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism bijective contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -1100,7 +1100,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism blanks contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -1109,7 +1109,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism fixed terms contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -1118,7 +1118,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "Graph-isomorphism algorithms require graph relations outside the individual-value API.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism graph equivalence contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -1145,7 +1145,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset",
       "status": "gap",
       "tests": [],
-      "reason": "Collection-level uniqueness and empty named-graph declarations are outside Quad/GraphName.",
+      "reason": "Empty-graph declaration and catalog queries are tested separately. This row still lacks executable evidence enforcing dataset-wide graph-name uniqueness rather than relying on provider admission.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Collection-level identity, membership or name uniqueness is enforceable by an executable relation/index contract. A provider promise alone is not verified implementation evidence."
     },
@@ -1154,7 +1154,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "No dataset relation or isomorphism algorithm is implemented.",
+      "reason": "Dataset-isomorphism evidence is not yet qualified and linked to this row; graph inspection alone does not establish dataset equivalence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -1163,7 +1163,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-Datatypes",
       "status": "gap",
       "tests": [],
-      "reason": "The structural model retains lexical form and datatype; it does not evaluate values.",
+      "reason": "Shared scalar interpreters have datatype-specific tests. This aggregate datatype-definition row still lacks qualified executable evidence for its complete lexical-space, value-space and mapping contract.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
     },
@@ -1172,7 +1172,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#datatype-iris",
       "status": "gap",
       "tests": [],
-      "reason": "Conditional on an evaluator recognizing a datatype; this crate performs no value interpretation.",
+      "reason": "The individual compatible XSD mappings have recorded evidence. This aggregate fixed-datatype-IRI meaning contract still lacks its own qualified executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
     },
@@ -1181,7 +1181,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#literal-value",
       "status": "gap",
       "tests": [],
-      "reason": "Metadata is retained and tested, but value interpretation is not an implemented capability.",
+      "reason": "Shared value interpreters exist and individual mappings are tested. This aggregate RDF literal-value interpretation contract still lacks complete qualified executable evidence, including its conditional cases.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "For a handled datatype the lexical/value relationship and prescribed interpretation have observable computational obligations. Namespace authority or a generic definition cannot substitute for the required mapping; conditional obligations stay counted."
     },
@@ -1213,7 +1213,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization",
       "status": "gap",
       "tests": [],
-      "reason": "Skolemizer guarantees distinct scoped identities map to distinct IRIs within a namespace. Ownership and global freshness against other producers and existing IRIs must be assured by the caller; unit tests cannot certify that external condition.",
+      "reason": "The model mapping preserves scoped identity. Evidence for the complete conditional freshness contract, including supplied existing-IRI collision obligations, is not yet qualified; namespace ownership and global reservation remain explicit external premises.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
     },
@@ -1236,7 +1236,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-html",
       "status": "gap",
       "tests": [],
-      "reason": "Optional datatype evaluation is not implemented; metadata/payload preservation has unit coverage.",
+      "reason": "A complete shared HTML lexical-to-value contract has not been qualified with executable requirement-linked evidence. Structural literal transport does not satisfy this row.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
     },
@@ -1280,7 +1280,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
       "status": "gap",
       "tests": [],
-      "reason": "Document and HTTP version negotiation belong to parsers/serializers or applications, not the model.",
+      "reason": "The version-label selection and interpretation contract still lacks qualified shared parser/serializer executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
     },
@@ -1311,7 +1311,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-IRIs",
       "status": "gap",
       "tests": [],
-      "reason": "The shared RFC syntax type is not a validator for every IRI scheme.",
+      "reason": "Shared IRI syntax, resolution and conversion are tested separately; applicable scheme-specific obligations still lack selected, qualified executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Resolution, conditional URI conversion or selected scheme validation imposes executable input/output constraints. Keep supported-scheme conditions distinct from external registry authority; unknown schemes must not be silently certified."
     },
@@ -1352,7 +1352,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#graph-isomorphism",
       "status": "gap",
       "tests": [],
-      "reason": "No graph-isomorphism algorithm exists in this value crate.",
+      "reason": "Graph-isomorphism work is pending separate qualification and merge. This specific isomorphism triple terms contract has no recorded executable evidence here; existing inspection APIs do not prove it.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "A finite graph/dataset equivalence procedure has explicit mapping, fixed-identity and membership postconditions. Complete search/refusal behavior must be implemented; homomorphism tests or missing code do not remove the obligation."
     },
@@ -1361,7 +1361,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#xsd-datatypes",
       "status": "gap",
       "tests": [],
-      "reason": "No numeric evaluator is implemented; testing a host-language parser would not test this crate.",
+      "reason": "The shared numeric interpreter and its datatype-specific tests exist. This distinct RDF double-rounding requirement still lacks qualified evidence linked directly to this row.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
     },
@@ -3081,7 +3081,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-dataset-conneg",
       "status": "gap",
       "tests": [],
-      "reason": "Requires document negotiation and a graph consumer; an individual value cannot select a dataset response.",
+      "reason": "The conditional dataset-response to graph-consumer selection algorithm still lacks qualified executable evidence with supplied document and negotiation inputs.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
     },
@@ -3151,7 +3151,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-dataset-conneg",
       "status": "gap",
       "tests": [],
-      "reason": "Requires document negotiation and a graph consumer; an individual value cannot select a dataset response.",
+      "reason": "The conditional dataset-response to graph-consumer selection algorithm still lacks qualified executable evidence with supplied document and negotiation inputs.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Default/named graph selection, empty-graph existence or the specified projection is observable over finite dataset inputs. Guidance wording does not erase a defined executable selection recipe."
     },
@@ -3194,7 +3194,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance",
       "status": "context",
       "tests": [],
-      "reason": "Conformance is through a syntax/API specification referencing Concepts; constructing a sample term is not enforcement of a selected level.",
+      "reason": "Full-level admission is an implementable conditional contract. Qualified executable evidence enforcing the selected level is not yet linked; sample term construction is insufficient.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Selecting this level imposes executable feature-admission/refusal behavior. The umbrella certificate is separate; missing parser/API enforcement is an implementation gap, not a reason to exclude the row."
     },
@@ -3203,7 +3203,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#conformance",
       "status": "context",
       "tests": [],
-      "reason": "Conformance is through a syntax/API specification referencing Concepts; constructing a sample term is not enforcement of a selected level.",
+      "reason": "Basic-level admission is an implementable conditional contract. Qualified executable evidence enforcing the selected level is not yet linked; sample term construction is insufficient.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Selecting this level imposes executable feature-admission/refusal behavior. The umbrella certificate is separate; missing parser/API enforcement is an implementation gap, not a reason to exclude the row."
     },
@@ -3212,7 +3212,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
       "status": "gap",
       "tests": [],
-      "reason": "Requires the selected parser/serializer and semantic contract, beyond individual term representation.",
+      "reason": "The selected-version subset admission contract still lacks qualified parser/serializer executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
     },
@@ -3221,7 +3221,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
       "status": "gap",
       "tests": [],
-      "reason": "Requires the selected parser/serializer and semantic contract, beyond individual term representation.",
+      "reason": "The selected-version semantic compatibility contract still lacks qualified executable evidence; preserving individual terms is insufficient.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
     },
@@ -3230,7 +3230,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#defined-version-labels",
       "status": "gap",
       "tests": [],
-      "reason": "Requires the selected parser/serializer and semantic contract, beyond individual term representation.",
+      "reason": "The requirement to announce a version before dependent syntax still lacks qualified executable parser/serializer evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "Version selection, admission, interpretation compatibility or announcement ordering constrains observable producer/consumer behavior. Keep this obligation counted; document the selected referencing syntax/semantic profile and any blocked proof separately."
     },
@@ -3239,7 +3239,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-XMLLiteral",
       "status": "gap",
       "tests": [],
-      "reason": "The RDF 1.2 XML interpreter does not implement this historical canonical mapping; canonical serialization must not be substituted for DOM value equality.",
+      "reason": "The existing RDF 1.2 DOM-value interpreter is not evidence for the RDF 1.1 historical canonical mapping. That separate mapping still lacks qualified executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The selected lexical-to-value, equality, normalization or rounding recipe is executable. Non-normative placement, an optional selection or an unresolved specification conflict leaves a counted blocked contract."
     },
@@ -3270,7 +3270,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-skolemization",
       "status": "gap",
       "tests": [],
-      "reason": "Requires semantic proof/tests under freshness assumptions; no unconditional graph equivalence or arbitrary witness replacement is claimed.",
+      "reason": "The conditional Skolem entailment postconditions still lack qualified semantic proof/tests under explicit freshness premises. No unconditional graph equivalence or witness replacement is claimed.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The optional replacement/recognition operation has executable identity, freshness-under-reservation, structure or entailment postconditions. Global namespace ownership is a visible external premise; it does not exclude the local algorithm or its guarantees."
     },
@@ -3279,7 +3279,7 @@
       "source": "https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-generalized-rdf",
       "status": "gap",
       "tests": [],
-      "reason": "Optional extension support must be explicitly selected and tested; it is not standard RDF conformance.",
+      "reason": "The optional generalized-graph contract remains counted. Existing value representations do not establish the complete graph-level contract; qualified executable evidence is still pending.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "An optional extension still specifies concrete position domains and graph/dataset behavior if provided. A complete selectable implementation can be tested; optionality does not hide its absence."
     },
@@ -3288,7 +3288,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-generalized-rdf",
       "status": "gap",
       "tests": [],
-      "reason": "Optional extension support must be explicitly selected and tested; it is not standard RDF conformance.",
+      "reason": "The optional generalized-graph contract remains counted. Existing value representations do not establish the complete graph-level contract; qualified executable evidence is still pending.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "An optional extension still specifies concrete position domains and graph/dataset behavior if provided. A complete selectable implementation can be tested; optionality does not hide its absence."
     },
@@ -3297,7 +3297,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-symmetric-rdf",
       "status": "gap",
       "tests": [],
-      "reason": "No selected symmetric graph contract has been verified across the shared crates.",
+      "reason": "The optional symmetric-graph contract remains counted; a selected shared implementation has not yet been qualified with executable evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "An optional extension still specifies concrete position domains and graph/dataset behavior if provided. A complete selectable implementation can be tested; optionality does not hide its absence."
     },
@@ -3306,7 +3306,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#sec-version-conneg",
       "status": "context",
       "tests": [],
-      "reason": "Requires an HTTP consumer/producer integration contract, not a value-level unit assertion.",
+      "reason": "The conditional HTTP server version-selection behavior still lacks qualified executable integration evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The described version/content-negotiation behavior is executable when the HTTP role is selected. Non-normative placement and absence of a current adapter do not turn the conditional behavior into an excluded world fact."
     },
@@ -3315,7 +3315,7 @@
       "source": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#sec-version-conneg",
       "status": "context",
       "tests": [],
-      "reason": "Requires an HTTP consumer/producer integration contract, not a value-level unit assertion.",
+      "reason": "The conditional HTTP client version-selection behavior still lacks qualified executable integration evidence.",
       "category": "IMPLEMENTABLE-CONTRACT",
       "category_reason": "The described version/content-negotiation behavior is executable when the HTTP role is selected. Non-normative placement and absence of a current adapter do not turn the conditional behavior into an excluded world fact."
     }
