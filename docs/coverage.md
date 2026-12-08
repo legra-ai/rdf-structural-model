@@ -7,7 +7,7 @@ nav_order: 5
 
 The reference baseline is [RDF 1.2 Concepts, Candidate Recommendation Draft, 16 November 2026](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/). Representation of a concept does not establish complete syntax, semantics or implementation conformance.
 
-The implementation target spans the shared RDF crates: every inventory entry needs an owning component and executable requirement-linked Rust tests. The table below remains the contribution of this structural crate only. External source inspection, a test being listed, or a documented precondition does not prove a requirement passed. The inventory includes conditional and informative contracts explicitly; it is not a W3C conformance certificate.
+The implementation target spans the shared RDF crates: every implementable contract needs an owning component and executable requirement-linked Rust tests; guidance and declarations remain visible separately. The table below remains the contribution of this structural crate only. External source inspection, a test being listed, or a documented precondition does not prove a requirement passed. The inventory includes conditional and informative contracts explicitly; it is not a W3C conformance certificate.
 
 See [executed shared-crate requirement coverage](../specification-evidence/README.md) for the combined evidence across owning crates. The structural-only table below reports this crate’s contribution.
 
