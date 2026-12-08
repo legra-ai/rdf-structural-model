@@ -110,15 +110,20 @@ def validate_responsibilities(rows, responsibilities):
 def breadth_summary(rows):
     lines = [
         "## Specification breadth", "",
-        "This counts implemented entries against **all entries in our RDF Concepts inventory**, including intentional omissions. It does not measure Rust test coverage or the whole RDF specification family.", "",
-        "| Concepts revision | Implemented | Known limitations | Not implemented here | Inventory total | Implemented share |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "This is this crate's contribution to the reviewed executable-contract inventory. Guidance and umbrella declarations remain visible separately. It is not source-code coverage or exhaustive W3C certification.", "",
+        "| Concepts revision | Implemented | Known limitations | Not implemented here | Contract total | Implemented share | Other visible entries | Inventory total |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for revision in REVISIONS:
-        counts = collections.Counter(row["status"] for row in rows if row["revision"] == revision)
-        total = sum(counts.values())
-        lines.append(f"| {revision} | {counts['unit']} | {counts['boundary']} | {counts['outside']} | {total} | {100 * counts['unit'] / total:.1f}% |")
-    lines += ["", "The denominator is a curated, unweighted clause inventory, not an exhaustive measure of every sentence or transitive RFC/XSD obligation. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision; graph and document contracts are also separated into their stated obligations. Informative guidance, conditional contracts and conformance definitions remain explicitly labelled rather than treated as mandatory algorithms. These percentages are a transparent inventory indicator, not a W3C score or proof of full conformance. A known limitation is not counted as implemented merely because its rejection is tested.", ""]
+        visible = [row for row in rows if row["revision"] == revision]
+        contracts = [row for row in visible if row["category"] == "IMPLEMENTABLE-CONTRACT"]
+        counts = collections.Counter(row["status"] for row in contracts)
+        total = len(contracts)
+        percentage = f"{100 * counts['unit'] / total:.1f}%" if total else "N/A"
+        lines.append(f"| {revision} | {counts['unit']} | {counts['boundary']} | {counts['outside']} | {total} | {percentage} | {len(visible) - total} | {len(visible)} |")
+    categories = collections.Counter(row["category"] for row in rows)
+    lines += ["", f"All {len(rows)} reviewed entries remain visible: {categories['IMPLEMENTABLE-CONTRACT']} implementable contracts, {categories['GUIDANCE']} guidance items, {categories['DECLARATION']} declarations and {categories['EXTERNAL-OBLIGATION']} external obligations. Each row records its category and rationale in the [inventory](../tests/fixtures/concepts-requirements.json).", "",
+              "The denominator is curated and unweighted, not exhaustive of every sentence or transitive RFC/XSD obligation. Optional algorithms, conditional obligations, blocked or ambiguous contracts and unfinished implementations remain in the denominator. Refusal-only tests and documented provider preconditions do not establish an implemented positive algorithm. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision. Separate guidance and declaration tracking does not assert that those statements are unimportant or satisfied.", ""]
     return "\n".join(lines)
 
 
