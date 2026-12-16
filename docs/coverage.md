@@ -39,7 +39,8 @@ The denominator is curated and unweighted, not exhaustive of every sentence or t
 | Triple terms (§3.6) | Recursive object-position triple terms; decoding depth cap. | No concrete RDF-star syntax parser. |
 | Reification (§1.5) | Structural recognition/reconstruction using `rdf:reifies`. | No assertion of the reified triple. |
 | Graph comparison (§3.7) | Term equality and a documented structural total order. | No graph isomorphism or entailment comparison. |
-| Quads (§4.3) | Triple plus explicit default/IRI/blank-node graph position. | No dataset container, empty-named-graph declaration or dataset-level algorithms. |
+| Quads (§4.3) | Triple plus explicit default/IRI/blank-node graph position. | Does not declare graph existence independently of a triple. |
+| Dataset items (§4) | `DatasetItem` and `Rdf11DatasetItem` can declare empty named graphs independently of quads. | No dataset container or enforcement of graph-name uniqueness across declarations. |
 | Generalized RDF (§7.2) | Separate generalized values and checked conversion to standard positions. | Explicit nonstandard domain. |
 | Symmetric RDF (§7.1) | Representable in generalized values. | No dedicated symmetric type; invalid standard subjects are rejected. |
 

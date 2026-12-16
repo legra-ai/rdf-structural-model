@@ -13,6 +13,13 @@ SPEC.loader.exec_module(docs)
 
 
 class CoverageMetricTests(unittest.TestCase):
+    def test_coverage_summary_distinguishes_dataset_items_from_containers(self):
+        row = next(line for line in docs.COVERAGE_DOCUMENT.read_text().splitlines()
+                   if line.startswith("| Dataset items"))
+        self.assertIn("`DatasetItem`", row)
+        self.assertIn("empty named graphs", row)
+        self.assertIn("No dataset container", row)
+
     def test_guidance_is_visible_without_lowering_implementation_share(self):
         rows = [
             {"revision": revision, "status": status, "category": category}
