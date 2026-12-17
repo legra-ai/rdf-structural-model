@@ -69,7 +69,7 @@ def document(rows):
         "Every model requirement has at least one executable Rust `#[test]` with the same ID and exact specification URL in its doc comment. `scripts/test-requirement-coverage.py` checks the references against `cargo test --locked --lib -- --list`. It also keeps this page synchronized with the [machine-readable inventory](../tests/fixtures/concepts-requirements.json).", "",
         "A passing test is evidence for the stated assertion, not an exhaustive proof or W3C conformance claim. Known historical-profile differences are labelled **boundary**, not counted as implemented requirements. Graph relations, datatype evaluators and document/HTTP behavior are explicitly **outside** this individual-value library; their rows deliberately have no pretend passing tests. Non-normative sections are guidance, not normative requirements. Requirements inherited from RFC/Unicode/XSD are referenced through the Concepts clauses; this is not a separate exhaustive audit of those specifications.", "",
         "Run `cargo test --locked --lib` and `cargo test --locked --lib --all-features`. No runtime profile validator is introduced. Tests also run from the extracted published crate. See the [representation audit](representation-audit.md) for scope and the [coverage overview](coverage.md).", "",
-        "For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Outside is not a claim that another crate already implements the obligation.", "",
+        "For the percentage denominators, why a requirement is not implemented here, and which other crates or gaps own it, see [specification breadth and responsibility](specification-coverage.md). Each contract not implemented here names its owning crate or an explicit ecosystem gap; naming an owner is not a conformance claim for that crate.", "",
     ]
     groups = [("unit", "Model requirements with Rust unit tests"), ("boundary", "Known representation boundaries"), ("outside", "Contracts and context outside this value library")]
     for status, title in groups:
@@ -112,12 +112,46 @@ def validate_responsibilities(rows, responsibilities):
         raise ValueError("Every outside-model requirement needs exactly one responsibility assignment")
 
 
-def breadth_summary(rows):
+def is_unowned_contract(row):
+    return row["status"] == "outside" and row["category"] == "IMPLEMENTABLE-CONTRACT"
+
+
+def validate_ownership(rows, responsibilities):
+    """Every contract not implemented here names its owning crate or an explicit ecosystem gap."""
+    ownership = responsibilities.get("ownership", {})
+    reviewed = {source["repository"] for source in responsibilities["reviewed_sources"]}
+    required = {row["id"] for row in rows if is_unowned_contract(row)}
+    for identifier in sorted(required):
+        entry = ownership.get(identifier)
+        if entry is None:
+            raise ValueError(f"Not-implemented-here contract names no owner or ecosystem gap: {identifier}")
+        if set(entry) == {"crate", "component"}:
+            if entry["crate"] not in reviewed:
+                raise ValueError(f"Owner crate lacks a reviewed source revision: {identifier}: {entry['crate']}")
+            if not entry["component"].strip():
+                raise ValueError(f"Owner needs its implementing component: {identifier}")
+        elif set(entry) == {"ecosystem_gap"}:
+            if not entry["ecosystem_gap"].strip():
+                raise ValueError(f"Ecosystem gap needs its explanation: {identifier}")
+        else:
+            raise ValueError(f"Ownership needs exactly crate+component or ecosystem_gap: {identifier}")
+    extra = set(ownership) - required
+    if extra:
+        raise ValueError("Ownership assigned to entries implemented here or not contracts: " + ", ".join(sorted(extra)))
+
+
+def ownership_label(entry):
+    if "ecosystem_gap" in entry:
+        return "**ecosystem gap**: " + entry["ecosystem_gap"]
+    return f"`{entry['crate']}`: {entry['component']}"
+
+
+def breadth_summary(rows, ownership):
     lines = [
         "## Specification breadth", "",
         "This is this crate's contribution to the reviewed executable-contract inventory. Guidance and umbrella declarations remain visible separately. It is not source-code coverage or exhaustive W3C certification.", "",
-        "| Concepts revision | Implemented | Known limitations | Not implemented here | Contract total | Implemented share | Other visible entries | Inventory total |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Concepts revision | Implemented | Known limitations | Not implemented here | Owned elsewhere | Ecosystem gap | Contract total | Implemented share | Other visible entries | Inventory total |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for revision in REVISIONS:
         visible = [row for row in rows if row["revision"] == revision]
@@ -125,9 +159,12 @@ def breadth_summary(rows):
         counts = collections.Counter(row["status"] for row in contracts)
         total = len(contracts)
         percentage = f"{100 * counts['unit'] / total:.1f}%" if total else "N/A"
-        lines.append(f"| {revision} | {counts['unit']} | {counts['boundary']} | {counts['outside']} | {total} | {percentage} | {len(visible) - total} | {len(visible)} |")
+        outside = [ownership[row["id"]] for row in contracts if row["status"] == "outside"]
+        gaps = sum(1 for entry in outside if "ecosystem_gap" in entry)
+        lines.append(f"| {revision} | {counts['unit']} | {counts['boundary']} | {counts['outside']} | {len(outside) - gaps} | {gaps} | {total} | {percentage} | {len(visible) - total} | {len(visible)} |")
     categories = collections.Counter(row["category"] for row in rows)
     lines += ["", f"All {len(rows)} reviewed entries remain visible: {categories['IMPLEMENTABLE-CONTRACT']} implementable contracts, {categories['GUIDANCE']} guidance items, {categories['DECLARATION']} declarations and {categories['EXTERNAL-OBLIGATION']} external obligations. Each row records its category and rationale in the [inventory](../tests/fixtures/concepts-requirements.json).", "",
+              "Every contract not implemented here names either the legra-ai crate and component that implements it, checked against a pinned source revision, or an explicit ecosystem gap. Owned elsewhere is attribution, not a conformance result for that crate.", "",
               "The denominator is curated and unweighted, not exhaustive of every sentence or transitive RFC/XSD obligation. Optional algorithms, conditional obligations, blocked or ambiguous contracts and unfinished implementations remain in the denominator. Refusal-only tests and documented provider preconditions do not establish an implemented positive algorithm. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision. Separate guidance and declaration tracking does not assert that those statements are unimportant or satisfied.", ""]
     return "\n".join(lines)
 
@@ -140,7 +177,7 @@ def breadth_document(rows, responsibilities):
     lines = [
         "---", "title: Specification breadth and responsibility", "permalink: /specification-coverage/", "nav_order: 8", "---",
         "# Specification breadth and responsibility", "",
-        breadth_summary(rows),
+        breadth_summary(rows, responsibilities["ownership"]),
         "## What outside this crate means", "",
         "It means **not implemented by rdf-structural-model**, not unimportant, impossible to share, or automatically implemented elsewhere. The current crate represents individual values. Graph membership needs a collection/backend; datatype interpretation has value semantics distinct from term identity; document and HTTP behavior need input/output context. Combining crates still requires adapters, matching identity contracts and end-to-end tests.", "",
         "Value-level traversal, groundness, empty-graph declarations and explicit Skolem replacement are implemented here. Graph-wide queries and collection invariants still require the caller-owned relation. Skolem namespace ownership and global freshness remain external preconditions, distinct from the checked mapping.", "",
@@ -152,9 +189,15 @@ def breadth_document(rows, responsibilities):
     ]
     for group in responsibilities["groups"]:
         lines.append(f"| [{group['title']}](#{group_anchor(group)}) | {len(group['requirements'])} | {group['owner']} | {group['availability']} |")
+    ownership = responsibilities["ownership"]
+    per_crate = collections.Counter(entry["crate"] for entry in ownership.values() if "crate" in entry)
+    gaps = sorted(identifier for identifier, entry in ownership.items() if "ecosystem_gap" in entry)
+    lines += ["", "## Owners of contracts not implemented here", "", "| Owning crate | Contracts |", "| --- | ---: |"]
+    lines += [f"| `{crate}` | {count} |" for crate, count in sorted(per_crate.items())]
+    lines += [f"| Ecosystem gap | {len(gaps)} |", ""]
     by_id = {row["id"]: row for row in rows}
     for group in responsibilities["groups"]:
-        lines += ["", f"## {group['title']}", "", f"Status: **{group['availability']}**.", "", f"Owner/component: {group['owner']}", "", f"Why separate today: {group['why']}", "", f"Current support and gaps: {group['limits']}", "", "Inventory entries: " + ", ".join(f"[{identifier}]({by_id[identifier]['source']})" for identifier in group["requirements"]) + ".", "", "Evidence: " + "; ".join(f"[{entry['label']}]({entry['url']})" for entry in group["evidence"]) + "."]
+        lines += ["", f"## {group['title']}", "", f"Status: **{group['availability']}**.", "", f"Owner/component: {group['owner']}", "", f"Why separate today: {group['why']}", "", f"Current support and gaps: {group['limits']}", "", "Inventory entries:", ""] + [f"- [{identifier}]({by_id[identifier]['source']})" + (f" — {ownership_label(ownership[identifier])}" if identifier in ownership else "") for identifier in group["requirements"]] + ["", "Evidence: " + "; ".join(f"[{entry['label']}]({entry['url']})" for entry in group["evidence"]) + "."]
     lines += ["", "## Reviewed source revisions", ""]
     for source in responsibilities["reviewed_sources"]:
         lines.append(f"- [{source['repository']} at `{source['revision'][:12]}`]({source['url']})")
@@ -164,11 +207,11 @@ def breadth_document(rows, responsibilities):
     return "\n".join(lines)
 
 
-def coverage_with_summary(rows):
+def coverage_with_summary(rows, responsibilities):
     text = COVERAGE_DOCUMENT.read_text()
     start = "<!-- specification-breadth:start -->"
     end = "<!-- specification-breadth:end -->"
-    replacement = start + "\n" + breadth_summary(rows) + "\n[Why the remaining entries are not implemented here, existing crates, and gaps](specification-coverage.md).\n" + end
+    replacement = start + "\n" + breadth_summary(rows, responsibilities["ownership"]) + "\n[Why the remaining entries are not implemented here, existing crates, and gaps](specification-coverage.md).\n" + end
     if start not in text or end not in text:
         raise ValueError("Coverage overview needs its specification-breadth markers")
     before, remainder = text.split(start, 1)
@@ -187,7 +230,8 @@ def main():
     validate(rows, executable)
     responsibilities = json.loads(RESPONSIBILITIES.read_text())
     validate_responsibilities(rows, responsibilities)
-    expected = {DOCUMENT: document(rows), BREADTH_DOCUMENT: breadth_document(rows, responsibilities), COVERAGE_DOCUMENT: coverage_with_summary(rows)}
+    validate_ownership(rows, responsibilities)
+    expected = {DOCUMENT: document(rows), BREADTH_DOCUMENT: breadth_document(rows, responsibilities), COVERAGE_DOCUMENT: coverage_with_summary(rows, responsibilities)}
     for path, content in expected.items():
         if args.write:
             path.write_text(content)

@@ -27,15 +27,42 @@ class CoverageMetricTests(unittest.TestCase):
             for status, category in [("unit", "IMPLEMENTABLE-CONTRACT"),
                                      ("outside", "GUIDANCE")]
         ]
-        result = docs.breadth_summary(rows)
-        self.assertIn("| RDF 1.1 | 1 | 0 | 0 | 1 | 100.0% | 1 | 2 |", result)
+        result = docs.breadth_summary(rows, {})
+        self.assertIn("| RDF 1.1 | 1 | 0 | 0 | 0 | 0 | 1 | 100.0% | 1 | 2 |", result)
         self.assertIn("reviewed", result.lower())
         self.assertIn("not exhaustive", result.lower())
 
     def test_blocked_optional_contract_stays_in_denominator(self):
-        rows = [{"revision": revision, "status": "outside", "category": "IMPLEMENTABLE-CONTRACT"}
-                for revision in docs.REVISIONS]
-        self.assertIn("| RDF 1.2 | 0 | 0 | 1 | 1 | 0.0% | 0 | 1 |", docs.breadth_summary(rows))
+        rows = [{"id": revision, "revision": revision, "status": "outside",
+                 "category": "IMPLEMENTABLE-CONTRACT"} for revision in docs.REVISIONS]
+        ownership = {"RDF 1.1": {"crate": "x", "component": "y"},
+                     "RDF 1.2": {"ecosystem_gap": "none"}}
+        result = docs.breadth_summary(rows, ownership)
+        self.assertIn("| RDF 1.1 | 0 | 0 | 1 | 1 | 0 | 1 | 0.0% | 0 | 1 |", result)
+        self.assertIn("| RDF 1.2 | 0 | 0 | 1 | 0 | 1 | 1 | 0.0% | 0 | 1 |", result)
+
+    def test_not_implemented_contract_without_owner_or_gap_fails(self):
+        row = {"id": "X", "status": "outside", "category": "IMPLEMENTABLE-CONTRACT"}
+        reviewed = {"reviewed_sources": [{"repository": "xsd-datatypes"}]}
+        with self.assertRaisesRegex(ValueError, "names no owner or ecosystem gap"):
+            docs.validate_ownership([row], {**reviewed, "ownership": {}})
+        for bad in ({"crate": "unreviewed", "component": "T"}, {"crate": "xsd-datatypes"},
+                    {"ecosystem_gap": " "}, {"crate": "xsd-datatypes", "component": " "}):
+            with self.assertRaises(ValueError):
+                docs.validate_ownership([row], {**reviewed, "ownership": {"X": bad}})
+        docs.validate_ownership([row], {**reviewed, "ownership": {"X": {"ecosystem_gap": "None"}}})
+        docs.validate_ownership(
+            [row], {**reviewed, "ownership": {"X": {"crate": "xsd-datatypes", "component": "T"}}})
+
+    def test_ownership_is_not_assigned_to_entries_implemented_here(self):
+        row = {"id": "X", "status": "unit", "category": "IMPLEMENTABLE-CONTRACT"}
+        with self.assertRaisesRegex(ValueError, "implemented here"):
+            docs.validate_ownership([row], {"reviewed_sources": [],
+                                            "ownership": {"X": {"ecosystem_gap": "g"}}})
+
+    def test_every_published_not_implemented_contract_is_owned_or_a_gap(self):
+        rows = json.loads(docs.CATALOG.read_text())
+        docs.validate_ownership(rows, json.loads(docs.RESPONSIBILITIES.read_text()))
 
     def test_width_inventory_keeps_all_two_hundred_contracts(self):
         rows = json.loads(docs.CATALOG.read_text())

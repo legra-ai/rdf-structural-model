@@ -1,31 +1,46 @@
 {
-  "reviewed_on": "2026-11-30",
+  "reviewed_on": "2026-12-17",
   "evidence_level": "Pinned public source, documentation and test inspection; no downstream conformance suites rerun. This is not a joint ecosystem coverage score.",
   "reviewed_sources": [
     {
       "repository": "rdflib-turbo",
-      "revision": "c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f",
-      "url": "https://github.com/legra-ai/rdflib-turbo/tree/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f"
+      "revision": "e214426c648685e01513058d09c3ccd6ec1369af",
+      "url": "https://github.com/legra-ai/rdflib-turbo/tree/e214426c648685e01513058d09c3ccd6ec1369af"
     },
     {
       "repository": "rdf-reasoning",
-      "revision": "fffe711d070e25bcafa8146c5887ea5e0046ca98",
-      "url": "https://github.com/legra-ai/rdf-reasoning/tree/fffe711d070e25bcafa8146c5887ea5e0046ca98"
+      "revision": "0992833e9355ebdf73c4d054ecc33c280d7c96d0",
+      "url": "https://github.com/legra-ai/rdf-reasoning/tree/0992833e9355ebdf73c4d054ecc33c280d7c96d0"
     },
     {
       "repository": "inference-engine",
-      "revision": "20d91522a20657acba8113af2caa953ecf232c28",
-      "url": "https://github.com/legra-ai/inference-engine/tree/20d91522a20657acba8113af2caa953ecf232c28"
+      "revision": "870a59dc248a057fbef3a24410eb61140b4d9edd",
+      "url": "https://github.com/legra-ai/inference-engine/tree/870a59dc248a057fbef3a24410eb61140b4d9edd"
     },
     {
       "repository": "iri-rfc3987",
-      "revision": "f912a102e5658f5ed8d2ea59dcf650fd08885e18",
-      "url": "https://github.com/legra-ai/iri-rfc3987/tree/f912a102e5658f5ed8d2ea59dcf650fd08885e18"
+      "revision": "538eddb0122484df7d23baca13c51d530ba2f936",
+      "url": "https://github.com/legra-ai/iri-rfc3987/tree/538eddb0122484df7d23baca13c51d530ba2f936"
     },
     {
       "repository": "rdf-winnow",
-      "revision": "7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49",
-      "url": "https://github.com/legra-ai/rdf-winnow/tree/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49"
+      "revision": "d42cbbe9fdc85e790a7c1175530cf52c1d5b847f",
+      "url": "https://github.com/legra-ai/rdf-winnow/tree/d42cbbe9fdc85e790a7c1175530cf52c1d5b847f"
+    },
+    {
+      "repository": "xsd-datatypes",
+      "revision": "a49304417637a38c081168fb0ab652a07dfddf0e",
+      "url": "https://github.com/legra-ai/xsd-datatypes/tree/a49304417637a38c081168fb0ab652a07dfddf0e"
+    },
+    {
+      "repository": "rdf-line-codec",
+      "revision": "08c93dfd87046e3f4513ea4501efb00127068250",
+      "url": "https://github.com/legra-ai/rdf-line-codec/tree/08c93dfd87046e3f4513ea4501efb00127068250"
+    },
+    {
+      "repository": "rdf-turtle-codec",
+      "revision": "854daa30cb05355c334c8bde466fb5531959e181",
+      "url": "https://github.com/legra-ai/rdf-turtle-codec/tree/854daa30cb05355c334c8bde466fb5531959e181"
     }
   ],
   "groups": [
@@ -75,15 +90,15 @@
       "evidence": [
         {
           "label": "Graph/dataset API and limits",
-          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/README.md"
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/README.md"
         },
         {
           "label": "Graph creation and empty registration cases",
-          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py"
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/tests/test_dataset_graph_creation.py"
         },
         {
           "label": "Native Rust component and publish=false",
-          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/Cargo.toml"
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/Cargo.toml"
         }
       ]
     },
@@ -110,11 +125,15 @@
       "evidence": [
         {
           "label": "Canonicalization algorithm, identity modes and limits",
-          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/docs/adr/0080-native-rdfc-canonicalization.md"
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/docs/adr/0080-native-rdfc-canonicalization.md"
         },
         {
           "label": "Graph/dataset comparison cases",
-          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_compare.py"
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/tests/test_compare.py"
+        },
+        {
+          "label": "Triple-term relabelling in CanonicalForm",
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/src/canonical/form.rs"
         }
       ]
     },
@@ -210,22 +229,26 @@
         "RDF11-XSD-UNSUITABLE-TYPES",
         "RDF12-XSD-UNSUITABLE-TYPES"
       ],
-      "owner": "Shared semantics layer: rdf-reasoning primitives; execution/graph policy: inference-engine or another consumer.",
+      "owner": "xsd-datatypes: per-datatype lexical-to-value mappings and checked values; rdf-reasoning: `XsdDatatype` / `XsdInterpretation` dispatch and RDF datatype recognition; execution/graph policy: inference-engine or another consumer.",
       "availability": "partial",
       "why": "Datatype value equality and lexical-to-value conversion are different from exact RDF term identity. Rejecting ill-typed lexical payloads in Literal would discard structurally valid terms. Shared semantic primitives already have a separate home.",
-      "limits": "rdf-reasoning provides default RDF 1.2 datatype recognition/lexical validity and selected numeric interpretation, membership and float/double rounding. This is not every XSD datatype, every facet or complete datatype entailment. inference-engine executes selected contracts and explicitly limits its alpha admission; linking the two does not prove full RDF conformance.",
+      "limits": "xsd-datatypes implements lexical-to-value mappings for all 39 RDF-compatible XSD datatypes; rdf-reasoning re-exports them and dispatches by exact datatype IRI. Neither selects an RDF recognition map for a caller or proves datatype entailment; inference-engine executes selected contracts and explicitly limits its alpha admission. Linking these crates does not prove full RDF conformance.",
       "evidence": [
         {
           "label": "Default datatype boundary",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/docs/decisions/0016-rdf12-default-datatypes.md"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/docs/decisions/0016-rdf12-default-datatypes.md"
         },
         {
           "label": "Integer/decimal and floating lexical support",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/README.md#integer-and-decimal-literal-interpretation"
         },
         {
           "label": "Executor scope",
-          "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/alpha-scope.md"
+          "url": "https://github.com/legra-ai/inference-engine/blob/870a59dc248a057fbef3a24410eb61140b4d9edd/docs/alpha-scope.md"
+        },
+        {
+          "label": "xsd-datatypes coverage of the 39 lexical-to-value mappings",
+          "url": "https://github.com/legra-ai/xsd-datatypes/blob/a49304417637a38c081168fb0ab652a07dfddf0e/docs/coverage.md"
         }
       ]
     },
@@ -243,11 +266,11 @@
       "evidence": [
         {
           "label": "Typed lexical errors and adapter responsibilities",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/fffe711d070e25bcafa8146c5887ea5e0046ca98/README.md#integer-and-decimal-literal-interpretation"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/README.md#integer-and-decimal-literal-interpretation"
         },
         {
           "label": "Execution and conformance limits",
-          "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/docs/conformance.md"
+          "url": "https://github.com/legra-ai/inference-engine/blob/870a59dc248a057fbef3a24410eb61140b4d9edd/docs/conformance.md"
         }
       ]
     },
@@ -260,18 +283,22 @@
         "RDF12-HTML-VALUES",
         "RDF11-XML-CANONICAL-MAPPING"
       ],
-      "owner": "Shared datatype-semantics layer; RDF 1.1 XML and RDF 1.1/1.2 HTML mappings remain gaps.",
+      "owner": "rdf-reasoning `Rdf11XmlCanonicalForm` owns the historical XMLLiteral canonical mapping; RDF 1.1 XML values and RDF 1.1/1.2 HTML values remain ecosystem gaps.",
       "availability": "gap",
       "why": "DOM fragment interpretation, normalization and node equality are semantic operations beyond retaining literal lexical bytes. They must remain distinct from term identity.",
-      "limits": "Released rdf-reasoning 2.17.14 supplies the separate RDF 1.2 XML 1.1 mapping. It does not establish the historical RDF 1.1 XML 1.0/DOM4 mapping or HTML no-context fragment parsing. A parser alone does not establish DOM equality, normalization and the selected specification contract.",
+      "limits": "rdf-reasoning supplies `Rdf11XmlCanonicalForm` (XML 1.0 exclusive canonicalization with comments) and the separate RDF 1.2 XML 1.1 mapping. Canonical bytes are not RDF 1.1 DOM value identity, and no crate parses HTML no-context fragments. A parser alone does not establish DOM equality, normalization and the selected specification contract.",
       "evidence": [
         {
           "label": "Reviewed shared semantic release",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/README.md"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/README.md"
         },
         {
           "label": "RDF 1.2 additional datatype definitions",
           "url": "https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/#section-additional-datatypes"
+        },
+        {
+          "label": "Rdf11XmlCanonicalForm",
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/src/rdf_xml/canonical.rs"
         }
       ]
     },
@@ -281,26 +308,26 @@
       "requirements": [
         "RDF12-XML-VALUES"
       ],
-      "owner": "rdf-reasoning 2.17.14, RdfXmlLiteralValue.",
+      "owner": "rdf-reasoning, RdfXmlLiteralValue.",
       "availability": "available",
       "why": "DOM fragment interpretation, normalization and node equality are semantic operations beyond retaining literal lexical bytes. They must remain distinct from term identity.",
       "limits": "The released mapping checks self-contained XML 1.1 content and namespace constraints, normalizes exclusive Text nodes and compares DOM node structure. It retains namespace declarations, element prefixes and CDATA boundaries; attribute order and attribute prefixes do not affect equality. Checked lexical-string Serde reinterprets values on decode. Limits are 1 MiB, 64 child edges and 65,536 retained nodes/attributes; resource refusal is distinct from invalid lexical input. This explicit interpreter does not add a default datatype map, preset or engine capability, and does not claim historical RDF 1.1 XML semantics.",
       "evidence": [
         {
           "label": "Published semantic implementation",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/ed2b46f0a86220e2c6c91ebb0ac89fc03b2208d8/src/rdf_xml/mod.rs"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/src/rdf_xml/mod.rs"
         },
         {
           "label": "Requirement-linked Rust unit tests",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/ed2b46f0a86220e2c6c91ebb0ac89fc03b2208d8/src/rdf_xml/tests.rs"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/src/rdf_xml/tests.rs"
         },
         {
           "label": "Exact interpretation contract",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/ed2b46f0a86220e2c6c91ebb0ac89fc03b2208d8/docs/decisions/0026-rdf12-xml-literal-values.md"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/docs/decisions/0026-rdf12-xml-literal-values.md"
         },
         {
           "label": "Published registry release",
-          "url": "https://crates.io/crates/rdf-reasoning/2.17.14"
+          "url": "https://crates.io/crates/rdf-reasoning/2.23.15"
         }
       ]
     },
@@ -311,26 +338,26 @@
         "RDF12-JSON-VALUES",
         "RDF12-JSON-NUMBER-ROUNDING"
       ],
-      "owner": "rdf-reasoning 2.17.11, RdfJsonValue.",
+      "owner": "rdf-reasoning, RdfJsonValue.",
       "availability": "available",
       "why": "JSON lexical-to-value interpretation has semantic equality distinct from exact RDF literal term identity. This structural crate retains lexical bytes; the semantic crate interprets them explicitly.",
       "limits": "The released mapping checks RFC8259/I-JSON, rejects decoded duplicate names and forbidden characters, compares unordered object maps and ordered lists, and converts numbers directly to binary64 with signed zero, rounding and overflow to infinity. Checked JSON/Postcard transport retains original lexical spelling. Explicit per-literal limits are 1 MiB, 32 child edges and 65,536 values; resource refusal is not ill-typedness. This does not expand a default datatype map, preset or engine capability, and no combined RDF conformance score is claimed.",
       "evidence": [
         {
           "label": "Published semantic implementation",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/src/rdf_json.rs"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/src/rdf_json.rs"
         },
         {
           "label": "Requirement-linked Rust unit tests",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/src/rdf_json_tests.rs"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/src/rdf_json_tests.rs"
         },
         {
           "label": "Exact interpretation contract",
-          "url": "https://github.com/legra-ai/rdf-reasoning/blob/38d6aa6ec6b72659063d3ab106f297763e44fec7/docs/decisions/0025-rdf-json-values.md"
+          "url": "https://github.com/legra-ai/rdf-reasoning/blob/0992833e9355ebdf73c4d054ecc33c280d7c96d0/docs/decisions/0025-rdf-json-values.md"
         },
         {
           "label": "Published registry release",
-          "url": "https://crates.io/crates/rdf-reasoning/2.17.11"
+          "url": "https://crates.io/crates/rdf-reasoning/2.23.15"
         }
       ]
     },
@@ -349,7 +376,7 @@
       "evidence": [
         {
           "label": "Limited graph-ID policy evidence",
-          "url": "https://github.com/legra-ai/rdflib-turbo/blob/c4c9e0442fc6042dcbd67d3a78e9ece1789fb26f/tests/test_dataset_graph_creation.py"
+          "url": "https://github.com/legra-ai/rdflib-turbo/blob/e214426c648685e01513058d09c3ccd6ec1369af/tests/test_dataset_graph_creation.py"
         }
       ]
     },
@@ -381,14 +408,22 @@
         "RDF12-HTTP-VERSION-SERVER",
         "RDF12-HTTP-VERSION-CLIENT"
       ],
-      "owner": "Format-specific parser/serializer and HTTP adapter. rdf-winnow supplies lexical primitives, not complete document/version handling.",
+      "owner": "rdf-line-codec `VersionAnnouncement` / `RdfVersion` and rdf-turtle-codec version announcement; version-dependent semantics and HTTP negotiation remain ecosystem gaps.",
       "availability": "gap",
       "why": "A term does not know whether it arrived in Turtle, N-Triples or an HTTP response. Version directives and headers must be interpreted at the document/transport boundary.",
-      "limits": "No complete standalone public RDF version-negotiation implementation was verified. Do not confuse JSON-LD parser version options with RDF 1.1/1.2 version labels.",
+      "limits": "The codecs recognize the 1.1, 1.2-basic and 1.2 labels and writers announce the version before the first item; the announcement is a hint and the caller still selects the grammar. No published crate selects RDF Semantics by label or negotiates RDF versions over HTTP. Do not confuse JSON-LD parser version options with RDF 1.1/1.2 version labels.",
       "evidence": [
         {
           "label": "Lexical-only parser scope",
-          "url": "https://github.com/legra-ai/rdf-winnow/blob/7388f1ac7fdcbcfce82bc9e7f00ebfae89a95b49/README.md"
+          "url": "https://github.com/legra-ai/rdf-winnow/blob/d42cbbe9fdc85e790a7c1175530cf52c1d5b847f/README.md"
+        },
+        {
+          "label": "Line codec version labels",
+          "url": "https://github.com/legra-ai/rdf-line-codec/blob/08c93dfd87046e3f4513ea4501efb00127068250/src/syntax.rs"
+        },
+        {
+          "label": "Turtle writer version announcement",
+          "url": "https://github.com/legra-ai/rdf-turtle-codec/blob/854daa30cb05355c334c8bde466fb5531959e181/src/write.rs"
         }
       ]
     },
@@ -408,7 +443,7 @@
       "evidence": [
         {
           "label": "Reference resolution API",
-          "url": "https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md#resolving-references"
+          "url": "https://github.com/legra-ai/iri-rfc3987/blob/538eddb0122484df7d23baca13c51d530ba2f936/README.md#resolving-references"
         }
       ]
     },
@@ -418,14 +453,14 @@
       "requirements": [
         "RDF12-IRI-SCHEMES"
       ],
-      "owner": "Scheme-aware input adapters; no single all-scheme validator was verified.",
+      "owner": "Scheme-aware input adapters; no single all-scheme validator was verified (ecosystem gap).",
       "availability": "consumer",
       "why": "Generic RFC syntax and resolution are reusable. Rules for HTTP, DID and arbitrary other schemes have different authorities and policies.",
       "limits": "iri-rfc3987 does not claim to enforce every scheme specification. A parsed Iri alone is not proof of those additional requirements.",
       "evidence": [
         {
           "label": "Generic parsing and resolution scope",
-          "url": "https://github.com/legra-ai/iri-rfc3987/blob/f912a102e5658f5ed8d2ea59dcf650fd08885e18/README.md"
+          "url": "https://github.com/legra-ai/iri-rfc3987/blob/538eddb0122484df7d23baca13c51d530ba2f936/README.md"
         }
       ]
     },
@@ -436,14 +471,14 @@
         "RDF12-GRAPH-TERM-OCCURRENCE",
         "RDF12-GRAPH-GROUNDNESS"
       ],
-      "owner": "Graph/analysis layer over caller-owned triples.",
+      "owner": "Graph/analysis layer over caller-owned triples; no published crate implements these graph-level helpers yet (ecosystem gap).",
       "availability": "consumer",
       "why": "Term and Triple provide walk, contains and is_ground. Graph-wide answers additionally require the consumer-owned assertion relation.",
       "limits": "The model does not store a graph or scan a backend. Opaque extension groundness fails explicitly rather than assuming application semantics.",
       "evidence": [
         {
           "label": "Workflow-specific nested-term traversal",
-          "url": "https://github.com/legra-ai/inference-engine/blob/20d91522a20657acba8113af2caa953ecf232c28/src/reasoning/target/grounding.rs"
+          "url": "https://github.com/legra-ai/inference-engine/blob/870a59dc248a057fbef3a24410eb61140b4d9edd/src/reasoning/target/grounding.rs"
         }
       ]
     },
@@ -455,7 +490,7 @@
         "RDF12-GENERALIZED-GRAPHS",
         "RDF12-SYMMETRIC-GRAPHS"
       ],
-      "owner": "Explicit optional graph/API contracts in shared crates and their consumers.",
+      "owner": "rdflib-turbo holds generalized datasets through its vendored oxrdf `GeneralizedDataset`; symmetric RDF remains an ecosystem gap.",
       "availability": "gap",
       "why": "These informative extensions are separate from standard RDF statement positions.",
       "limits": "Representing generalized terms does not establish graph membership or a complete selected extension contract.",
@@ -522,5 +557,528 @@
         }
       ]
     }
-  ]
+  ],
+  "ownership": {
+    "RDF11-DATASET-DEFAULT": {
+      "crate": "rdflib-turbo",
+      "component": "native `DatasetState`; Python `Dataset.default_graph` (`python/rdflib_turbo/graph.py`)"
+    },
+    "RDF11-DATASET-GRAPH-FALLBACK": {
+      "crate": "rdflib-turbo",
+      "component": "Python `Dataset.default_graph` (`python/rdflib_turbo/graph.py`)"
+    },
+    "RDF11-DATASET-ISOMORPHISM": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` with `CanonicalScope` over named graphs (`src/canonical`)"
+    },
+    "RDF11-DATASET-UNIQUE-NAMES": {
+      "crate": "rdflib-turbo",
+      "component": "native `DatasetState` graph-name registration (`src/dataset_state.rs`)"
+    },
+    "RDF11-DATATYPE-DEFINITION": {
+      "crate": "rdf-reasoning",
+      "component": "`XsdDatatype` / `XsdInterpretation` dispatch over the 39 XSD datatypes (`src/xsd_dispatch`)"
+    },
+    "RDF11-GENERALIZED-GRAPHS": {
+      "crate": "rdflib-turbo",
+      "component": "vendored oxrdf `GeneralizedDataset` held by `DatasetState` (`src/dataset_generalized_tests.rs`)"
+    },
+    "RDF11-GRAPH-NODES": {
+      "crate": "rdflib-turbo",
+      "component": "Python `subjects` / `objects` reads (`python/rdflib_turbo/_reads.py`)"
+    },
+    "RDF11-GRAPH-SET": {
+      "crate": "rdflib-turbo",
+      "component": "native `NativeDataset` / `DatasetState` (`src/native_dataset.rs`, `src/dataset_state.rs`)"
+    },
+    "RDF11-HTML-VALUES": {
+      "ecosystem_gap": "No crate implements rdf:HTML DOM fragment parsing and value equality."
+    },
+    "RDF11-IRI-RESOLUTION": {
+      "crate": "iri-rfc3987",
+      "component": "`IriRef::resolve_against` (`src/imp/iri_ref.rs`)"
+    },
+    "RDF11-IRI-TO-URI": {
+      "crate": "iri-rfc3987",
+      "component": "`Iri::to_uri` / `IriRef::to_uri_reference` (`src/uri_mapping.rs`)"
+    },
+    "RDF11-ISOMORPHISM-BIJECTIVE": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF11-ISOMORPHISM-BLANKS": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF11-ISOMORPHISM-FIXED-TERMS": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF11-ISOMORPHISM-GRAPH-EQUIVALENCE": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF11-LITERAL-VALUE": {
+      "crate": "rdf-reasoning",
+      "component": "`XsdInterpretation` / `XsdValue` (`src/xsd_dispatch`); `LITERAL_VALUE_RELATION` (`src/literal.rs`)"
+    },
+    "RDF11-SKOLEM-FRESH": {
+      "ecosystem_gap": "No crate reserves a Skolem namespace or guarantees global freshness; rdf-structural-model `Skolemizer` replaces labels under a caller-owned namespace only."
+    },
+    "RDF11-XML-CANONICAL-MAPPING": {
+      "crate": "rdf-reasoning",
+      "component": "`Rdf11XmlCanonicalForm` exclusive XML 1.0 canonicalization with comments (`src/rdf_xml/canonical.rs`)"
+    },
+    "RDF11-XML-VALUES": {
+      "ecosystem_gap": "No crate implements the RDF 1.1 XML 1.0 DOM value space and node equality; rdf-reasoning `RdfXmlLiteralValue` is RDF 1.2 XML 1.1 and `Rdf11XmlCanonicalForm` compares canonical bytes, not DOM identity."
+    },
+    "RDF11-XSD-IRI-MEANING": {
+      "crate": "rdf-reasoning",
+      "component": "`XsdDatatype` exact full-IRI selection (`src/xsd_dispatch/selector.rs`)"
+    },
+    "RDF11-XSD-NCName": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::NcName` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-NMTOKEN": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::NmToken` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-Name": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::Name` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-anyURI": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdAnyUriValue` (`src/xsd_any_uri.rs`)"
+    },
+    "RDF11-XSD-base64Binary": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdBase64BinaryValue` (`src/xsd_binary.rs`)"
+    },
+    "RDF11-XSD-boolean": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdBooleanValue` (`src/xsd_boolean.rs`)"
+    },
+    "RDF11-XSD-byte": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Byte` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-date": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::Date` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-dateTime": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::DateTime` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-dateTimeStamp": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::DateTimeStamp` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-dayTimeDuration": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdDurationDatatype::DayTimeDuration` / `XsdDurationValue` (`src/xsd_duration.rs`)"
+    },
+    "RDF11-XSD-decimal": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Decimal` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-double": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Double` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-duration": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdDurationDatatype::Duration` / `XsdDurationValue` (`src/xsd_duration.rs`)"
+    },
+    "RDF11-XSD-float": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Float` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-gDay": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GDay` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-gMonth": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GMonth` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-gMonthDay": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GMonthDay` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-gYear": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GYear` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-gYearMonth": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GYearMonth` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-hexBinary": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdHexBinaryValue` (`src/xsd_binary.rs`)"
+    },
+    "RDF11-XSD-int": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Int` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-integer": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Integer` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-language": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::Language` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-long": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Long` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-negativeInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::NegativeInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-nonNegativeInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::NonNegativeInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-nonPositiveInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::NonPositiveInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-normalizedString": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::NormalizedString` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-positiveInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::PositiveInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-short": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Short` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-string": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::String` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-time": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::Time` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF11-XSD-token": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::Token` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF11-XSD-unsignedByte": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedByte` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-unsignedInt": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedInt` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-unsignedLong": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedLong` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-unsignedShort": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedShort` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF11-XSD-yearMonthDuration": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdDurationDatatype::YearMonthDuration` / `XsdDurationValue` (`src/xsd_duration.rs`)"
+    },
+    "RDF12-CONFORMANCE-BASIC": {
+      "ecosystem_gap": "No crate certifies Basic conformance; rdflib-turbo ADR 0085 profiles are accepted but not yet executable."
+    },
+    "RDF12-CONFORMANCE-FULL": {
+      "ecosystem_gap": "No crate certifies Full conformance; rdflib-turbo ADR 0085 profiles are accepted but not yet executable."
+    },
+    "RDF12-DATASET-DEFAULT": {
+      "crate": "rdflib-turbo",
+      "component": "native `DatasetState`; Python `Dataset.default_graph` (`python/rdflib_turbo/graph.py`)"
+    },
+    "RDF12-DATASET-GRAPH-FALLBACK": {
+      "crate": "rdflib-turbo",
+      "component": "Python `Dataset.default_graph` (`python/rdflib_turbo/graph.py`)"
+    },
+    "RDF12-DATASET-ISOMORPHISM": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` with `CanonicalScope` over named graphs (`src/canonical`)"
+    },
+    "RDF12-DATASET-UNIQUE-NAMES": {
+      "crate": "rdflib-turbo",
+      "component": "native `DatasetState` graph-name registration (`src/dataset_state.rs`)"
+    },
+    "RDF12-DATATYPE-DEFINITION": {
+      "crate": "rdf-reasoning",
+      "component": "`XsdDatatype` / `XsdInterpretation` dispatch over the 39 XSD datatypes (`src/xsd_dispatch`)"
+    },
+    "RDF12-DOUBLE-ROUNDING": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Float` / `Double` target-width roundTiesToEven conversion (`src/numeric/floating.rs`)"
+    },
+    "RDF12-GENERALIZED-GRAPHS": {
+      "crate": "rdflib-turbo",
+      "component": "vendored oxrdf `GeneralizedDataset` held by `DatasetState` (`src/dataset_generalized_tests.rs`)"
+    },
+    "RDF12-GRAPH-GROUNDNESS": {
+      "ecosystem_gap": "No crate exposes graph groundness over a graph collection."
+    },
+    "RDF12-GRAPH-NODES": {
+      "crate": "rdflib-turbo",
+      "component": "Python `subjects` / `objects` reads (`python/rdflib_turbo/_reads.py`)"
+    },
+    "RDF12-GRAPH-SET": {
+      "crate": "rdflib-turbo",
+      "component": "native `NativeDataset` / `DatasetState` (`src/native_dataset.rs`, `src/dataset_state.rs`)"
+    },
+    "RDF12-GRAPH-TERM-OCCURRENCE": {
+      "ecosystem_gap": "No graph-level occurrence query that descends into triple terms was found; rdflib-turbo pattern reads match top-level positions only."
+    },
+    "RDF12-HTML-VALUES": {
+      "ecosystem_gap": "No crate implements rdf:HTML DOM fragment parsing and value equality."
+    },
+    "RDF12-HTTP-VERSION-CLIENT": {
+      "ecosystem_gap": "No published crate negotiates RDF versions over HTTP."
+    },
+    "RDF12-HTTP-VERSION-SERVER": {
+      "ecosystem_gap": "No published crate negotiates RDF versions over HTTP."
+    },
+    "RDF12-IRI-RESOLUTION": {
+      "crate": "iri-rfc3987",
+      "component": "`IriRef::resolve_against` (`src/imp/iri_ref.rs`)"
+    },
+    "RDF12-IRI-SCHEMES": {
+      "ecosystem_gap": "No crate validates scheme-specific IRI requirements; iri-rfc3987 explicitly excludes them."
+    },
+    "RDF12-IRI-TO-URI": {
+      "crate": "iri-rfc3987",
+      "component": "`Iri::to_uri` / `IriRef::to_uri_reference` (`src/uri_mapping.rs`)"
+    },
+    "RDF12-ISOMORPHISM-BIJECTIVE": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF12-ISOMORPHISM-BLANKS": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF12-ISOMORPHISM-FIXED-TERMS": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF12-ISOMORPHISM-GRAPH-EQUIVALENCE": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` RDFC-1.0 labelling and isomorphism (`src/canonical`)"
+    },
+    "RDF12-ISOMORPHISM-TRIPLE-TERMS": {
+      "crate": "rdflib-turbo",
+      "component": "`canonical::CanonicalForm` relabels blank nodes nested in triple terms (`src/canonical/form.rs`)"
+    },
+    "RDF12-JSON-NUMBER-ROUNDING": {
+      "crate": "rdf-reasoning",
+      "component": "`RdfJsonValue` direct binary64 number conversion (`src/rdf_json.rs`)"
+    },
+    "RDF12-JSON-VALUES": {
+      "crate": "rdf-reasoning",
+      "component": "`RdfJsonValue` (`src/rdf_json.rs`)"
+    },
+    "RDF12-LITERAL-VALUE": {
+      "crate": "rdf-reasoning",
+      "component": "`XsdInterpretation` / `XsdValue` (`src/xsd_dispatch`); `LITERAL_VALUE_RELATION` (`src/literal.rs`)"
+    },
+    "RDF12-SKOLEM-ENTAILMENT": {
+      "ecosystem_gap": "No crate establishes the Skolemization entailment guarantee; rdf-reasoning and inference-engine explicitly refuse Skolem substitution."
+    },
+    "RDF12-SKOLEM-FRESH": {
+      "ecosystem_gap": "No crate reserves a Skolem namespace or guarantees global freshness; rdf-structural-model `Skolemizer` replaces labels under a caller-owned namespace only."
+    },
+    "RDF12-SYMMETRIC-GRAPHS": {
+      "ecosystem_gap": "No crate implements the optional symmetric RDF statement positions."
+    },
+    "RDF12-VERSION-EARLY": {
+      "crate": "rdf-turtle-codec",
+      "component": "Turtle/TriG writer announces the version before the first item (`src/write.rs`); rdf-line-codec `stage_version_announcement`"
+    },
+    "RDF12-VERSION-LABELS": {
+      "crate": "rdf-line-codec",
+      "component": "`VersionAnnouncement::{V11, V12Basic, V12}` recognition with `RdfVersion` grammar selection (`src/syntax.rs`); rdf-turtle-codec reads the same labels (`src/read/names.rs`)"
+    },
+    "RDF12-VERSION-SEMANTICS": {
+      "ecosystem_gap": "No crate selects RDF 1.1 versus RDF 1.2 Semantics by version label; rdf-reasoning presets target RDF 1.2 only."
+    },
+    "RDF12-VERSION-SUBSET": {
+      "crate": "rdf-line-codec",
+      "component": "`RdfVersion::V12` grammar admits RDF 1.1 records (`src/syntax.rs`)"
+    },
+    "RDF12-XML-VALUES": {
+      "crate": "rdf-reasoning",
+      "component": "`RdfXmlLiteralValue` (`src/rdf_xml`)"
+    },
+    "RDF12-XSD-IRI-MEANING": {
+      "crate": "rdf-reasoning",
+      "component": "`XsdDatatype` exact full-IRI selection (`src/xsd_dispatch/selector.rs`)"
+    },
+    "RDF12-XSD-NCName": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::NcName` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-NMTOKEN": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::NmToken` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-Name": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::Name` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-anyURI": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdAnyUriValue` (`src/xsd_any_uri.rs`)"
+    },
+    "RDF12-XSD-base64Binary": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdBase64BinaryValue` (`src/xsd_binary.rs`)"
+    },
+    "RDF12-XSD-boolean": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdBooleanValue` (`src/xsd_boolean.rs`)"
+    },
+    "RDF12-XSD-byte": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Byte` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-date": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::Date` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-dateTime": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::DateTime` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-dateTimeStamp": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::DateTimeStamp` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-dayTimeDuration": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdDurationDatatype::DayTimeDuration` / `XsdDurationValue` (`src/xsd_duration.rs`)"
+    },
+    "RDF12-XSD-decimal": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Decimal` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-double": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Double` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-duration": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdDurationDatatype::Duration` / `XsdDurationValue` (`src/xsd_duration.rs`)"
+    },
+    "RDF12-XSD-float": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Float` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-gDay": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GDay` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-gMonth": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GMonth` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-gMonthDay": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GMonthDay` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-gYear": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GYear` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-gYearMonth": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::GYearMonth` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-hexBinary": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdHexBinaryValue` (`src/xsd_binary.rs`)"
+    },
+    "RDF12-XSD-int": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Int` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-integer": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Integer` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-language": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::Language` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-long": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Long` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-negativeInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::NegativeInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-nonNegativeInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::NonNegativeInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-nonPositiveInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::NonPositiveInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-normalizedString": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::NormalizedString` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-positiveInteger": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::PositiveInteger` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-short": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::Short` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-string": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::String` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-time": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdCalendarDatatype::Time` / `XsdCalendarValue` (`src/xsd_calendar`)"
+    },
+    "RDF12-XSD-token": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdStringDatatype::Token` / `XsdStringValue` (`src/xsd_string.rs`)"
+    },
+    "RDF12-XSD-unsignedByte": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedByte` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-unsignedInt": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedInt` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-unsignedLong": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedLong` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-unsignedShort": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdNumericDatatype::UnsignedShort` / `XsdNumericValue` (`src/numeric`)"
+    },
+    "RDF12-XSD-yearMonthDuration": {
+      "crate": "xsd-datatypes",
+      "component": "`XsdDurationDatatype::YearMonthDuration` / `XsdDurationValue` (`src/xsd_duration.rs`)"
+    }
+  }
 }

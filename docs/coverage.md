@@ -16,12 +16,14 @@ See [executed shared-crate requirement coverage](../specification-evidence/READM
 
 This is this crate's contribution to the reviewed executable-contract inventory. Guidance and umbrella declarations remain visible separately. It is not source-code coverage or exhaustive W3C certification.
 
-| Concepts revision | Implemented | Known limitations | Not implemented here | Contract total | Implemented share | Other visible entries | Inventory total |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| RDF 1.1 | 27 | 0 | 59 | 86 | 31.4% | 12 | 98 |
-| RDF 1.2 | 39 | 0 | 75 | 114 | 34.2% | 11 | 125 |
+| Concepts revision | Implemented | Known limitations | Not implemented here | Owned elsewhere | Ecosystem gap | Contract total | Implemented share | Other visible entries | Inventory total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| RDF 1.1 | 27 | 0 | 59 | 56 | 3 | 86 | 31.4% | 12 | 98 |
+| RDF 1.2 | 39 | 0 | 75 | 63 | 12 | 114 | 34.2% | 11 | 125 |
 
 All 223 reviewed entries remain visible: 200 implementable contracts, 11 guidance items, 10 declarations and 2 external obligations. Each row records its category and rationale in the [inventory](../tests/fixtures/concepts-requirements.json).
+
+Every contract not implemented here names either the legra-ai crate and component that implements it, checked against a pinned source revision, or an explicit ecosystem gap. Owned elsewhere is attribution, not a conformance result for that crate.
 
 The denominator is curated and unweighted, not exhaustive of every sentence or transitive RFC/XSD obligation. Optional algorithms, conditional obligations, blocked or ambiguous contracts and unfinished implementations remain in the denominator. Refusal-only tests and documented provider preconditions do not establish an implemented positive algorithm. Clauses differ greatly in size. Each of the 39 compatible XSD datatypes has its own conditional interpretation entry in each revision. Separate guidance and declaration tracking does not assert that those statements are unimportant or satisfied.
 
