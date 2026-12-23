@@ -2,12 +2,14 @@
 #![forbid(unsafe_code)]
 
 mod blank_node;
+mod blank_node_origin;
 mod borrowed;
 #[cfg(feature = "experimental-byte-literals")]
 mod byte_literal;
 mod dataset_item;
 mod decode;
 mod direction;
+mod document_position;
 mod error;
 mod generalized;
 mod language;
@@ -27,10 +29,12 @@ mod view;
 mod vocabulary;
 
 pub use blank_node::BlankNodeId;
+pub use blank_node_origin::BlankNodeOrigin;
 #[cfg(feature = "experimental-byte-literals")]
 pub use byte_literal::ByteLiteral;
 pub use dataset_item::DatasetItem;
 pub use direction::BaseDirection;
+pub use document_position::DocumentPosition;
 pub use error::ModelError;
 pub use generalized::{
     GeneralizedGraphName,
