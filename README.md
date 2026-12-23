@@ -27,6 +27,10 @@ It is a structural model, not a parser, graph store, reasoner or conformance cla
 - `BlankNodeId` combines an application-assigned scope IRI with an abstract local
   identifier. Independent imports need distinct scopes. The caller decides when
   sources intentionally share a blank-node domain; this crate has no global IDs.
+- `BlankNodeOrigin` is how a reader reports whether a document labelled a blank
+  node (`_:x`) or its syntax implied one (`[ ]`). `DocumentPosition` is how it
+  reports a place in the document: byte offset and line. Both describe a concrete
+  document, so neither is part of a value or its identity.
 - `Literal` preserves the lexical form, datatype and language/direction metadata.
   `"005"^^xsd:integer` and `"5"^^xsd:integer` are different terms. Datatype value
   comparison and ill-typed lexical-form detection belong in semantic evaluators.
