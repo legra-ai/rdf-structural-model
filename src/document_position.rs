@@ -53,10 +53,9 @@ impl DocumentPosition {
         }
     }
 
-    /// Counts in blocks whose count fits a byte, which compiles to vector
-    /// instructions.
+    /// Counts in blocks of whole vectors whose count fits a byte.
     fn line_feeds(bytes: &[u8]) -> u64 {
-        const BLOCK: usize = u8::MAX as usize;
+        const BLOCK: usize = 240;
         bytes
             .chunks(BLOCK)
             .map(|block| {
@@ -99,7 +98,7 @@ mod tests {
         let text = "\n".repeat(700) + &"line of text\n".repeat(90);
         let whole = DocumentPosition::START.after(text.as_bytes());
         assert_eq!(whole, place(text.len() as u64, 791));
-        for size in [1, 7, 254, 255, 256, 511] {
+        for size in [1, 7, 239, 240, 241, 511] {
             let split = text
                 .as_bytes()
                 .chunks(size)
