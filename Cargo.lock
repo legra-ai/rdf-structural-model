@@ -428,7 +428,7 @@ dependencies = [
 
 [[package]]
 name = "rdf-structural-model"
-version = "0.7.38"
+version = "0.7.39"
 dependencies = [
  "allocation-counter",
  "borrow-or-share",
