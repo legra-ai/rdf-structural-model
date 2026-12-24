@@ -31,6 +31,9 @@ It is a structural model, not a parser, graph store, reasoner or conformance cla
   node (`_:x`) or its syntax implied one (`[ ]`). `DocumentPosition` is how it
   reports a place in the document: byte offset and line. Both describe a concrete
   document, so neither is part of a value or its identity.
+- `DatatypeOrigin` is how a reader reports whether a document wrote the datatype of
+  a literal, as in `"a"^^xsd:string`, or its syntax implied it, as in `"a"`. The
+  two are one term, so `Literal` and its equality do not carry the difference.
 - `Literal` preserves the lexical form, datatype and language/direction metadata.
   `"005"^^xsd:integer` and `"5"^^xsd:integer` are different terms. Datatype value
   comparison and ill-typed lexical-form detection belong in semantic evaluators.
