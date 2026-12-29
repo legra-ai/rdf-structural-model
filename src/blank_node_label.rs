@@ -1,5 +1,6 @@
 //! Labels of blank nodes that every concrete syntax can write.
 
+use std::borrow::Cow;
 use std::fmt::Write as _;
 
 use crate::BlankNodeOrigin;
@@ -69,7 +70,9 @@ impl BlankNodeLabel<'_> {
     /// document doesn't name, or has it from the document.
     ///
     /// Ask this only for a label of a reader that uses this type. In the text
-    /// of a document, `_-7` is a name like any other.
+    /// of a document, `_-7` is a name like any other. So don't ask it for a
+    /// label from N-Triples or N-Quads: these have no nodes without a name, and
+    /// their readers keep every label as it is.
     #[must_use]
     #[inline]
     pub fn origin(label: &str) -> BlankNodeOrigin {
@@ -79,6 +82,63 @@ impl BlankNodeLabel<'_> {
             }
             _ => BlankNodeOrigin::Labelled,
         }
+    }
+
+    /// The document's own label for the node that a reader calls `label`, or
+    /// `None` if the document doesn't name it. Ask this where
+    /// [`Self::origin`] may be asked.
+    ///
+    /// It gives back exactly what [`Self::Document`] was made of, and
+    /// allocates only for a label in hexadecimal. A text that starts with
+    /// `_-d` or `_-x` and that no reader makes comes back as it is.
+    ///
+    /// ```
+    /// use rdf_structural_model::BlankNodeLabel;
+    ///
+    /// let own = |label| BlankNodeLabel::document_label(label);
+    /// assert_eq!(own("x").as_deref(), Some("x"));
+    /// assert_eq!(own("_-d_-7").as_deref(), Some("_-7"));
+    /// assert_eq!(own("_-x612f62").as_deref(), Some("a/b"));
+    /// assert_eq!(own("_-7"), None);
+    /// ```
+    #[must_use]
+    pub fn document_label(label: &str) -> Option<Cow<'_, str>> {
+        if Self::origin(label).is_anonymous() {
+            return None;
+        }
+        Some(Self::kept(label).map_or_else(
+            || Self::decoded(label).map_or(Cow::Borrowed(label), Cow::Owned),
+            Cow::Borrowed,
+        ))
+    }
+
+    /// What follows [`Self::KEPT`], if a reader made `label` so.
+    fn kept(label: &str) -> Option<&str> {
+        let own = label
+            .strip_prefix(Self::RESERVED)?
+            .strip_prefix(Self::KEPT)?;
+        (Self::is_reserved(own) && Self::is_writable(own)).then_some(own)
+    }
+
+    /// What follows [`Self::HEXADECIMAL`] as text, if a reader made `label` so.
+    fn decoded(label: &str) -> Option<String> {
+        let digits = label
+            .strip_prefix(Self::RESERVED)?
+            .strip_prefix(Self::HEXADECIMAL)?;
+        let (pairs, []) = digits.as_bytes().as_chunks::<2>() else {
+            return None;
+        };
+        let digit = |byte: u8| match byte {
+            b'0'..=b'9' => Some(byte - b'0'),
+            b'a'..=b'f' => Some(byte - b'a' + 10),
+            _ => None,
+        };
+        let bytes: Option<Vec<u8>> = pairs
+            .iter()
+            .map(|&[high, low]| Some(digit(high)? << 4 | digit(low)?))
+            .collect();
+        let own = String::from_utf8(bytes?).ok()?;
+        (!Self::is_writable(&own)).then_some(own)
     }
 
     /// Append the label to `text`, which a reader can use again and again.
@@ -158,6 +218,7 @@ impl std::fmt::Display for BlankNodeLabel<'_> {
 
 #[cfg(test)]
 mod tests {
+    use std::borrow::Cow;
     use std::collections::HashSet;
 
     use proptest::prelude::*;
@@ -225,7 +286,60 @@ mod tests {
         assert_eq!(text, "_:_-3");
     }
 
+    #[test]
+    fn a_text_that_no_reader_makes_has_an_answer() {
+        for label in [
+            "_-x1",
+            "_-xff",
+            "_-x6",
+            "_-xAB",
+            "_-xg0",
+            "_-x\u{e9}",
+            "_-x61",
+            "_-d",
+            "_-dfoo",
+            "_-d_-7.",
+        ] {
+            let own = BlankNodeLabel::document_label(label);
+            assert_eq!(own.as_deref(), Some(label));
+        }
+        for label in ["_-", "_-foo", "_-7a", "_-\u{e9}"] {
+            assert_eq!(BlankNodeLabel::document_label(label), None);
+        }
+    }
+
+    #[test]
+    fn only_hexadecimal_is_copied() {
+        for (label, copied) in [("x", false), ("_-d_-7", false), ("_-x31", true)] {
+            let own = BlankNodeLabel::document_label(label);
+            assert_eq!(matches!(own, Some(Cow::Owned(_))), copied, "{label}");
+        }
+    }
+
     proptest! {
+        #[test]
+        fn the_label_of_the_document_comes_back(
+            label in "(_-)?(d_-){0,3}[dx]?(\\PC|[0-9a-f._-]){0,6}",
+            number in any::<u64>(),
+        ) {
+            let mut made = label.clone();
+            for _ in 0..3 {
+                let next = document(&made);
+                let own = BlankNodeLabel::document_label(&next);
+                prop_assert_eq!(own.as_deref(), Some(&*made));
+                made = next;
+            }
+            let anonymous = BlankNodeLabel::Anonymous(number).to_string();
+            prop_assert_eq!(BlankNodeLabel::document_label(&anonymous), None);
+        }
+
+        #[test]
+        fn no_text_makes_it_panic(rest in "\\PC{0,12}") {
+            for start in ["", "_-", "_-d", "_-x"] {
+                let _ = BlankNodeLabel::document_label(&format!("{start}{rest}"));
+            }
+        }
+
         #[test]
         fn every_label_is_writable_and_different(
             labels in proptest::collection::hash_set("(_-)?[dx]?(\\PC|[0-9a-f._-]){0,6}", 0..40),
