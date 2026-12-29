@@ -149,25 +149,31 @@ impl BlankNodeLabel<'_> {
                 text.push_str(Self::RESERVED);
                 Self::push_decimal(number, text);
             }
-            Self::Document(label) if !Self::is_writable(label) => {
-                text.reserve(Self::RESERVED.len() + 1 + 2 * label.len());
-                text.push_str(Self::RESERVED);
-                text.push(Self::HEXADECIMAL);
-                for byte in label.bytes() {
-                    write!(text, "{byte:02x}").expect("a string takes all text");
-                }
-            }
-            Self::Document(label) => {
-                if Self::is_reserved(label) {
-                    text.push_str(Self::RESERVED);
-                    text.push(Self::KEPT);
-                }
-                text.push_str(label);
-            }
+            Self::Document(label) => Self::push_document(label, text),
         }
     }
 
+    /// Kept apart, so that a reader can inline the numbered labels, of which
+    /// a document can have one for each `[]`.
+    fn push_document(label: &str, text: &mut String) {
+        if !Self::is_writable(label) {
+            text.reserve(Self::RESERVED.len() + 1 + 2 * label.len());
+            text.push_str(Self::RESERVED);
+            text.push(Self::HEXADECIMAL);
+            for byte in label.bytes() {
+                write!(text, "{byte:02x}").expect("a string takes all text");
+            }
+            return;
+        }
+        if Self::is_reserved(label) {
+            text.push_str(Self::RESERVED);
+            text.push(Self::KEPT);
+        }
+        text.push_str(label);
+    }
+
     /// Without the formatter, which costs more than the rest of the label.
+    #[inline]
     fn push_decimal(number: u64, text: &mut String) {
         let mut digits = [0; 20];
         let mut at = digits.len();
