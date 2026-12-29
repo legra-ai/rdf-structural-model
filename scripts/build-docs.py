@@ -87,7 +87,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="grapharch-", dir=output) as directory:
         guides = Path(directory)
         subprocess.run([
-            args.grapharch, "build", "--offline", "--strict", str(root),
+            args.grapharch, "build", "--strict", str(root),
             "--output", str(guides),
         ], cwd=root, check=True)
         # Isolate rustdoc output so no stale API pages can enter this publication.
