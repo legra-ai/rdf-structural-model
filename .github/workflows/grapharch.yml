@@ -38,6 +38,7 @@ jobs:
       - name: Build guides, API reference and check links
         env:
           GRAPHARCH: ${{ steps.grapharch.outputs.binary-path }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build-docs.py --grapharch "$GRAPHARCH"
       - name: Verify repository layout and retained documentation
         run: python3 scripts/test-doc-publication.py
