@@ -30,7 +30,7 @@ python3 scripts/build-docs.py
 python3 -m http.server 8770 --directory target/documentation/site
 ```
 
-Open `http://localhost:8770/`. The build creates GraphArch guides, retains `target/documentation/documentation.nq`, and places all-feature rustdoc under `site/api/`. It validates generated local links and fragments. Generated files remain ignored; authored Markdown lives in `docs/`. The repository-aware `grapharch build --offline --strict .` command selects the shared repository layout and its Releases, Packages, Licensing and Contributing navigation.
+Open `http://localhost:8770/`. The build creates GraphArch guides, retains `target/documentation/documentation.nq`, and places all-feature rustdoc under `site/api/`. It validates generated local links and fragments. Generated files remain ignored; authored Markdown lives in `docs/`. The repository-aware `grapharch build --strict .` command selects the shared repository layout and its Releases, Packages, Licensing and Contributing navigation.
 
 ## Publication
 
