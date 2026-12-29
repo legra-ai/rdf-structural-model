@@ -31,6 +31,20 @@ assert_eq!(text.lexical(), "Hello");
 
 Language tags are RFC 5646 well-formed, not necessarily IANA-registered. Their identity ignores ASCII case while serialization preserves spelling. Invalid tags produce structured `LanguageTagError` reasons and subtag indices. Direction tokens are lowercase `ltr` and `rtl`.
 
+### `rdf:PlainLiteral`
+
+OWL has literals with the datatype [`rdf:PlainLiteral`](https://www.w3.org/TR/rdf-plain-literal/), where the language is a part of the text. RDF has not, so a reader of an OWL syntax turns them into the literal that they stand for:
+
+```rust
+use rdf_structural_model::{LanguageTag, Literal};
+
+let english = LanguageTag::try_new("en".to_owned()).unwrap();
+assert_eq!(Literal::from_plain_literal("tea@en"), Literal::language_tagged("tea", english));
+assert_eq!(Literal::from_plain_literal("tea@"), Literal::string("tea"));
+```
+
+By the specification every such text has an `@`. Programs also write `tea` and `jane.doe@example.com` with this datatype. Those stay as they are, because no language tag follows the last `@`.
+
 ## Identity and order
 
 IRI identity uses exact text, without normalization. Blank-node identity combines scope and local identifier. Literal identity includes lexical form, datatype and facets; numeric value comparison belongs in an evaluator.
