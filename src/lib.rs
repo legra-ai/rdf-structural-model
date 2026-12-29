@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 mod blank_node;
+mod blank_node_label;
 mod blank_node_origin;
 mod borrowed;
 #[cfg(feature = "experimental-byte-literals")]
@@ -30,6 +31,7 @@ mod view;
 mod vocabulary;
 
 pub use blank_node::BlankNodeId;
+pub use blank_node_label::BlankNodeLabel;
 pub use blank_node_origin::BlankNodeOrigin;
 #[cfg(feature = "experimental-byte-literals")]
 pub use byte_literal::ByteLiteral;
