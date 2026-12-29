@@ -34,6 +34,9 @@ It is a structural model, not a parser, graph store, reasoner or conformance cla
 - `DatatypeOrigin` is how a reader reports whether a document wrote the datatype of
   a literal, as in `"a"^^xsd:string`, or its syntax implied it, as in `"a"`. The
   two are one term, so `Literal` and its equality do not carry the difference.
+- `BlankNodeLabel` makes the labels of a reader, so that every RDF syntax can write
+  them: a node without a name is `_-7`, and a label of the document stays as it is
+  unless a syntax can't write it or it starts with `_-`.
 - `Literal` preserves the lexical form, datatype and language/direction metadata.
   `"005"^^xsd:integer` and `"5"^^xsd:integer` are different terms. Datatype value
   comparison and ill-typed lexical-form detection belong in semantic evaluators.
