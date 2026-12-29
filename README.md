@@ -41,6 +41,11 @@ It is a structural model, not a parser, graph store, reasoner or conformance cla
 - `Literal` preserves the lexical form, datatype and language/direction metadata.
   `"005"^^xsd:integer` and `"5"^^xsd:integer` are different terms. Datatype value
   comparison and ill-typed lexical-form detection belong in semantic evaluators.
+- `Literal::from_plain_literal` gives the literal that a text with the datatype
+  `rdf:PlainLiteral` stands for: `tea@en` is `"tea"@en`. OWL syntaxes have such
+  literals, and RDF does not. In a syntax with its own place for the language, such
+  as OWL/XML, `Literal::from_plain_literal_without_language` refuses a text with two
+  readings, such as `pl@fr`, with `AmbiguousPlainLiteral`.
 - `LanguageTag` checks RFC 5646 well-formedness, including duplicate variants and
   extension singletons; every subtag, private-use ones included, is 1-8 ASCII
   alphanumerics. Rejections are `ModelError::InvalidLanguageTag(LanguageTagError)`,

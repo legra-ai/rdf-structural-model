@@ -18,6 +18,7 @@ mod language;
 mod literal;
 mod nesting;
 mod order;
+mod plain_literal;
 #[cfg(test)]
 mod profile_tests;
 mod reification;
@@ -60,6 +61,10 @@ pub use literal::{
 pub use nesting::{
     MAX_TRIPLE_TERM_DEPTH,
     NestingDepth,
+};
+pub use plain_literal::{
+    AmbiguousPlainLiteral,
+    RDF_PLAIN_LITERAL,
 };
 pub use reification::Reification;
 pub use skolemization::Skolemizer;

@@ -150,6 +150,10 @@ impl<Text: Bos<str> + AsRef<str>> Literal<Text> {
 impl Literal<String> {
     /// Construct a non-language typed literal.
     ///
+    /// The text and the datatype stay as they are, also for `rdf:PlainLiteral`:
+    /// `tea@en` with that datatype is not `"tea"@en` here. Readers of OWL
+    /// syntaxes call [`from_plain_literal`](Self::from_plain_literal) for that.
+    ///
     /// # Errors
     /// Language datatypes require their corresponding facets and are rejected
     /// here.
