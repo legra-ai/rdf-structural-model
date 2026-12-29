@@ -10,9 +10,9 @@ checksum = "beb9e990c0a33699f1984d85a6abead615ccc72dd8130bf3e15dcabe2ca149c9"
 
 [[package]]
 name = "async-fs-io"
-version = "0.2.26"
+version = "0.2.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da1e2e76ca3731d2f156ce494244f88f1f83f7cadb92254ac2a6ea441e0e61ca"
+checksum = "04ae033ad15ee4b3d04ee9fa4fdd98dbfc70094c6db183407e3e61fe5bc18512"
 dependencies = [
  "fs2",
  "tempfile",
@@ -245,9 +245,9 @@ dependencies = [
 
 [[package]]
 name = "iri-rfc3987"
-version = "0.3.31"
+version = "0.3.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afb5a82c4a7e9298b0eadc9b27a38775c68dfa539fa28f0b352426e1ab03670d"
+checksum = "454d0da4e914d357fbff2bf0bcaf4614e1a84ca921a39726a046a9e638fc0c89"
 dependencies = [
  "borrow-or-share",
  "ref-cast",
@@ -354,9 +354,9 @@ dependencies = [
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.107"
+version = "1.0.113"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+checksum = "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
 dependencies = [
  "unicode-ident",
 ]
@@ -472,9 +472,9 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "rhusky"
-version = "2.0.27"
+version = "2.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "31f34129a4dab9b704cc6977eeb637756b949906b95348058e04d949bf631964"
+checksum = "89cd6e8df079c336e338e7ee744585e9d0afa7d8195e50db0a4dc91c9edab0ab"
 dependencies = [
  "async-fs-io",
  "tokio",
@@ -805,9 +805,9 @@ dependencies = [
 
 [[package]]
 name = "xsd-datatypes"
-version = "0.1.0-alpha.15"
+version = "0.1.0-alpha.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aad474fd73e5f11e208f09a0aa6a995a3a10791607570409b0f0aed65ec7817c"
+checksum = "2404bf7ae0db615617ae540e1953b1bec8af76bf135872933b420a1953c0920e"
 dependencies = [
  "num-bigint",
  "rhusky",
